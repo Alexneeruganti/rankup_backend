@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Content | RankUp Faculty Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: rgba(79, 29, 215, 0.1);
+            color: #4f1dd7;
+            border-right: 3px solid #4f1dd7;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: rgba(79, 29, 215, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    #success-toast.opacity-100 {
+        pointer-events: auto !important;
+    }
+</style></head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary rounded-lg p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl">trending_up</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">RankUp</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Faculty Access Protocol</p>
+</div>
+</div>
+            <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/dashboard">
+                    <span class="material-symbols-outlined group-hover:text-primary">grid_view</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/profile">
+                    <span class="material-symbols-outlined group-hover:text-primary">person</span>
+                    <span class="text-sm font-medium">My Profile</span>
+                </a>
+
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/academic-forge">
+                    <span class="material-symbols-outlined group-hover:text-primary">account_balance</span>
+                    <span class="text-sm font-medium">Academic Forge</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/placementhub">
+                    <span class="material-symbols-outlined group-hover:text-primary">work</span>
+                    <span class="text-sm font-medium">Placement Hub</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/requests">
+                    <span class="material-symbols-outlined group-hover:text-primary">person_add</span>
+                    <span class="text-sm font-medium">Student Requests</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg active-nav group" href="/faculty/upload">
+                    <span class="material-symbols-outlined">cloud_upload</span>
+                    <span class="text-sm font-medium">Upload Content</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/student-activity">
+                    <span class="material-symbols-outlined group-hover:text-primary">bar_chart</span>
+                    <span class="text-sm font-medium">Student Analytics</span>
+                </a>
+            </nav>
+<div class="p-4 mt-auto border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden">
+<img id="sidebarProfilePic" class="w-full h-full object-cover hidden" data-alt="Faculty profile picture" src=""/>
+<span id="sidebarInitials" class="text-primary font-bold uppercase">RF</span>
+</div>
+<div class="flex-1 min-w-0">
+<p id="userNameDisplaySidebar" class="text-sm font-semibold truncate">Loading...</p>
+<p id="userRoleDisplaySidebar" class="text-xs text-slate-500 truncate">...</p>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" href="/login">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                document.getElementById('userNameDisplaySidebar').textContent = data.name;
+                document.getElementById('userRoleDisplaySidebar').textContent = data.role === 'faculty' ? 'Faculty' : data.role;
+                
+                let picUrl = data.profile_pic;
+                const imgEl = document.getElementById('sidebarProfilePic');
+                const initEl = document.getElementById('sidebarInitials');
+                
+                if (picUrl) {
+                    if (!picUrl.startsWith('http')) {
+                        picUrl = '/static/uploads/' + picUrl;
+                    }
+                    imgEl.src = picUrl;
+                    imgEl.classList.remove('hidden');
+                    initEl.classList.add('hidden');
+                } else {
+                    const initials = data.name.substring(0, 2).toUpperCase();
+                    initEl.textContent = initials;
+                    imgEl.classList.add('hidden');
+                    initEl.classList.remove('hidden');
+                }
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching user data:', error);
+        }
+    });
+
+    function logout() {
+        // Simple client side redirect, assuming server clears cookie on /logout
+        window.location.href = '/login';
+    }
+</script>
+<script>
+    async function publishResource() {
+        const title = document.querySelector('input[placeholder*="Advanced Data Structures"]').value;
+        const description = document.querySelector('textarea').value;
+        const portal = document.querySelector('input[name="portal"]:checked').parentElement.innerText.includes('Placement') ? 'Placement' : 'Higher Ed';
+        const resourceType = document.getElementById('pdfToggleBtn').classList.contains('text-primary') ? 'NOTES' : 'VIDEO';
+        const tagsInput = document.querySelector('input[placeholder*="Add tags"]').value;
+        
+        if (!title) {
+            alert('Please enter a title');
+            return;
+        }
+
+        const publishBtn = document.getElementById('publishBtn');
+        const originalBtnText = publishBtn.innerHTML;
+        publishBtn.disabled = true;
+        publishBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> Publishing...';
+
+        try {
+            const meRes = await fetch('/api/me');
+            if (!meRes.ok) throw new Error('Not authenticated');
+            const meData = await meRes.json();
+            const facultyId = meData.user_id;
+
+            let fileLink = '';
+            if (resourceType === 'NOTES') {
+                const fileInput = document.querySelector('input[type="file"]');
+                if (fileInput.files.length === 0) {
+                    alert('Please select a file to upload');
+                    publishBtn.disabled = false;
+                    publishBtn.innerHTML = originalBtnText;
+                    return;
+                }
+                
+                // For simplicity, we'll upload the first file. If multiple are needed, we can loop.
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                
+                const uploadRes = await fetch('/upload-file', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!uploadRes.ok) throw new Error('File upload failed');
+                const uploadData = await uploadRes.json();
+                fileLink = uploadData.file_url;
+            } else {
+                fileLink = document.querySelector('#video-link-section input').value;
+                if (!fileLink) {
+                    alert('Please enter a video link');
+                    publishBtn.disabled = false;
+                    publishBtn.innerHTML = originalBtnText;
+                    return;
+                }
+            }
+
+            const resourceData = {
+                faculty_id: facultyId,
+                title: title,
+                description: description,
+                tags: tagsInput,
+                category: portal,
+                resource_type: resourceType,
+                file_link: fileLink
+            };
+
+            const response = await fetch('/upload-resource', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(resourceData)
+            });
+
+            if (response.ok) {
+                const toast = document.getElementById('success-toast');
+                toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                
+                // Reset form
+                document.querySelector('input[placeholder*="Advanced Data Structures"]').value = '';
+                document.querySelector('textarea').value = '';
+                document.querySelector('input[placeholder*="Add tags"]').value = '';
+                if (resourceType === 'VIDEO') document.querySelector('#video-link-section input').value = '';
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                    toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                    fetchMyResources(); // Refresh list after upload
+                }, 5000);
+            } else {
+                const err = await response.json();
+                alert('Error: ' + (err.error || 'Failed to publish resource'));
+            }
+        } catch (error) {
+            console.error('Error publishing resource:', error);
+            alert('An error occurred. Please try again.');
+        } finally {
+            publishBtn.disabled = false;
+            publishBtn.innerHTML = originalBtnText;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const pdfBtn = document.getElementById('pdfToggleBtn');
+        const videoBtn = document.getElementById('videoToggleBtn');
+        const pdfSect = document.getElementById('pdf-upload-section');
+        const pdfLabel = document.getElementById('pdf-label');
+        const videoSect = document.getElementById('video-link-section');
+        const videoLabel = document.getElementById('video-label');
+
+        if (pdfBtn && videoBtn) {
+            pdfBtn.addEventListener('click', () => {
+                pdfSect.classList.remove('hidden');
+                pdfLabel.classList.remove('hidden');
+                videoSect.classList.add('hidden');
+                videoLabel.classList.add('hidden');
+                
+                pdfBtn.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-primary');
+                pdfBtn.classList.remove('text-slate-500', 'dark:text-slate-400');
+                videoBtn.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-primary');
+                videoBtn.classList.add('text-slate-500', 'dark:text-slate-400');
+            });
+
+            videoBtn.addEventListener('click', () => {
+                pdfSect.classList.add('hidden');
+                pdfLabel.classList.add('hidden');
+                videoSect.classList.remove('hidden');
+                videoLabel.classList.remove('hidden');
+                
+                videoBtn.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-primary');
+                videoBtn.classList.remove('text-slate-500', 'dark:text-slate-400');
+                pdfBtn.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-primary');
+                pdfBtn.classList.add('text-slate-500', 'dark:text-slate-400');
+            });
+        }
+
+        const publishBtn = document.getElementById('publishBtn');
+        const toast = document.getElementById('success-toast');
+        const closeToastBtn = document.getElementById('closeToastBtn');
+
+        if (publishBtn) {
+            publishBtn.addEventListener('click', publishResource);
+        }
+
+        if (closeToastBtn && toast) {
+            closeToastBtn.addEventListener('click', () => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                toast.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            });
+        }
+    });
+
+    // Make the drag & drop area clickable to trigger file input
+    document.addEventListener('DOMContentLoaded', () => {
+        const dropZone = document.getElementById('pdf-upload-section');
+        const fileInput = dropZone.querySelector('input[type="file"]');
+        
+        dropZone.addEventListener('click', () => fileInput.click());
+        
+        fileInput.addEventListener('change', () => {
+             if (fileInput.files.length > 0) {
+                 const fileName = fileInput.files[0].name;
+                 dropZone.querySelector('p.text-slate-900').textContent = "Selected: " + fileName;
+                 dropZone.querySelector('span.text-primary').textContent = "check_circle";
+             }
+        });
+    });
+
+    async function fetchMyResources() {
+        const grid = document.getElementById('resourcesGrid');
+        try {
+            const response = await fetch('/api/get-resources?faculty_only=true');
+            if (response.ok) {
+                const data = await response.json();
+                const resources = data.resources;
+                
+                if (resources.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full py-12 flex flex-col items-center justify-center bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                            <span class="material-symbols-outlined text-4xl text-slate-300 dark:text-slate-700 mb-4">inventory_2</span>
+                            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">No resources found in your archive</p>
+                        </div>`;
+                    return;
+                }
+                
+                grid.innerHTML = resources.map(res => `
+                    <div class="group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-primary transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-primary/5">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="p-3 rounded-xl bg-primary/10 text-primary">
+                                <span class="material-symbols-outlined">${res.resource_type === 'VIDEO' ? 'play_circle' : 'description'}</span>
+                            </div>
+                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-black rounded uppercase tracking-wider">${res.category}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-white mb-2 truncate">${res.title}</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-4 h-10">${res.description || 'No description provided.'}</p>
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">${res.created_at.split(' ')[0]}</span>
+                            <div class="flex items-center gap-2">
+                                <a href="${res.file_link}" target="_blank" class="p-2 text-slate-400 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-lg">open_in_new</span>
+                                </a>
+                                <button onclick="deleteResource(${res.id})" class="p-2 text-slate-400 hover:text-red-500 transition-colors">
+                                    <span class="material-symbols-outlined text-lg">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        } catch (error) {
+            console.error('Error fetching resources:', error);
+            grid.innerHTML = '<p class="col-span-full text-center text-red-500">Failed to load resources.</p>';
+        }
+    }
+
+    async function deleteResource(id) {
+        if (!confirm('Are you sure you want to delete this resource?')) return;
+        try {
+            const response = await fetch(`/api/delete-resource/${id}`, { method: 'DELETE' });
+            if (response.ok) {
+                Swal.fire('Deleted!', 'Resource has been removed.', 'success');
+                fetchMyResources();
+            } else {
+                Swal.fire('Error', 'Failed to delete resource.', 'error');
+            }
+        } catch (error) {
+            Swal.fire('Error', 'An error occurred while deleting.', 'error');
+        }
+    }
+
+    // Initialize fetching
+    document.addEventListener('DOMContentLoaded', fetchMyResources);
+</script>
+<!-- Main Content -->
+<main class="flex-1 ml-64">
+<!-- Header -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-10 border-b border-slate-200 dark:border-slate-800 px-8 py-4">
+<div class="flex items-center justify-between max-w-5xl mx-auto">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary/20 text-sm" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+</div>
+</div>
+</header>
+<div class="max-w-4xl mx-auto p-8">
+<!-- Page Title -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Upload Content</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-2">Share high-quality learning resources with your students across portals.</p>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg">history</span>
+                        View History
+                    </button>
+</div>
+<!-- Form Card -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<!-- Content Type Toggle -->
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex">
+<button id="pdfToggleBtn" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all bg-white dark:bg-slate-700 shadow-sm text-primary">
+<span class="material-symbols-outlined text-lg">description</span>
+                                PDF Notes
+                            </button>
+<button id="videoToggleBtn" class="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-lg">movie</span>
+                                Video Link
+                            </button>
+</div>
+</div>
+<div class="p-8 space-y-8">
+<!-- Target Portal -->
+<div class="space-y-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Target Portal</h3>
+<div class="grid grid-cols-2 gap-4">
+<label class="relative flex items-center justify-between p-4 border-2 border-primary bg-primary/5 rounded-xl cursor-pointer group transition-all">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">work</span>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Placement</p>
+<p class="text-xs text-slate-500">Career preparation content</p>
+</div>
+</div>
+<input checked="" class="w-5 h-5 text-primary border-slate-300 focus:ring-primary" name="portal" type="radio"/>
+</label>
+<label class="relative flex items-center justify-between p-4 border-2 border-slate-200 dark:border-slate-800 hover:border-primary/50 rounded-xl cursor-pointer group transition-all">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-500">school</span>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-white">Higher Ed</p>
+<p class="text-xs text-slate-500">Academic &amp; exam resources</p>
+</div>
+</div>
+<input class="w-5 h-5 text-primary border-slate-300 focus:ring-primary" name="portal" type="radio"/>
+</label>
+</div>
+</div>
+<!-- Basic Info -->
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300">Content Title</label>
+<input class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm" placeholder="e.g. Advanced Data Structures Notes" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300">Description</label>
+<textarea class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm" placeholder="Briefly describe the content for students..." rows="3"></textarea>
+</div>
+</div>
+<!-- Dynamic Upload Area (PDF Variant) -->
+<div class="space-y-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300" id="pdf-label">File Upload</label>
+<div class="border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-10 flex flex-col items-center justify-center bg-slate-50/50 dark:bg-slate-800/30 group hover:border-primary/50 transition-all cursor-pointer" id="pdf-upload-section">
+<div class="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary">upload_file</span>
+</div>
+<p class="text-slate-900 dark:text-white font-bold">Click to upload or drag and drop</p>
+<p class="text-slate-500 text-xs mt-1">PDF files up to 50MB (Maximum 10 files)</p>
+<input accept=".pdf" class="hidden" multiple="" type="file"/>
+</div>
+</div>
+<!-- Video Link Section (Hidden in layout but defined for components logic) -->
+<div class="space-y-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300 hidden" id="video-label">Video URL</label>
+<div class="relative hidden" id="video-link-section">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">link</span>
+<input class="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm" placeholder="Paste YouTube, Vimeo, or Drive link here" type="text"/>
+</div>
+</div>
+<!-- Topic Tags -->
+<div class="space-y-2">
+<label class="text-sm font-bold text-slate-700 dark:text-slate-300">Topic Tags</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm" placeholder="Add tags separated by commas (e.g. Java, DBMS, 2024)" type="text"/>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full">
+                                        DSA
+                                        <button class="material-symbols-outlined text-xs">close</button>
+</span>
+<span class="flex items-center gap-1 px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full">
+                                        Final Year
+                                        <button class="material-symbols-outlined text-xs">close</button>
+</span>
+</div>
+</div>
+</div>
+<!-- Submit Section -->
+<div class="pt-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-lg">info</span>
+<p class="text-xs">Your content will be reviewed by admin before going live.</p>
+</div>
+<button id="publishBtn" class="flex-1 max-w-[200px] flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-primary/20 transform hover:-translate-y-0.5 active:translate-y-0">
+<span class="material-symbols-outlined">send</span>
+                                Publish Content
+                            </button>
+</div>
+</div>
+</div>
+<!-- Guidance Footer -->
+<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-100 dark:border-blue-800/50 flex gap-4">
+<div class="text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-blue-900 dark:text-blue-100">Rich Formatting</h4>
+<p class="text-xs text-blue-700/80 dark:text-blue-300/80 mt-1">Use clear titles to help students search better.</p>
+</div>
+</div>
+<div class="p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-100 dark:border-amber-800/50 flex gap-4">
+<div class="text-amber-600 dark:text-amber-400">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-amber-900 dark:text-amber-100">Quality Check</h4>
+<p class="text-xs text-amber-700/80 dark:text-amber-300/80 mt-1">Ensure PDF text is selectable for accessibility.</p>
+</div>
+</div>
+<div class="p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-100 dark:border-emerald-800/50 flex gap-4">
+<div class="text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined">group_work</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-emerald-900 dark:text-emerald-100">Tagging</h4>
+<p class="text-xs text-emerald-700/80 dark:text-emerald-300/80 mt-1">Proper tags increase student engagement by 40%.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<!-- My Resources Section -->
+<section class="mt-12 ml-64 p-8 pt-0">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">inventory_2</span>
+                My Resources
+            </h2>
+            <button onclick="fetchMyResources()" class="p-2 text-primary hover:bg-primary/10 rounded-lg transition-all flex items-center gap-2 font-bold text-sm">
+                <span class="material-symbols-outlined text-sm">refresh</span>
+                Sync
+            </button>
+        </div>
+        
+        <div id="resourcesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Loading State -->
+            <div class="col-span-full py-12 flex flex-col items-center justify-center bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
+                <span class="material-symbols-outlined text-4xl text-slate-300 dark:text-slate-700 animate-spin mb-4">refresh</span>
+                <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">Synchronizing Archive...</p>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="fixed bottom-8 right-8 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="success-toast">
+<div class="bg-white dark:bg-slate-900 border border-emerald-100 dark:border-emerald-800/50 shadow-2xl rounded-2xl p-4 flex items-center gap-4 min-w-[320px]">
+<div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-3xl">check_circle</span>
+</div>
+<div>
+<h3 class="text-slate-900 dark:text-white font-bold">Content Published Successfully!</h3>
+<p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Your resource is now being reviewed by admin.</p>
+</div>
+<button id="closeToastBtn" class="ml-auto text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+</div></body></html>

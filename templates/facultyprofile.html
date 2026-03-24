@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty Profile - RankUp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: rgba(79, 29, 215, 0.1);
+            color: #4f1dd7;
+            border-right: 3px solid #4f1dd7;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary rounded-lg p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl">trending_up</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">RankUp</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Faculty Access Protocol</p>
+</div>
+</div>
+            <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/dashboard">
+                    <span class="material-symbols-outlined group-hover:text-primary">grid_view</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg active-nav group" href="/faculty/profile">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="text-sm font-medium">My Profile</span>
+                </a>
+
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/academic-forge">
+                    <span class="material-symbols-outlined group-hover:text-primary">account_balance</span>
+                    <span class="text-sm font-medium">Academic Forge</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/placementhub">
+                    <span class="material-symbols-outlined group-hover:text-primary">work</span>
+                    <span class="text-sm font-medium">Placement Hub</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/requests">
+                    <span class="material-symbols-outlined group-hover:text-primary">person_add</span>
+                    <span class="text-sm font-medium">Student Requests</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/upload">
+                    <span class="material-symbols-outlined group-hover:text-primary">cloud_upload</span>
+                    <span class="text-sm font-medium">Upload Content</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/student-activity">
+                    <span class="material-symbols-outlined group-hover:text-primary">bar_chart</span>
+                    <span class="text-sm font-medium">Student Analytics</span>
+                </a>
+            </nav>
+<div class="p-4 mt-auto border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden">
+<img id="sidebarProfilePic" class="w-full h-full object-cover hidden" data-alt="Faculty profile picture" src=""/>
+<span id="sidebarInitials" class="text-primary font-bold uppercase">RF</span>
+</div>
+<div class="flex-1 min-w-0">
+<p id="userNameDisplaySidebar" class="text-sm font-semibold truncate">Loading...</p>
+<p id="userRoleDisplaySidebar" class="text-xs text-slate-500 truncate">...</p>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" href="/login">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 ml-64 p-8 lg:p-12 bg-background-light dark:bg-background-dark">
+<div class="max-w-4xl mx-auto space-y-8">
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left">
+                <div class="relative group">
+                    <div class="h-32 w-32 rounded-full border-4 border-primary/10 p-1 bg-white dark:bg-slate-800 relative">
+                        <div class="h-full w-full rounded-full overflow-hidden bg-slate-200">
+                            <img id="mainProfilePicImg" class="h-full w-full object-cover" alt="Faculty profile picture" src=""/>
+                            <div id="pfpPlaceholder" class="h-full w-full flex items-center justify-center bg-primary/10 text-primary hidden">
+                                <span class="material-symbols-outlined text-4xl">person</span>
+                            </div>
+                        </div>
+                        <label for="profilePicInput" class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full border-2 border-white dark:border-slate-900 cursor-pointer hover:scale-110 transition-transform shadow-lg">
+                            <span class="material-symbols-outlined text-sm">edit</span>
+                        </label>
+                    </div>
+                    <input type="file" id="profilePicInput" accept="image/*" class="hidden" onchange="handleProfilePicUpload(event)" />
+                    <button id="removePfpBtn" onclick="handleRemoveProfilePic()" class="absolute -top-1 -right-1 bg-red-500 text-white p-1 rounded-full border-2 border-white dark:border-slate-900 hover:scale-110 transition-transform shadow-lg hidden">
+                        <span class="material-symbols-outlined text-[14px]">close</span>
+                    </button>
+                    <div class="absolute bottom-1 left-2 bg-green-500 h-4 w-4 rounded-full border-2 border-white dark:border-slate-900"></div>
+                </div>
+                <div class="flex-1 space-y-2">
+                    <h1 id="userNameDisplay" class="text-3xl font-bold text-slate-900 dark:text-white uppercase">Loading...</h1>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2">
+                        <span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full uppercase tracking-wide border border-primary/20">Faculty</span>
+                        <span id="userDeptLabel" class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-full uppercase tracking-wide border border-slate-200 dark:border-slate-700">Loading Dept...</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 max-w-lg mt-2 text-sm leading-relaxed" id="userBio">
+                        Specializing in Advanced Computer Science Education and Student Mentorship.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center gap-2 mb-6 text-slate-900 dark:text-white">
+                    <span class="material-symbols-outlined text-primary">contact_mail</span>
+                    <h2 class="text-lg font-bold">Contact Information</h2>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+                        <div class="p-2 bg-white dark:bg-slate-700 rounded-lg text-slate-400">
+                            <span class="material-symbols-outlined text-xl">mail</span>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Email Address</p>
+                            <p id="userEmailDisplay" class="text-sm font-semibold text-slate-900 dark:text-white">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+                        <div class="p-2 bg-white dark:bg-slate-700 rounded-lg text-slate-400">
+                            <span class="material-symbols-outlined text-xl">call</span>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Phone Number</p>
+                            <p id="userPhoneDisplay" class="text-sm font-semibold text-slate-400 dark:text-slate-500">Not Provided</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2 text-slate-900 dark:text-white">
+                        <span class="material-symbols-outlined text-primary">diversity_3</span>
+                        <h2 class="text-lg font-bold">Mentored Students</h2>
+                    </div>
+                    <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded" id="menteeCountBadge">0 Active</span>
+                </div>
+                <div class="space-y-3" id="menteesContainer">
+                    <div class="flex items-center gap-3 p-8 text-center text-slate-400 text-sm">
+                        Loading mentees...
+                    </div>
+                </div>
+                <button onclick="window.location.href='/faculty/requests'" class="w-full py-2 flex items-center justify-center gap-2 text-primary text-sm font-bold hover:bg-primary/5 rounded-lg transition-colors mt-2">
+                    <span class="material-symbols-outlined text-sm">group</span>
+                    Manage Requests
+                </button>
+            </section>
+        </div>
+    </div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    let currentUserId = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        await fetchUserData();
+    });
+
+    async function fetchUserData() {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                currentUserId = data.user_id;
+                
+                // Sidebar info
+                document.getElementById('userNameDisplaySidebar').textContent = data.name;
+                document.getElementById('userRoleDisplaySidebar').textContent = data.role === 'Faculty' ? 'Faculty Instructor' : data.role;
+                
+                // Fetch Full Profile
+                const profileRes = await fetch(`/get-profile/${currentUserId}`);
+                if (profileRes.ok) {
+                    const profileData = await profileRes.json();
+                    const profile = profileData.profile;
+                    
+                    document.getElementById('userNameDisplay').textContent = profile.name;
+                    document.getElementById('userDeptLabel').textContent = 'Department: ' + (profile.department || 'Not Assigned');
+                    document.getElementById('userEmailDisplay').textContent = profile.email || 'N/A';
+                    document.getElementById('userPhoneDisplay').textContent = profile.phone || 'Not Provided';
+                    
+                    if (profile.department) {
+                        document.getElementById('userBio').textContent = `Specializing in ${profile.department} Education and Student Mentorship with a focus on Excellence.`;
+                    }
+
+                    updateProfilePictures(profile.profile_pic, profile.name);
+                    fetchMentees(currentUserId);
+                }
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching user data:', error);
+        }
+    }
+
+    function updateProfilePictures(picUrl, name) {
+        const sidebarPic = document.getElementById('sidebarProfilePic');
+        const sidebarInit = document.getElementById('sidebarInitials');
+        const mainPic = document.getElementById('mainProfilePicImg');
+        const placeholder = document.getElementById('pfpPlaceholder');
+        const removeBtn = document.getElementById('removePfpBtn');
+
+        let finalUrl = picUrl;
+        if (!finalUrl) {
+            // Sidebar Initials
+            sidebarInit.textContent = name.substring(0, 2).toUpperCase();
+            sidebarInit.classList.remove('hidden');
+            sidebarPic.classList.add('hidden');
+            
+            // Main Picture Placeholder
+            mainPic.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            removeBtn.classList.add('hidden');
+        } else {
+            if (!finalUrl.startsWith('http')) {
+                finalUrl = finalUrl; // Path is already /static/uploads/... or similar from DB
+            }
+            
+            sidebarPic.src = finalUrl;
+            sidebarPic.classList.remove('hidden');
+            sidebarInit.classList.add('hidden');
+            
+            mainPic.src = finalUrl;
+            mainPic.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            removeBtn.classList.remove('hidden');
+        }
+    }
+
+    async function fetchMentees(userId) {
+        const container = document.getElementById('menteesContainer');
+        try {
+            const res = await fetch(`/get-mentees/${userId}`);
+            if (res.ok) {
+                const data = await res.json();
+                const mentees = data.mentees || [];
+                
+                document.getElementById('menteeCountBadge').textContent = `${mentees.length} Active`;
+                
+                if (mentees.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center p-6 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
+                            <span class="material-symbols-outlined text-3xl text-slate-300 mb-2">group_off</span>
+                            <p class="text-xs text-slate-500">No active mentees assigned yet.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = mentees.slice(0, 3).map(m => `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50 group hover:border-primary/30 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold border border-white dark:border-slate-800">
+                                ${m.student_name.substring(0, 1)}
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-900 dark:text-white">${m.student_name}</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">${m.register_number || 'ID: ' + m.student_id}</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">${m.department || 'GEN'}</span>
+                    </div>
+                `).join('');
+
+                if (mentees.length > 3) {
+                    container.innerHTML += `
+                        <p class="text-center text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2">+ ${mentees.length - 3} more students</p>
+                    `;
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching mentees:', error);
+            container.innerHTML = '<p class="text-xs text-red-500">Failed to load mentees.</p>';
+        }
+    }
+
+    async function handleProfilePicUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('user_id', currentUserId);
+
+        Swal.fire({
+            title: 'Updating Protocol',
+            text: 'Encrypting and uploading vision assets...',
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); }
+        });
+
+        try {
+            const res = await fetch('/upload-profile-pic', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            if (res.ok) {
+                Swal.fire('Success', 'Profile picture updated successfully.', 'success');
+                await fetchUserData(); // Refresh to show new pic
+            } else {
+                Swal.fire('Error', data.error || 'Upload failed', 'error');
+            }
+        } catch (error) {
+            console.error('Upload error:', error);
+            Swal.fire('Error', 'Network error during upload.', 'error');
+        }
+    }
+
+    async function handleRemoveProfilePic() {
+        const result = await Swal.fire({
+            title: 'Are you sure?',
+            text: "This will revert your profile picture to the default protocol initials.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#4f1dd7',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, remove it'
+        });
+
+        if (result.isConfirmed) {
+            Swal.showLoading();
+            try {
+                const res = await fetch('/remove-profile-pic', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: currentUserId })
+                });
+                if (res.ok) {
+                    Swal.fire('Removed!', 'Your profile picture has been cleared.', 'success');
+                    await fetchUserData();
+                } else {
+                    Swal.fire('Error', 'Failed to remove picture.', 'error');
+                }
+            } catch (error) {
+                Swal.fire('Error', 'Network error.', 'error');
+            }
+        }
+    }
+</script>
+</body></html>

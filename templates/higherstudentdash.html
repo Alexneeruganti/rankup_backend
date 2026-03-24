@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RankUp - Higher Ed Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-nav { background-color: #ebe8f3; }
+        .hover-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .hover-lift:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">trending_up</span>
+</div>
+<div>
+<h1 class="text-xl font-black tracking-tighter text-primary uppercase">RankUp</h1>
+<p class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest leading-none mt-0.5">Student Access Protocol</p>
+</div>
+</div>
+
+<nav class="flex-1 space-y-1 overflow-y-auto no-scrollbar">
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary/10 text-primary font-bold shadow-sm transition-all" href="/higher/dashboard">
+        <span class="material-symbols-outlined text-[20px]">grid_view</span>
+        <span class="text-sm">Dashboard</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/higher/dashboard#notifications">
+        <span class="material-symbols-outlined text-[20px]">notifications</span>
+        <span class="text-sm">Notifications</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/higher/mock-test">
+        <span class="material-symbols-outlined text-[20px]">school</span>
+        <span class="text-sm">GATE & IELTS</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/higher/leaderboard">
+        <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+        <span class="text-sm">Academic Ranks</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/higher/resources">
+        <span class="material-symbols-outlined text-[20px]">library_books</span>
+        <span class="text-sm">Library</span>
+    </a>
+    <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/higher/profile">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+        <span class="text-sm">My Profile</span>
+    </a>
+</nav>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800 rounded-xl mb-2">
+<div id="sidebarUserInitials" class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">??</div>
+<div class="flex-1 overflow-hidden">
+<p id="sidebarUserName" class="text-sm font-semibold truncate">Loading...</p>
+<p class="text-xs text-slate-500 truncate">Premium Student</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm">settings</span>
+</div>
+<button onclick="window.location.href='/logout'" class="w-full flex items-center justify-center gap-3 py-3.5 rounded-xl bg-red-50 dark:bg-red-500/5 text-red-600 hover:bg-red-100 transition-all font-bold text-xs border border-red-100 dark:border-red-900/20 shadow-sm shadow-red-100/50 uppercase tracking-widest group">
+    <span class="material-symbols-outlined text-lg transition-transform group-hover:-translate-x-1">logout</span>
+    Logout
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto">
+<!-- Header -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 py-4 sticky top-0 z-10 flex items-center justify-between">
+<div class="flex items-center gap-4 lg:hidden">
+<span class="material-symbols-outlined text-slate-600">menu</span>
+<span class="text-primary font-bold">RankUp</span>
+</div>
+<div class="hidden md:flex flex-1 max-w-md relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary text-sm" placeholder="Search courses, universities..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="relative group cursor-pointer" onclick="document.getElementById('profilePicInput').click()">
+<div id="headerProfilePic" class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-primary/20 bg-slate-200 transition-opacity group-hover:opacity-75" data-alt="User profile avatar"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 rounded-full">
+    <span class="material-symbols-outlined text-white text-[16px]">photo_camera</span>
+</div>
+<input type="file" id="profilePicInput" accept="image/*" class="hidden" onchange="handleProfilePicUpload(event)" />
+</div>
+</div>
+</header>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                
+                document.getElementById('sidebarUserName').textContent = data.name;
+                
+                // Set initials
+                const initials = data.name.substring(0,2).toUpperCase();
+                document.getElementById('sidebarUserInitials').textContent = initials;
+                
+                let picUrl = data.profile_pic;
+                if (!picUrl) {
+                    picUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.name) + '&background=random';
+                } else if (!picUrl.startsWith('http') && !picUrl.startsWith('data:image')) {
+                    picUrl = '/static/uploads/' + picUrl; // assuming local upload
+                }
+                
+                document.getElementById('headerProfilePic').style.backgroundImage = `url('${picUrl}')`;
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching user data:', error);
+        }
+
+        // Fetch Student Stats
+        try {
+            const [statsRes, testsRes] = await Promise.all([
+                fetch('/api/student/stats'),
+                fetch('/get-mock-tests?category=Higher%20Education')
+            ]);
+
+            if (statsRes.ok && testsRes.ok) {
+                const stats = await statsRes.json();
+                const testsData = await testsRes.json();
+                
+                const totalTests = testsData.mock_tests.length;
+                const completedTests = stats.completed_tests || 0;
+                const pendingTests = Math.max(0, totalTests - completedTests);
+                const completionRate = totalTests > 0 ? Math.round((completedTests / totalTests) * 100) : 0;
+
+                // Update Rank
+                const rankEl = document.getElementById('statRank');
+                if (rankEl) rankEl.textContent = stats.rank || '--';
+
+                // Update Mock Test Stats
+                const pendingTestsEl = document.getElementById('pendingTestsCount');
+                if (pendingTestsEl) pendingTestsEl.textContent = `${pendingTests} Pending Test${pendingTests !== 1 ? 's' : ''}`;
+                
+                const completionBar = document.getElementById('completionBar');
+                if (completionBar) completionBar.style.width = `${completionRate}%`;
+                
+                const completionText = document.getElementById('completionText');
+                if (completionText) completionText.textContent = `${completionRate}% Completion Rate`;
+            }
+        } catch (error) {
+            console.error('Error fetching stats:', error);
+        }
+    });
+</script>
+
+<!-- Page Content -->
+<div class="p-6 md:p-10 max-w-7xl mx-auto w-full space-y-10">
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-primary rounded-2xl p-8 md:p-12 text-white flex flex-col md:flex-row items-center gap-8 shadow-2xl">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+<div class="flex-1 z-10 text-center md:text-left">
+<h1 class="text-4xl md:text-6xl font-black mb-4 leading-tight">Higher Education</h1>
+<p class="text-lg md:text-xl text-primary/10 bg-white/10 inline-block px-4 py-1 rounded-full mb-6 text-white/90">Prepare for GATE, IELTS &amp; More</p>
+<p class="text-white/80 max-w-lg mb-8 text-lg">Start Your Journey today with curated resources and world-class mentors.</p>
+<button onclick="window.location.href='/higher/mock-test'" class="bg-white text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-100 transition-all hover:scale-105 active:scale-95 shadow-lg">
+                        Start Your Journey
+                    </button>
+</div>
+<div class="w-full md:w-1/2 flex justify-center z-10">
+<div class="relative w-full aspect-video bg-white/10 rounded-xl overflow-hidden backdrop-blur-sm border border-white/20">
+<div class="absolute inset-0 bg-cover bg-center opacity-80" data-alt="Educational growth and learning concept illustration" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB2T4a366zfbyaoWs8iT2KzbEjoIXw2jklA2xL_37Lb3-et_JzXwaHg2bSLvjWhDp6dIkqgdl1bYMm7w4_t5SNJ8woXpiOC-aDKohtVykMV1p4YvKOIcPebF661ApJOW5jnWrMFMCprK5MpnwKEbor91_ah0uYFaLPR_4_mKokN5NWP7VBsz0yebvM0foIJq_HQ6PNbYwiSZZLHTXJMVbQjVH5yOEFg0BiVWA9pl-Di-OzTCDdBqjDL7bATBrqPai69BC48HLE2rEc')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- Featured Programs -->
+<section>
+<h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+                    Featured Programs
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- GATE/IELTS Card -->
+<div class="col-span-1 md:col-span-2 lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-sm border border-slate-100 dark:border-slate-800 hover-lift">
+<div class="md:w-1/2 h-64 md:h-auto bg-cover bg-center" data-alt="Students studying for international examinations" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPqAu5cl7-0uiX_Gm8WEzBlg9ZTQBMxwAtpRgTG2Wke9hiSmUwVLET6Qkd1uUHzMOFjSR7NdFKhNh-ryUjitI2HZPnoJ-oWJaCbJyOnpNygVgJ9LxLmCk1RLiAJ6OqIUelKZsFbaFD2CjCfiBgn5ZkUpzccCSPsQwdA6z7WlSSbQ7VbTKmhVDvmLmaH5RYCpJxQdhM5PAHS92srpdsLyECHWCz5CzEbXSlN8A9s4JyqXpiLspqXROPiPk81xQ2qLuknUhqsW4S4JY')"></div>
+<div class="p-8 flex flex-col justify-between flex-1">
+<div>
+<div class="flex items-center gap-2 text-primary mb-3">
+<span class="material-symbols-outlined">book</span>
+<span class="text-sm font-bold uppercase tracking-wider">Exam Prep</span>
+</div>
+<h3 class="text-2xl font-bold mb-2">GATE / IELTS Masterclass</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-6">Master the fundamentals with expert guidance. Access 500+ hours of high-quality video content and structured study materials.</p>
+</div>
+<button onclick="window.location.href='/higher/mock-test'" class="w-full bg-primary text-white py-4 rounded-xl font-bold uppercase tracking-widest text-sm hover:bg-primary/90 transition-colors">
+                                START LEARNING
+                            </button>
+</div>
+</div>
+<!-- Side Stats Cards -->
+<div class="space-y-6">
+<div onclick="window.location.href='/higher/mock-test'" class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover-lift cursor-pointer">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 bg-orange-100 dark:bg-orange-900/30 text-orange-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<div>
+<h3 class="font-bold">Mock Exams</h3>
+<p id="pendingTestsCount" class="text-xs text-slate-500">Loading...</p>
+</div>
+</div>
+<div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div id="completionBar" class="h-full bg-orange-500 w-0 transition-all duration-500"></div>
+</div>
+<p id="completionText" class="mt-3 text-sm font-medium text-slate-600 dark:text-slate-400">Calculating...</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 hover-lift">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-fill">trophy</span>
+</div>
+<div>
+<h3 class="font-bold">Global Rankings</h3>
+<p class="text-xs text-slate-500">Ranked #<span id="statRank">--</span> Global</p>
+</div>
+</div>
+
+<div class="mt-4 flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 bg-slate-200" data-alt="User leaderboard thumbnail 1" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgcFMFzoDqRROi6-5cipgft8t9e6G-4CRh-34FMRpM96YCbXkFGgVNFg851tTZM7mvYlP6TAZP1b9SeGHa6UoeKUBvb_BapPw2oXcJFh0FUKVSYsCZUq2NgSp1iQvO0TUjiUnA5qnDKkkpCmJeJWELx9Xka1RKM2CB3jgtkBUY-ixV0HSwrQWH5PRttFlPnSp1QEURc8IuZpuSUhbKR2bwgZjq_3K47X84BI2F7_XEX1SlvTLaBKE1ZR2wr7yRRC4sCaPiJesBBnA')"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 bg-slate-200" data-alt="User leaderboard thumbnail 2" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvX5MBWVYZ-fooxXyA3eSQXClcfYLhjYI431m2uJFNikKEAdiN1AesOgjLHNZEjHCKRh4HUXWOTUNq3BJjdqjFgY3NlE2-ysN0ItD30SKzoBj4GJ3COanHCote5GYyi5aibZiT8TVR8tFQLdwwRGJsz-edCGIl0yoKrTbM_STh-YX9-RGJ5bju6TCXBlOrPzXO7Yeh-KBZP13tl3g3LbmN53Yv0DZ_-aLCBIc2iaVjS87uWRDikbLE1sF_UU85VnAlMqdAUwE0Krs')"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 bg-slate-200" data-alt="User leaderboard thumbnail 3" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC9LRj0ED1W64WL_rtltjz_4NcamPk22DNLA8fn-VTQe2k82WDrkqbRfmCVwE3EkebVSbApb542lfpPlpkJ6c8v53q7y3dlxrYt9DpxFEpfl3TJRjQ6fDhrOQunPoiQTNS4AlxiD-IujBzLL0B2vI5IgYsqM4CcMB__Jwl9V2vHRCifc0u6uOmKwulK8BEse2DTNOrtw3rMlJt_tjkubyaIRwqib_D3_YRPyN5G59Zg00tLeQ0T4-sx0tVF4m2A2ODeJa0DunxDef0')"></div>
+<div class="w-8 h-8 rounded-full border-2 border-white dark:border-slate-900 bg-slate-800 flex items-center justify-center text-[10px] text-white">+24</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Top Universities -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold uppercase tracking-tight">Top Global Universities</h2>
+<a class="text-primary font-bold text-sm hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- University Card 1 -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800 hover-lift group">
+<div class="h-40 bg-cover bg-center relative" data-alt="IIT Madras campus aerial view" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrSj0qdrxA4_CvcVW7w6tcMh5WT0ba8QJrGme7I2TeKZalV8eT2_9wuQppNENPPeoLOsMolCpmdyVOejeDBdVi7tFM6apwm36IVB8P9DYy8ShIhL65eem1K0O7AIZknhVEvGyNFUDIKMoy7K2GSCDTbpr3kcmAs9Or_zwacp1oiuF3WstzHjlK1LwdwleUGVkdc5EUlzH-rJz70GM9WoJ3cq-6v4iwmAFYB9q8RLuikaUFPAe4hQo8asVLQsUGQhkrhhMyYzeWkZs')">
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 px-3 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
+                                NIRF #1
+                            </div>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">IIT Madras</h3>
+<p class="text-slate-500 text-sm mb-4">Chennai, India</p>
+<div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+<span class="text-xs font-semibold text-slate-400">Engineering</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- University Card 2 -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800 hover-lift group">
+<div class="h-40 bg-cover bg-center relative" data-alt="Stanford University campus architecture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHCDqVwXfFCNOFsA4qiQABKwPXx9qPGsgkXsIuKenLPErW8GSVKjqPLWZcyxz-ZMef-kszBgSod7DCTuefBI8mYgbWXZEpv4KhOYPTLuzAnIi5MrjZsIs3Z4ucHHRhdLWFNSYMB8wP83iU0jS7ZZYNkFp06Wkb2aETP3RhvlJHOyPuf40DkfDEEJHJfMvU2XfRRQXjeMlv48737Qhyb4WMQ7C04RvWWyOmxO5mx1ANwWptiIA5jj3y9sRAAZA0UwG7pnFD47T7JM0')">
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 px-3 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
+                                QS #3
+                            </div>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">Stanford University</h3>
+<p class="text-slate-500 text-sm mb-4">California, USA</p>
+<div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+<span class="text-xs font-semibold text-slate-400">Computer Science</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- University Card 3 -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800 hover-lift group">
+<div class="h-40 bg-cover bg-center relative" data-alt="University of Oxford historic buildings" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAuXthxyw8kpvqz3PAh7ivS38bYo1zhwgegME5_1wD5SjZkx_Q4YhjzZ3CYHWSjmfXD8T42TlpLVwMjh7xkNqhWhTRj1C7OVTKZ7d6W4vtdry-CDbbHGzCxP1CntjyKaVlNWxla3HokZs52va4FkPFtKOSD9FwCXXTR-JZ48YoyExZdYhZVF2VlPxxxk2yBGXYCJAZoh-WqF3_-u8zgwWQDdi72rC5I5vPcT_vdmczBNgLqgP43dRC7JDGKqOaXBhTu37Aksr5u2Uc')">
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 px-3 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
+                                QS #1
+                            </div>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">University of Oxford</h3>
+<p class="text-slate-500 text-sm mb-4">Oxford, UK</p>
+<div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+<span class="text-xs font-semibold text-slate-400">Humanities</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- University Card 4 -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800 hover-lift group">
+<div class="h-40 bg-cover bg-center relative" data-alt="National University of Singapore campus" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPmDhjj6PSKcbLX2otTbridcCt1Yl5mlLju9cnr-eHphcp3ptfPnXvf4OB9ANiTdNCihF5aJ4JQxDcpOf4v-uHcMjgSSkixokeKii8Zy_J70mBCSTOXMJabijI9huwyZ7G9BJNfxx4pxwZrZye1vR-ADpn-ivSEriu-gyaREPqenLgNjtfG4l_zA4ZSTtYbHySOGtgDGkSlTbQlAMi2hXEAVDpwYAvlfxrlZXJxw6R-IlvFZJaf1JMZPH8_ldU6rnmgK8aONefV0Y')">
+<div class="absolute top-3 right-3 bg-white/90 dark:bg-slate-900/90 px-3 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
+                                QS #8
+                            </div>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-lg group-hover:text-primary transition-colors">NUS Singapore</h3>
+<p class="text-slate-500 text-sm mb-4">Kent Ridge, SG</p>
+<div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+<span class="text-xs font-semibold text-slate-400">Business</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-8 text-center text-slate-500 text-sm mt-auto">
+<p>© 2024 RankUp Higher Education Platform. All rights reserved.</p>
+</footer>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function handleProfilePicUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const base64Image = e.target.result;
+            
+            Swal.fire({
+                title: 'Uploading...',
+                text: 'Please wait while your profile picture is updated.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            fetch('/api/upload-profile-pic', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ profile_pic: base64Image })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message === "Profile picture updated successfully!") {
+                    document.getElementById('headerProfilePic').style.backgroundImage = `url('${base64Image}')`;
+                    Swal.fire('Success!', 'Profile picture updated successfully.', 'success');
+                } else {
+                    Swal.fire('Error', data.message || 'Failed to update profile picture.', 'error');
+                }
+            })
+            .catch(error => {
+                console.error("Error updating profile picture:", error);
+                Swal.fire('Error', 'An error occurred while uploading.', 'error');
+            });
+        };
+        reader.readAsDataURL(file);
+    }
+</script>
+</body></html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Technical Hub - RankUp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "rankup": {
+                            "primary": "#4f1dd7",
+                            "dark": "#3a15a0",
+                            "light": "#f3f0ff",
+                            "surface": "#f8fafc"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .hover-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(79, 29, 215, 0.15);
+        }
+        ::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Unified Sidebar -->
+        <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+    <div class="p-6 flex items-center gap-3">
+        <div class="size-9 bg-primary rounded-lg flex items-center justify-center text-white">
+            <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <h2 class="text-xl font-black tracking-tighter text-primary uppercase">RankUp</h2>
+    </div>
+    
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/dashboard">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span class="text-sm">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/find-faculty">
+            <span class="material-symbols-outlined text-[20px]">person_search</span>
+            <span class="text-sm">Find Faculty</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/coding-drill">
+            <span class="material-symbols-outlined text-[20px]">code</span>
+            <span class="text-sm">Coding Practice</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/leaderboard">
+            <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+            <span class="text-sm">Leaderboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/mock-test">
+            <span class="material-symbols-outlined text-[20px]">fact_check</span>
+            <span class="text-sm">Mock Test</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/resources">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span class="text-sm">Resources</span>
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-2xl mb-3">
+            <div class="size-10 rounded-full border-2 border-white dark:border-slate-700 p-0.5">
+                <div id="sideProfilePic" class="w-full h-full rounded-full bg-cover bg-center bg-primary/10 flex items-center justify-center text-xs font-bold text-primary"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p id="sideUserName" class="text-xs font-bold text-slate-900 dark:text-white truncate">Loading...</p>
+                <p class="text-[10px] text-slate-500 truncate uppercase tracking-widest font-bold">Student</p>
+            </div>
+        </div>
+        <button onclick="window.location.href='/logout'" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-50/50 dark:bg-red-900/10 text-red-600 dark:text-red-400 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">logout</span> Logout
+        </button>
+    </div>
+</aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto no-scrollbar bg-background-light dark:bg-background-dark">
+            <!-- Header Integration -->
+            <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 py-4 flex justify-between items-center sticky top-0 z-40">
+                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                    <span>Portal</span>
+                    <span class="material-symbols-outlined text-xs">chevron_right</span>
+                    <span class="text-slate-900 dark:text-white font-medium">Technical Hub</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors relative">
+                        <span class="material-symbols-outlined">notifications</span>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+                    </button>
+                    <button onclick="window.location.href='/student/compiler'" class="bg-primary hover:bg-opacity-90 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm">
+                        Resume Practice
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-8 max-w-7xl mx-auto space-y-10">
+                <!-- Page Introduction -->
+                <section>
+                    <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Technical Hub</h2>
+                    <p class="text-slate-500 mt-2 text-lg max-w-2xl">Master the foundations of Computer Science and sharpen your programming skills for top-tier placements.</p>
+                </section>
+
+                <!-- Choose Your Topic (Topic Grid) -->
+                <section>
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Practice by Topic</h3>
+                            <p class="text-slate-500 text-sm mt-1">Select a subject to start practicing multiple choice questions.</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest rounded-full">3x3 Grid</span>
+                        </div>
+                    </div>
+
+                    <div id="topicGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Java -->
+                        <div onclick="startQuiz('Java')" class="hover-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col group cursor-pointer relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 -mr-8 -mt-8 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="w-14 h-14 bg-orange-50 dark:bg-orange-900/30 rounded-2xl flex items-center justify-center text-orange-600 dark:text-orange-400 mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors relative z-10">
+                                <span class="material-symbols-outlined text-3xl">coffee</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2 relative z-10">Java</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-6 relative z-10">OOPs, Collections, Multithreading, and JVM internals.</p>
+                            <div class="mt-auto flex items-center justify-between relative z-10">
+                                <span class="text-sm font-bold text-orange-600">Start MCQs</span>
+                                <span class="material-symbols-outlined text-orange-600 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+
+                        <!-- C++ -->
+                        <div onclick="startQuiz('C++')" class="hover-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col group cursor-pointer relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 -mr-8 -mt-8 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="w-14 h-14 bg-blue-50 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center text-blue-600 dark:text-blue-400 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors relative z-10">
+                                <span class="material-symbols-outlined text-3xl">terminal</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2 relative z-10">C++</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-6 relative z-10">Pointers, STL, Memory Management, and Data Structures.</p>
+                            <div class="mt-auto flex items-center justify-between relative z-10">
+                                <span class="text-sm font-bold text-blue-600">Start MCQs</span>
+                                <span class="material-symbols-outlined text-blue-600 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+
+                        <!-- Python -->
+                        <div onclick="startQuiz('Python')" class="hover-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col group cursor-pointer relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-500/5 -mr-8 -mt-8 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="w-14 h-14 bg-yellow-50 dark:bg-yellow-900/30 rounded-2xl flex items-center justify-center text-yellow-600 dark:text-yellow-400 mb-6 group-hover:bg-yellow-600 group-hover:text-white transition-colors relative z-10">
+                                <span class="material-symbols-outlined text-3xl">data_object</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2 relative z-10">Python</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-6 relative z-10">Decorators, Generators, Libraries, and scripting basics.</p>
+                            <div class="mt-auto flex items-center justify-between relative z-10">
+                                <span class="text-sm font-bold text-yellow-600">Start MCQs</span>
+                                <span class="material-symbols-outlined text-yellow-600 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+
+                        <!-- OS -->
+                        <div onclick="startQuiz('OS')" class="hover-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col group cursor-pointer relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-purple-500/5 -mr-8 -mt-8 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="w-14 h-14 bg-purple-50 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center text-purple-600 dark:text-purple-400 mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors relative z-10">
+                                <span class="material-symbols-outlined text-3xl">settings_input_component</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2 relative z-10">OS</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-6 relative z-10">Process scheduling, Deadlocks, Memory, and File Systems.</p>
+                            <div class="mt-auto flex items-center justify-between relative z-10">
+                                <span class="text-sm font-bold text-purple-600">Start MCQs</span>
+                                <span class="material-symbols-outlined text-purple-600 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Networking -->
+                        <div onclick="startQuiz('Networking')" class="hover-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col group cursor-pointer relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 -mr-8 -mt-8 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="w-14 h-14 bg-emerald-50 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center text-emerald-600 dark:text-emerald-400 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors relative z-10">
+                                <span class="material-symbols-outlined text-3xl">lan</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2 relative z-10">Networking</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-6 relative z-10">OSI Model, TCP/IP, Routing, and Security protocols.</p>
+                            <div class="mt-auto flex items-center justify-between relative z-10">
+                                <span class="text-sm font-bold text-emerald-600">Start MCQs</span>
+                                <span class="material-symbols-outlined text-emerald-600 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+
+                        <!-- DBMS -->
+                        <div onclick="startQuiz('DBMS')" class="hover-card bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col group cursor-pointer relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-red-500/5 -mr-8 -mt-8 rounded-full group-hover:scale-150 transition-transform duration-500"></div>
+                            <div class="w-14 h-14 bg-red-50 dark:bg-red-900/30 rounded-2xl flex items-center justify-center text-red-600 dark:text-red-400 mb-6 group-hover:bg-red-600 group-hover:text-white transition-colors relative z-10">
+                                <span class="material-symbols-outlined text-3xl">database</span>
+                            </div>
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white mb-2 relative z-10">DBMS</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed mb-6 relative z-10">SQL Queries, Normalization, ACID properties, and Indexing.</p>
+                            <div class="mt-auto flex items-center justify-between relative z-10">
+                                <span class="text-sm font-bold text-red-600">Start MCQs</span>
+                                <span class="material-symbols-outlined text-red-600 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quiz Interface (Initially Hidden) -->
+                <section id="quizSection" class="hidden bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 shadow-2xl animate-in slide-in-from-bottom-10 duration-500 relative">
+                    <button onclick="closeQuiz()" class="absolute top-6 right-6 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                    <div class="max-w-3xl mx-auto">
+                        <div class="flex items-center gap-3 mb-8">
+                            <span id="quizTopicBadge" class="px-4 py-1.5 bg-primary/10 text-primary text-xs font-black uppercase tracking-widest rounded-full">TOPIC</span>
+                            <span id="quizProgress" class="text-sm text-slate-500 font-bold">Question 1 of 10</span>
+                        </div>
+                        <h2 id="quizQuestionText" class="text-2xl font-black text-slate-900 dark:text-white mb-10 leading-tight">Loading question...</h2>
+                        <div id="quizOptions" class="grid grid-cols-1 gap-4">
+                            <!-- Options go here -->
+                        </div>
+                        <div class="mt-12 flex justify-between items-center border-t border-slate-100 dark:border-slate-800 pt-8">
+                            <button id="prevBtn" onclick="changeQuestion(-1)" class="px-6 py-3 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all disabled:opacity-30">Previous</button>
+                            <button id="nextBtn" onclick="changeQuestion(1)" class="px-8 py-3 bg-primary text-white rounded-xl text-sm font-black shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all">Next Question</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let selectedAnswers = {}; // Stores index of selected label
+        let score = 0;
+
+        async function loadProfile() {
+             try {
+                const response = await fetch('/api/me');
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('sideUserName').textContent = data.name;
+                    const sideProfilePic = document.getElementById('sideProfilePic');
+                    if (data.profile_pic) {
+                         const picUrl = data.profile_pic.startsWith('http') ? data.profile_pic : '/static/uploads/' + data.profile_pic;
+                         sideProfilePic.style.backgroundImage = `url('${picUrl}')`;
+                         sideProfilePic.textContent = '';
+                    } else {
+                         sideProfilePic.textContent = data.name.substring(0, 2).toUpperCase();
+                         sideProfilePic.style.backgroundImage = 'none';
+                    }
+                }
+            } catch (error) { console.error(error); }
+        }
+
+        async function startQuiz(topic) {
+            document.getElementById('topicGrid').classList.add('hidden');
+            const quizSection = document.getElementById('quizSection');
+            quizSection.classList.remove('hidden');
+            document.getElementById('quizTopicBadge').textContent = topic;
+            
+            // Re-initialize
+            currentQuestions = [];
+            currentIndex = 0;
+            selectedAnswers = {};
+            score = 0;
+            document.getElementById('quizQuestionText').textContent = "Loading questions...";
+            document.getElementById('quizOptions').innerHTML = '';
+
+            try {
+                const response = await fetch(`/api/technical/questions/${topic}`);
+                if (response.ok) {
+                    const data = await response.json();
+                    currentQuestions = data.questions;
+                    if (currentQuestions.length > 0) {
+                        displayQuestion();
+                    } else {
+                        document.getElementById('quizQuestionText').textContent = "No questions found for this topic. Administrator will add them soon.";
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading quiz:', error);
+            }
+        }
+
+        function displayQuestion() {
+            const q = currentQuestions[currentIndex];
+            document.getElementById('quizProgress').textContent = `Question ${currentIndex + 1} of ${currentQuestions.length}`;
+            document.getElementById('quizQuestionText').textContent = q.question;
+            
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            
+            const labels = ['A', 'B', 'C', 'D'];
+            const hasAnswered = selectedAnswers[currentIndex] !== undefined;
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = selectedAnswers[currentIndex] === idx;
+                const isCorrect = opt === q.answer;
+                
+                let btnClass = "w-full text-left p-5 rounded-2xl border transition-all flex items-center gap-4 group ";
+                let iconClass = "w-10 h-10 rounded-xl flex items-center justify-center font-black transition-colors ";
+
+                if (!hasAnswered) {
+                    btnClass += "border-slate-200 dark:border-slate-800 hover:border-primary hover:bg-primary/5";
+                    iconClass += "bg-slate-100 dark:bg-slate-800 text-slate-500 group-hover:bg-primary group-hover:text-white";
+                } else {
+                    if (isCorrect) {
+                        btnClass += "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 ring-2 ring-emerald-500/20";
+                        iconClass += "bg-emerald-500 text-white";
+                    } else if (isSelected) {
+                        btnClass += "border-red-500 bg-red-50 dark:bg-red-900/20 ring-2 ring-red-500/20";
+                        iconClass += "bg-red-500 text-white";
+                    } else {
+                        btnClass += "border-slate-200 dark:border-slate-800 opacity-50";
+                        iconClass += "bg-slate-100 dark:bg-slate-800 text-slate-400";
+                    }
+                }
+
+                const btn = document.createElement('button');
+                btn.className = btnClass;
+                btn.disabled = hasAnswered;
+                btn.onclick = () => selectOption(idx);
+                
+                btn.innerHTML = `
+                    <div class="${iconClass}">${labels[idx]}</div>
+                    <div class="flex-1">
+                        <span class="text-slate-700 dark:text-slate-300 font-bold">${opt}</span>
+                        ${hasAnswered && isCorrect ? '<span class="ml-2 text-[10px] uppercase font-black text-emerald-600 tracking-wider">Correct</span>' : ''}
+                        ${hasAnswered && isSelected && !isCorrect ? '<span class="ml-2 text-[10px] uppercase font-black text-red-600 tracking-wider">Incorrect</span>' : ''}
+                    </div>
+                    ${hasAnswered && isCorrect ? '<span class="material-symbols-outlined text-emerald-600">check_circle</span>' : ''}
+                    ${hasAnswered && isSelected && !isCorrect ? '<span class="material-symbols-outlined text-red-600">cancel</span>' : ''}
+                `;
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('prevBtn').disabled = (currentIndex === 0);
+            document.getElementById('nextBtn').textContent = (currentIndex === currentQuestions.length - 1) ? "Finish Quiz" : "Next Question";
+            document.getElementById('nextBtn').disabled = !hasAnswered;
+        }
+
+        function selectOption(idx) {
+            selectedAnswers[currentIndex] = idx;
+            if (currentQuestions[currentIndex].options[idx] === currentQuestions[currentIndex].answer) {
+                score++;
+            }
+            displayQuestion();
+        }
+
+        function changeQuestion(dir) {
+            currentIndex += dir;
+            if (currentIndex >= 0 && currentIndex < currentQuestions.length) {
+                displayQuestion();
+            } else if (currentIndex >= currentQuestions.length) {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            const percentage = Math.round((score / currentQuestions.length) * 100);
+            let message = "Keep practicing to improve your technical depth.";
+            let icon = "school";
+            let color = "indigo";
+
+            if (percentage >= 80) {
+                message = "Outstanding performance! You're ready for top-tier placements.";
+                icon = "emoji_events";
+                color = "emerald";
+            } else if (percentage >= 50) {
+                message = "Good job! Focus on the highlighted gaps to achieve mastery.";
+                icon = "trending_up";
+                color = "blue";
+            }
+
+            document.getElementById('quizSection').innerHTML = `
+                <div class="text-center py-12">
+                    <div class="w-24 h-24 bg-${color}-100 dark:bg-${color}-900/30 text-${color}-600 rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
+                        <span class="material-symbols-outlined text-5xl">${icon}</span>
+                    </div>
+                    <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-2">Quiz Results</h2>
+                    <p class="text-slate-500 mb-8 max-w-sm mx-auto font-medium">${message}</p>
+                    
+                    <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto mb-10">
+                        <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-100 dark:border-slate-800">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Score</p>
+                            <p class="text-3xl font-black text-slate-900 dark:text-white">${score}/${currentQuestions.length}</p>
+                        </div>
+                        <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-100 dark:border-slate-800">
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Accuracy</p>
+                            <p class="text-3xl font-black text-slate-900 dark:text-white">${percentage}%</p>
+                        </div>
+                    </div>
+
+                    <button onclick="location.reload()" class="px-10 py-4 bg-primary text-white rounded-2xl font-black shadow-xl shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-1 transition-all">
+                        Practice More Topics
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeQuiz() {
+            if (currentIndex > 0 && !confirm("Are you sure you want to exit? Your progress will not be saved.")) return;
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('topicGrid').classList.remove('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProfile);
+    </script>
+</body>
+</html>

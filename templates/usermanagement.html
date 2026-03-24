@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "neutral-light": "#ebe8f3",
+                        "neutral-dark": "#2d2745",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: #ebe8f3;
+            color: #4f1dd7;
+        }
+        tr:hover {
+            background-color: rgba(79, 29, 215, 0.03);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col justify-between py-6">
+<div class="flex flex-col gap-8 px-4">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary rounded-lg p-2 flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">trending_up</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-none">RankUp</h1>
+<p class="text-primary text-xs font-semibold tracking-wider">ADMIN CONSOLE</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/dashboard">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-semibold" href="/admin/user-management">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm">User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/content-hub">
+<span class="material-symbols-outlined text-xl">library_books</span>
+<span class="text-sm">Content Hub</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/test-portal">
+<span class="material-symbols-outlined text-xl">school</span>
+<span class="text-sm">Test Portal</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/rankings">
+<span class="material-symbols-outlined text-xl">trophy</span>
+<span class="text-sm">Rankings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/notifications">
+<span class="material-symbols-outlined text-xl">campaign</span>
+<span class="text-sm">Broadcast</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1 px-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/config">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm">Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/profile">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+<span class="text-sm">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors mt-2" href="javascript:void(0)" onclick="logout()">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto flex flex-col bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="flex items-center justify-between px-8 py-6 bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">trending_up</span>
+</div>
+<h2 class="text-2xl font-bold tracking-tight">User Management</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-neutral-light dark:bg-neutral-dark hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-neutral-light dark:bg-neutral-dark hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">account_circle</span>
+</button>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto w-full space-y-6">
+<!-- Search & Actions -->
+<div class="flex flex-col md:flex-row gap-4 items-start md:items-center">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input id="searchInput" oninput="applyFilter(currentFilter)" class="w-full pl-10 pr-4 py-2.5 rounded-lg border-none bg-white dark:bg-background-dark ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all text-sm outline-none" placeholder="Search by name, ID, or email..." type="text"/>
+</div><div class="flex bg-neutral-light dark:bg-neutral-dark p-1 rounded-xl w-full md:w-auto overflow-x-auto">
+<button id="filterAll" onclick="applyFilter('All')" class="px-6 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-background-dark text-primary shadow-sm transition-all whitespace-nowrap">All Users</button>
+<button id="filterFaculty" onclick="applyFilter('Faculty')" class="px-6 py-2 rounded-lg text-sm font-medium text-slate-500 hover:text-primary transition-all whitespace-nowrap">Faculty</button>
+<button id="filterStudents" onclick="applyFilter('Students')" class="px-6 py-2 rounded-lg text-sm font-medium text-slate-500 hover:text-primary transition-all whitespace-nowrap">Students</button>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<div class="hidden sm:flex items-center gap-2 text-xs text-slate-500 bg-primary/5 px-3 py-2 rounded-lg border border-primary/10">
+<span class="material-symbols-outlined text-base">info</span>
+<span>Restricted: Only admins can create new accounts.</span>
+</div>
+<button onclick="document.getElementById('addUserModal').classList.remove('hidden')" class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-lg shadow-primary/20 active:scale-95">
+<span class="material-symbols-outlined">add</span>
+                        Add User
+                    </button>
+</div>
+</div>
+<!-- Stats Overview (Optional but fits RankUp style) -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<p class="text-sm text-slate-500 mb-1">Total Users</p>
+<p class="text-2xl font-bold">1,248</p>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<p class="text-sm text-slate-500 mb-1">Active Faculty</p>
+<p class="text-2xl font-bold text-primary">84</p>
+</div>
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<p class="text-sm text-slate-500 mb-1">Enrolled Students</p>
+<p class="text-2xl font-bold text-emerald-600">1,164</p>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white dark:bg-background-dark rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-neutral-dark/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">User Profile</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">RankUp ID</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Role</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="usersTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Dynamic content will be inserted here via JS -->
+</tbody>
+<tr class="transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-primary">AJ</div>
+<div>
+<p class="text-sm font-semibold">Alice Johnson</p>
+<p class="text-xs text-slate-500">alice@rankup.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-600 dark:text-slate-400">RU-1010</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">Faculty</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg text-slate-500 hover:bg-neutral-light dark:hover:bg-neutral-dark hover:text-primary transition-all" title="View Profile">
+<span class="material-symbols-outlined text-lg">person</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-neutral-light dark:hover:bg-neutral-dark hover:text-primary transition-all" title="Reset Password">
+<span class="material-symbols-outlined text-lg">lock_reset</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 transition-all" title="Block User">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Entry 2 -->
+<tr class="transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-primary">BS</div>
+<div>
+<p class="text-sm font-semibold">Bob Smith</p>
+<p class="text-xs text-slate-500">bob@rankup.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-600 dark:text-slate-400">RU-5021</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">Student</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg text-slate-500 hover:bg-neutral-light dark:hover:bg-neutral-dark hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">person</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-neutral-light dark:hover:bg-neutral-dark hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">lock_reset</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 transition-all">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Entry 3 -->
+<tr class="transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-primary">CD</div>
+<div>
+<p class="text-sm font-semibold">Charlie Davis</p>
+<p class="text-xs text-slate-500">charlie@rankup.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-600 dark:text-slate-400">RU-1035</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">Faculty</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span> Inactive
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg text-slate-500 hover:bg-neutral-light dark:hover:bg-neutral-dark hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">person</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-neutral-light dark:hover:bg-neutral-dark hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">lock_reset</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 transition-all">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Entry 4 -->
+<tr class="transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-primary">DP</div>
+<div>
+<p class="text-sm font-semibold">Diana Prince</p>
+<p class="text-xs text-slate-500">diana@rankup.edu</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-mono text-slate-600 dark:text-slate-400">RU-9012</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">Student</span>
+</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-2 rounded-lg text-slate-500 hover:bg-neutral-light dark:hover:bg-neutral-dark hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">person</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-neutral-light dark:hover:bg-neutral-dark hover:text-primary transition-all">
+<span class="material-symbols-outlined text-lg">lock_reset</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 transition-all">
+<span class="material-symbols-outlined text-lg">block</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<p class="text-sm text-slate-500" id="userCountText">Showing 0 of 0 users</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-sm hover:bg-neutral-light dark:hover:bg-neutral-dark disabled:opacity-50 transition-colors" disabled="">Previous</button>
+<button class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-sm hover:bg-neutral-light dark:hover:bg-neutral-dark transition-colors" disabled="">Next</button>
+</div>
+</div>
+</div>
+<!-- Restriction Footer Note -->
+<div class="flex justify-center pt-4">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-400 uppercase tracking-widest">
+<span class="material-symbols-outlined text-base">verified_user</span>
+                    Secured Administrative Access
+                </div>
+</div>
+</div>
+
+<!-- Add User Modal (Hidden by Default) -->
+<div id="addUserModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+    <div class="bg-white dark:bg-background-dark rounded-xl shadow-xl w-full max-w-md p-6">
+        <h3 class="text-lg font-bold mb-4">Add New User</h3>
+        <form id="addUserForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium mb-1">Full Name</label>
+                <input type="text" id="addName" required class="w-full px-4 py-2 rounded-lg border ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all text-sm outline-none dark:bg-background-dark" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Email <span class="text-[10px] text-slate-400 font-normal">(Faculty use @college.edu)</span></label>
+                <input type="email" id="addEmail" required class="w-full px-4 py-2 rounded-lg border ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all text-sm outline-none dark:bg-background-dark" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Register ID Prefix <span class="text-[10px] text-slate-400 font-normal">(e.g. sse / h / admin)</span></label>
+                <input type="text" id="addRegisterId" required class="w-full px-4 py-2 rounded-lg border ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all text-sm outline-none dark:bg-background-dark" placeholder="ID Number / Prefix" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Password</label>
+                <input type="password" id="addPassword" required class="w-full px-4 py-2 rounded-lg border ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all text-sm outline-none dark:bg-background-dark" />
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Role</label>
+                <select id="addRole" required class="w-full px-4 py-2 rounded-lg border ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all text-sm outline-none dark:bg-background-dark">
+                    <option value="Placement Student">Placement Student</option>
+                    <option value="Faculty">Faculty</option>
+                    <option value="Higher Education">Higher Education</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">Department</label>
+                <input type="text" id="addDepartment" class="w-full px-4 py-2 rounded-lg border ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all text-sm outline-none dark:bg-background-dark" placeholder="e.g. CSE, ECE, Mechanical" />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Age</label>
+                    <input type="number" id="addAge" class="w-full px-4 py-2 rounded-lg border ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all text-sm outline-none dark:bg-background-dark" placeholder="Age" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Gender</label>
+                    <select id="addGender" class="w-full px-4 py-2 rounded-lg border ring-1 ring-slate-200 dark:ring-slate-800 focus:ring-2 focus:ring-primary transition-all text-sm outline-none dark:bg-background-dark">
+                        <option value="">Select</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div id="addError" class="hidden text-red-500 text-sm font-semibold"></div>
+            <div class="flex justify-end gap-2 mt-6">
+                <button type="button" onclick="document.getElementById('addUserModal').classList.add('hidden')" class="px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">Cancel</button>
+                <button type="submit" id="submitAddBtn" class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg font-semibold text-sm transition-all">Create User</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchUsers();
+        fetchAdminProfile();
+    });
+
+    async function fetchAdminProfile() {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                
+                document.getElementById('userNameDisplay').textContent = data.name;
+                document.getElementById('userRoleDisplay').textContent = data.email || 'Admin';
+
+                let picUrl = data.profile_pic;
+                if (!picUrl) {
+                    picUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.name) + '&background=random';
+                } else if (!picUrl.startsWith('http')) {
+                    picUrl = '/static/uploads/' + picUrl; // assuming local upload
+                }
+                
+                document.getElementById('headerProfilePic').src = picUrl;
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching admin data:', error);
+        }
+    }
+
+    let allUsers = [];
+    let currentFilter = 'All';
+
+    async function fetchUsers() {
+        try {
+            const response = await fetch('/api/admin/users');
+            if (response.ok) {
+                const data = await response.json();
+                allUsers = data.users;
+                applyFilter('All');
+            } else if (response.status === 403) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching users:', error);
+        }
+    }
+
+    function applyFilter(filter) {
+        currentFilter = filter;
+        
+        const btns = {
+            'All': document.getElementById('filterAll'),
+            'Faculty': document.getElementById('filterFaculty'),
+            'Students': document.getElementById('filterStudents')
+        };
+        
+        for (const [key, btn] of Object.entries(btns)) {
+            if (key === filter) {
+                btn.className = "px-6 py-2 rounded-lg text-sm font-semibold bg-white dark:bg-background-dark text-primary shadow-sm transition-all whitespace-nowrap";
+            } else {
+                btn.className = "px-6 py-2 rounded-lg text-sm font-medium text-slate-500 hover:text-primary transition-all whitespace-nowrap";
+            }
+        }
+
+        const searchTerm = (document.getElementById('searchInput').value || '').toLowerCase();
+        
+        const filteredUsers = allUsers.filter(user => {
+            let passesRole = false;
+            if (filter === 'All') {
+                passesRole = true;
+            } else if (filter === 'Faculty') {
+                passesRole = (user.role === 'Faculty');
+            } else if (filter === 'Students') {
+                passesRole = (user.role !== 'Faculty' && user.role !== 'Admin');
+            }
+
+            let passesSearch = true;
+            if (searchTerm) {
+                const name = (user.name || '').toLowerCase();
+                const email = (user.email || '').toLowerCase();
+                const reg = (user.register_number || '').toLowerCase();
+                passesSearch = name.includes(searchTerm) || email.includes(searchTerm) || reg.includes(searchTerm);
+            }
+
+            return passesRole && passesSearch;
+        });
+
+        renderUsers(filteredUsers);
+    }
+
+    function renderUsers(users) {
+        const tbody = document.getElementById('usersTableBody');
+        tbody.innerHTML = '';
+        document.getElementById('userCountText').textContent = `Showing ${users.length} of ${users.length} users`;
+
+        users.forEach(user => {
+            const tr = document.createElement('tr');
+            tr.className = 'transition-colors';
+            
+            const initials = user.name.substring(0, 2).toUpperCase();
+            const roleColorClass = user.role === 'Admin' ? 'bg-red-100 text-red-700' : 
+                                   user.role === 'Faculty' ? 'bg-purple-100 text-purple-700' : 
+                                   'bg-blue-100 text-blue-700';
+
+            const statusMarkup = user.status === 'Active' 
+                ? `<span class="flex items-center gap-1.5 text-xs font-medium text-emerald-600"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Active</span>`
+                : `<span class="flex items-center gap-1.5 text-xs font-medium text-red-600"><span class="w-2 h-2 rounded-full bg-red-500"></span> Blocked</span>`;
+
+            tr.innerHTML = `
+                <td class="px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-primary">${initials}</div>
+                        <div>
+                            <p class="text-sm font-semibold">${user.name}</p>
+                            <p class="text-xs text-slate-500">${user.email}</p>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-4 text-sm font-mono text-slate-600 dark:text-slate-400">${user.register_number}</td>
+                <td class="px-6 py-4">
+                    <span class="px-2.5 py-1 text-xs font-medium rounded-full ${roleColorClass} dark:bg-opacity-30">${user.role}</span>
+                </td>
+                <td class="px-6 py-4">${statusMarkup}</td>
+                <td class="px-6 py-4 text-right">
+                    <div class="flex items-center justify-end gap-2">
+                        <button class="p-2 rounded-lg text-slate-500 hover:bg-neutral-light hover:text-primary transition-all" title="View Profile"><span class="material-symbols-outlined text-lg">person</span></button>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // Add User Form Submission
+    document.getElementById('addUserForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitAddBtn');
+        const errorDiv = document.getElementById('addError');
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating...';
+        errorDiv.classList.add('hidden');
+
+        const payload = {
+            name: document.getElementById('addName').value,
+            email: document.getElementById('addEmail').value,
+            register_number: document.getElementById('addRegisterId').value,
+            password: document.getElementById('addPassword').value,
+            role: document.getElementById('addRole').value,
+            department: document.getElementById('addDepartment').value,
+            age: document.getElementById('addAge').value || null,
+            gender: document.getElementById('addGender').value || null
+        };
+
+        try {
+            const response = await fetch('/api/admin/add-user', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+                document.getElementById('addUserModal').classList.add('hidden');
+                document.getElementById('addUserForm').reset();
+                fetchUsers(); // Refresh the table
+            } else {
+                errorDiv.textContent = data.error || 'Failed to add user';
+                errorDiv.classList.remove('hidden');
+            }
+        } catch (error) {
+            errorDiv.textContent = 'Network error occurred.';
+            errorDiv.classList.remove('hidden');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Create User';
+        }
+    });
+    function logout() {
+        window.location.href = '/logout';
+    }
+</script>
+</body></html>

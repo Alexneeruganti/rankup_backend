@@ -1,0 +1,38 @@
+126: # --- Student Pages ---
+164: @role_required(['Faculty'])
+170: @role_required(['Faculty'])
+183: # --- Higher Education Student Pages ---
+188: # --- Faculty Pages ---
+210: @role_required(['Faculty'])
+250: @role_required(['Placement Student', 'Student'])
+255: @role_required(['Higher Education'])
+260: @role_required(['Faculty'])
+275: @role_required(['Faculty'])
+281: @role_required(['Faculty'])
+287: @role_required(['Placement Student', 'Student'])
+292: @role_required(['Placement Student', 'Student', 'Higher Education'])
+297: @role_required(['Placement Student', 'Student', 'Higher Education'])
+302: @role_required(['Placement Student', 'Student'])
+371: @role_required(['Placement Student', 'Student', 'Higher Education'])
+395: @role_required(['Faculty'])
+664:         cursor.execute("SELECT id, name, email, department, profile_pic FROM users WHERE role = 'Faculty'")
+685:         return jsonify({"error": "Faculty ID is required"}), 400
+702: @role_required(['Faculty'])
+730: @role_required(['Faculty'])
+793:         else: # Student roles
+815: @role_required(['Faculty', 'Admin'])
+823:             # Faculty can only delete their own resources
+840:             WHERE u.role IN ('Placement Student', 'Student')
+1108:     role = data.get("role", "Student") # Student or Faculty
+1146:         # Fetch all users where role is Faculty
+1147:         cursor.execute("SELECT id, name, department, register_number FROM users WHERE role = 'Faculty'")
+1402:         return jsonify({"message": "Student removed from class successfully"}), 200
+1444:             # Admins and Faculty can see all resources or their own (simplified to all for now)
+1461:             # Students only see resources from faculty they are connected to
+1831:             (faculty_id, title, duration_minutes, "Higher Education")
+2163:         if cat_rec and cat_rec[0] == "Higher Education":
+2178:         if category == "Higher Education":
+2262:         cursor.execute("SELECT COUNT(*) FROM users WHERE role = 'Student'")
+2265:         cursor.execute("SELECT COUNT(*) FROM users WHERE role = 'Faculty'")
+2274:         cursor.execute("SELECT COUNT(*) FROM users WHERE role = 'Student' AND placement_status = 'Placed'")
+2443:         student_name = user_record[0] if user_record else "Unknown Student"

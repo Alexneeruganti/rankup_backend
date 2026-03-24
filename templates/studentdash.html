@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "rankup": {
+                            "primary": "#4f1dd7",
+                            "dark": "#3a15a0",
+                            "light": "#f3f0ff",
+                            "surface": "#f8fafc"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>RankUp - Student Dashboard</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+    <div class="p-6 flex items-center gap-3">
+        <div class="size-9 bg-primary rounded-lg flex items-center justify-center text-white">
+            <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <h2 class="text-xl font-black tracking-tighter text-primary uppercase">RankUp</h2>
+    </div>
+    
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary/10 text-primary font-bold shadow-sm transition-all" href="/student/dashboard">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span class="text-sm">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/find-faculty">
+            <span class="material-symbols-outlined text-[20px]">person_search</span>
+            <span class="text-sm">Find Faculty</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/coding-drill">
+            <span class="material-symbols-outlined text-[20px]">code</span>
+            <span class="text-sm">Coding Practice</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/leaderboard">
+            <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+            <span class="text-sm">Leaderboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/mock-test">
+            <span class="material-symbols-outlined text-[20px]">fact_check</span>
+            <span class="text-sm">Mock Test</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/resources">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span class="text-sm">Resources</span>
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-2xl mb-3">
+            <div class="size-10 rounded-full border-2 border-white dark:border-slate-700 p-0.5">
+                <div id="sideProfilePic" class="w-full h-full rounded-full bg-cover bg-center bg-primary/10 flex items-center justify-center text-xs font-bold text-primary"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p id="sideUserName" class="text-xs font-bold text-slate-900 dark:text-white truncate">Loading...</p>
+                <p class="text-[10px] text-slate-500 truncate uppercase tracking-widest font-bold">Student</p>
+            </div>
+        </div>
+        <button onclick="window.location.href='/logout'" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-50/50 dark:bg-red-900/10 text-red-600 dark:text-red-400 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">logout</span> Logout
+        </button>
+    </div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark">
+<!-- Header Banner -->
+<header class="bg-primary px-6 lg:px-10 py-8 text-white relative overflow-hidden">
+<!-- Abstract Pattern Background -->
+<div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+<div class="flex justify-between items-start relative z-10">
+<div>
+<p class="text-white/90 bg-white/20 inline-block px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-2">Welcome Back</p>
+<h1 id="userNameDisplay" class="text-3xl lg:text-4xl font-black tracking-tight mb-2">Loading...</h1>
+<a class="flex items-center gap-4 group cursor-pointer hover:bg-white/10 p-2 -m-2 rounded-xl transition-all" href="/studentprofile">
+<div class="size-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/30 transition-all">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div class="size-12 rounded-full border-2 border-white/20 p-0.5 group-hover:border-white/50 transition-all">
+<div id="userProfilePic" class="w-full h-full rounded-full bg-cover bg-center bg-white/10" data-alt="Student profile avatar placeholder"></div>
+</div>
+</a>
+</div>
+</div>
+</header>
+
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                document.getElementById('userNameDisplay').textContent = data.name.toUpperCase();
+                document.getElementById('sideUserName').textContent = data.name;
+                
+                let picUrl = data.profile_pic;
+                if (!picUrl) {
+                    picUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.name) + '&background=random';
+                } else if (!picUrl.startsWith('http') && !picUrl.startsWith('data:image')) {
+                    picUrl = '/static/uploads/' + picUrl;
+                }
+                
+                document.getElementById('userProfilePic').style.backgroundImage = `url('${picUrl}')`;
+                
+                const sideProfilePic = document.getElementById('sideProfilePic');
+                sideProfilePic.style.backgroundImage = `url('${picUrl}')`;
+                if (!data.profile_pic) {
+                    sideProfilePic.textContent = data.name.substring(0, 2).toUpperCase();
+                } else {
+                    sideProfilePic.textContent = '';
+                }
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching user data:', error);
+        }
+
+        // Fetch Student Stats
+        try {
+            const statsRes = await fetch('/api/student/stats');
+            if (statsRes.ok) {
+                const stats = await statsRes.json();
+                document.getElementById('statRank').textContent = stats.rank;
+                document.getElementById('statScore').textContent = stats.score;
+                document.getElementById('statTests').textContent = stats.completed_tests;
+            }
+        } catch (error) {
+            console.error('Error fetching stats:', error);
+        }
+    });
+</script>
+</header>
+<!-- Announcements Section -->
+<div id="announcementContainer" class="px-6 lg:px-10 mb-8 hidden">
+    <div class="max-w-7xl mx-auto">
+        <div id="announcementList" class="space-y-4">
+            <!-- Announcements will be injected here -->
+        </div>
+    </div>
+</div>
+
+<script>
+    async function fetchAnnouncements() {
+        try {
+            const response = await fetch('/get-announcements?category=Students Only');
+            if (response.ok) {
+                const announcements = await response.json();
+                const container = document.getElementById('announcementContainer');
+                const list = document.getElementById('announcementList');
+                
+                if (announcements.length > 0) {
+                    container.classList.remove('hidden');
+                    list.innerHTML = announcements.map(ann => `
+                        <div class="bg-indigo-600/10 border border-indigo-200 dark:border-indigo-900/50 rounded-2xl p-4 flex items-start gap-4 animate-in fade-in slide-in-from-top-4 duration-500">
+                            <div class="size-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined">campaign</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="font-bold text-indigo-900 dark:text-indigo-100">${ann.title}</h4>
+                                    <span class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest">${ann.date_string}</span>
+                                </div>
+                                <p class="text-sm text-indigo-800/80 dark:text-indigo-200/80 leading-relaxed">${ann.message}</p>
+                            </div>
+                            <button onclick="this.parentElement.remove(); if(document.getElementById('announcementList').children.length === 0) document.getElementById('announcementContainer').classList.add('hidden')" class="text-indigo-400 hover:text-indigo-600 transition-colors">
+                                <span class="material-symbols-outlined text-sm">close</span>
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching announcements:', error);
+        }
+    }
+    document.addEventListener('DOMContentLoaded', fetchAnnouncements);
+</script>
+
+<!-- Quick Stats Bar -->
+<div class="px-6 lg:px-10 -mt-6 relative z-20">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-xl shadow-primary/5 border border-white dark:border-slate-800 flex items-center gap-4">
+            <div class="size-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                <span class="material-symbols-outlined">emoji_events</span>
+            </div>
+            <div>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Global Rank</p>
+                <p id="statRank" class="text-xl font-black text-slate-900 dark:text-white">--</p>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-xl shadow-primary/5 border border-white dark:border-slate-800 flex items-center gap-4">
+            <div class="size-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                <span class="material-symbols-outlined">stars</span>
+            </div>
+            <div>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Total Score</p>
+                <p id="statScore" class="text-xl font-black text-slate-900 dark:text-white">--</p>
+            </div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-xl shadow-primary/5 border border-white dark:border-slate-800 flex items-center gap-4">
+            <div class="size-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                <span class="material-symbols-outlined">fact_check</span>
+            </div>
+            <div>
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Tests Completed</p>
+                <p id="statTests" class="text-xl font-black text-slate-900 dark:text-white">--</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="p-6 lg:p-10 space-y-8 max-w-7xl mx-auto">
+<!-- Top Actions Section -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Mentors Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center gap-4 hover:shadow-md transition-all cursor-pointer group" onclick="window.location.href='/student/find-faculty'">
+<div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">groups</span>
+</div>
+<div>
+<h3 class="font-bold text-lg">Mentors</h3>
+<p class="text-slate-500 text-sm">Request Guidance</p>
+</div>
+</div>
+<!-- Rankings Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center gap-4 hover:shadow-md transition-all cursor-pointer group" onclick="window.location.href='/rankings'">
+<div class="size-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined text-3xl">emoji_events</span>
+</div>
+<div>
+<h3 class="font-bold text-lg">Rankings</h3>
+<p class="text-slate-500 text-sm">Global Standings</p>
+</div>
+</div>
+<!-- Resume Builder - Large Feature Card -->
+<div class="bg-slate-100 dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 flex justify-between items-center hover:shadow-md transition-all cursor-pointer group" onclick="window.location.href='/resumecreate'">
+<div>
+<h3 class="font-bold text-lg">Resume Builder</h3>
+<p class="text-slate-500 text-sm">Create &amp; Export Professional CVs</p>
+</div>
+<div class="size-10 rounded-full border border-slate-300 dark:border-slate-600 flex items-center justify-center group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all">
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+</section>
+<!-- Placement Roadmap & Analytics Grid -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Roadmap Column -->
+<div class="xl:col-span-8 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-black uppercase tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">map</span>
+                                Placement Roadmap
+                            </h2>
+<span class="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest flex items-center gap-1">
+<span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                Active
+                            </span>
+</div>
+<!-- Phase Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Technical -->
+<button class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col items-start hover:shadow-md transition-all cursor-pointer group" onclick="window.location.href='/student/technical'">
+<div class="size-10 rounded-lg bg-primary/10 text-primary mb-4 flex items-center justify-center">
+<span class="material-symbols-outlined">terminal</span>
+</div>
+<h4 class="font-bold">Technical</h4>
+<p class="text-xs text-slate-500 mt-1">CS Fundamentals & Programming</p>
+</button>
+<!-- Company -->
+<button class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col items-start hover:shadow-md transition-all cursor-pointer group" onclick="window.location.href='/student/company'">
+<div class="size-10 rounded-lg bg-amber-100 text-amber-600 mb-4 flex items-center justify-center">
+<span class="material-symbols-outlined">apartment</span>
+</div>
+<h4 class="font-bold">Company</h4>
+<p class="text-xs text-slate-500 mt-1">Industry Specific Prep</p>
+</button>
+<!-- Coding -->
+<button class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col items-start hover:shadow-md transition-all cursor-pointer group" onclick="window.location.href='/student/coding-drill'">
+<div class="size-10 rounded-lg bg-pink-100 text-pink-600 mb-4 flex items-center justify-center">
+<span class="material-symbols-outlined">code</span>
+</div>
+<h4 class="font-bold">Coding</h4>
+<p class="text-xs text-slate-500 mt-1">Practice Daily Drills</p>
+</button>
+<!-- Mock Test -->
+<button class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col items-start hover:shadow-md transition-all cursor-pointer group" onclick="window.location.href='/student/mock-test'">
+<div class="size-10 rounded-lg bg-emerald-100 text-emerald-600 mb-4 flex items-center justify-center">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<h4 class="font-bold">Mock Test</h4>
+<p class="text-xs text-slate-500 mt-1">Faculty Created Tests</p>
+</button>
+</div>
+<!-- Soft Skills Section -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center justify-between hover:shadow-md transition-all cursor-pointer" onclick="window.location.href='/student/communication'">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">graphic_eq</span>
+</div>
+<div>
+<div class="flex items-center gap-2 mb-0.5">
+<h4 class="font-bold">Communication Round</h4>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-black tracking-widest uppercase">Soft Skills</span>
+</div>
+<p class="text-slate-500 text-sm">Phase 5: HR &amp; Soft Skills Preparation</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-300">chevron_right</span>
+</div>
+</div>
+<!-- Analytics Column -->
+<div class="xl:col-span-4 space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-black uppercase tracking-tight">Placement Analytics</h2>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 h-full flex flex-col">
+<div class="mb-8">
+<div class="flex items-center justify-between mb-2">
+<p class="text-slate-500 text-sm font-medium uppercase tracking-wider">Weekly Activity</p>
+<span class="text-emerald-500 text-sm font-bold flex items-center">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                                        +0% GROWTH
+                                    </span>
+</div>
+<h3 class="text-4xl font-black">2.4<span class="text-lg font-normal text-slate-400"> hrs/day</span></h3>
+</div>
+<!-- Bar Chart Placeholder -->
+<div class="flex-1 flex items-end justify-between gap-2 min-h-[200px]">
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/10 rounded-full h-24 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary h-[40%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">MON</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/10 rounded-full h-40 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary h-[70%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">TUE</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/10 rounded-full h-32 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary h-[50%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">WED</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/10 rounded-full h-48 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary h-[90%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">THU</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/10 rounded-full h-20 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary h-[30%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">FRI</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/10 rounded-full h-28 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary h-[45%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">SAT</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/10 rounded-full h-16 relative overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 bg-primary h-[20%] rounded-full"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">SUN</span>
+</div>
+</div>
+<div class="mt-8 p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">schedule</span>
+</div>
+<p class="text-xs font-bold uppercase tracking-widest text-slate-500">Peak Performance</p>
+</div>
+<p class="font-bold text-primary">Thursday</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer for Mobile/Desktop padding -->
+<footer class="p-10 text-center text-slate-400 text-sm">
+                © 2024 RANKUP Higher Education Platform. All rights reserved.
+            </footer>
+</main>
+</div>
+</body></html>

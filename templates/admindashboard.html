@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RankUp Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col justify-between py-6">
+<div class="flex flex-col gap-8 px-4">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary rounded-lg p-2 flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">trending_up</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-none">RankUp</h1>
+<p class="text-primary text-xs font-semibold tracking-wider">ADMIN CONSOLE</p>
+</div>
+</div>
+<nav class="flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-semibold" href="/admin/dashboard">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/user-management">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm">User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/content-hub">
+<span class="material-symbols-outlined text-xl">library_books</span>
+<span class="text-sm">Content Hub</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/test-portal">
+<span class="material-symbols-outlined text-xl">school</span>
+<span class="text-sm">Test Portal</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/rankings">
+<span class="material-symbols-outlined text-xl">trophy</span>
+<span class="text-sm">Rankings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/notifications">
+<span class="material-symbols-outlined text-xl">campaign</span>
+<span class="text-sm">Broadcast</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1 px-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/config">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm">Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/profile">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+<span class="text-sm">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors mt-2" href="javascript:void(0)" onclick="logout()">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-8">
+<!-- Header Banner Section -->
+<div class="relative w-full rounded-2xl overflow-hidden bg-primary mb-8 shadow-lg shadow-primary/20">
+<div class="absolute inset-0 bg-gradient-to-r from-primary to-indigo-600 opacity-90"></div>
+<div class="relative px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="size-24 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 p-1">
+<div id="headerProfilePic" class="w-full h-full object-cover rounded-xl bg-slate-200 bg-cover bg-center" data-alt="System administrator profile avatar with abstract pattern"></div>
+</div>
+<div class="text-white">
+<h2 id="userNameDisplay" class="text-2xl font-bold tracking-tight">Loading...</h2>
+<div class="flex items-center gap-2 mt-1">
+<span class="flex h-2 w-2 rounded-full bg-emerald-400"></span>
+<span class="text-emerald-100 text-xs font-bold tracking-widest uppercase">System Operational</span>
+</div>
+<p id="userRoleDisplay" class="text-indigo-100 text-sm mt-2 font-medium">...</p>
+</div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                document.getElementById('userNameDisplay').textContent = data.name;
+                document.getElementById('userRoleDisplay').textContent = data.email || 'Admin Profile';
+                
+                let picUrl = data.profile_pic;
+                if (!picUrl) {
+                    picUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.name) + '&background=random';
+                } else if (!picUrl.startsWith('http') && !picUrl.startsWith('data:image')) {
+                    picUrl = '/static/uploads/' + picUrl; // assuming local upload
+                }
+                
+                document.getElementById('headerProfilePic').style.backgroundImage = `url('${picUrl}')`;
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching user data:', error);
+        }
+
+        // Fetch Admin Stats
+        try {
+            const statsRes = await fetch('/api/admin/stats');
+            if (statsRes.ok) {
+                const stats = await statsRes.json();
+                document.getElementById('statUsers').textContent = stats.users;
+                document.getElementById('statPlaced').textContent = stats.placed;
+                document.getElementById('statTasks').textContent = stats.tasks;
+            }
+        } catch (error) {
+            console.error('Error fetching stats:', error);
+        }
+    });
+</script>
+<button onclick="window.location.href='/adminprofile'" class="bg-white text-primary px-6 py-2.5 rounded-xl font-bold text-sm shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                        Edit Profile
+                    </button>
+</div>
+</div>
+<!-- Stats Bar -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 group hover:border-primary transition-all">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold tracking-wider mb-2">USERS</p>
+<p id="statUsers" class="text-4xl font-bold text-slate-900 dark:text-white">--</p>
+<div class="mt-4 flex items-center gap-1 text-emerald-500 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>Live Count</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 group hover:border-primary transition-all">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold tracking-wider mb-2">PLACED</p>
+<p id="statPlaced" class="text-4xl font-bold text-slate-900 dark:text-white">--</p>
+<div class="mt-4 flex items-center gap-1 text-primary text-xs font-bold">
+<span class="material-symbols-outlined text-sm">update</span>
+<span>Active Students</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 group hover:border-primary transition-all">
+<p class="text-slate-500 dark:text-slate-400 text-xs font-bold tracking-wider mb-2">TASKS</p>
+<p id="statTasks" class="text-4xl font-bold text-slate-900 dark:text-white">--</p>
+<div class="mt-4 flex items-center gap-1 text-slate-400 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">checklist</span>
+<span>Content Inventory</span>
+</div>
+</div>
+</div>
+<!-- Core Management -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+<div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-8 items-center overflow-hidden relative">
+<div class="w-full md:w-1/3 aspect-video md:aspect-square bg-slate-100 dark:bg-slate-800 rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="People collaborating around computer management screens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt3GXvTQOlzu1CuIARfak-QILgKcPjKZ1yy48h9KxmyZbnPtN-0zaDnrWl1uZuNFZ6h4BU2C4U3HYS-qUX0jv1DA8QyL-IYhOj0JolDZIRNVsAf_5UTnwileuhqp5YHVs8_UWXsktzhrCIz4FJj0OF9ScOufl2Yd8luBWK0vhrL9KPYV47-6qNZ8WFkZzc0gK_FyDdgYsBfClpNPuU6wOyZyLn1XYwrKfKlR5Q_7lc29Pc_NFmMC0h_IklKRNO4PDlPbNtf3Q91jw"/>
+</div>
+<div class="flex-1 space-y-4">
+<div>
+<span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-[10px] font-bold tracking-widest uppercase">Essential Tool</span>
+<h3 class="text-2xl font-bold mt-2 text-slate-900 dark:text-white">USER MANAGEMENT</h3>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Faculty, Students &amp; Admins</p>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Oversee and maintain the integrity of system access. Modify roles, permissions, and security parameters across all user tiers.
+                        </p>
+<div class="flex items-center gap-4 pt-2">
+<div class="flex -space-x-3">
+<img class="size-10 rounded-full border-4 border-white dark:border-slate-900 bg-slate-200" data-alt="User avatar 1 portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG_qD0PZUW_LNAFTFh-XT6Bw2sx6bZntwFd-x_aunTsemMu9KNI0TJQKloAlwoUvN9XJ7qPuyGASl9ZVv5WEpHg5v7qIXPbwcUxNABIS-tcO3-NDLL33da2mY-l0UjoPqiVkjORjgMu56rR7T-OTTxW3fqTJcC04G7NkhxacE0fCm_f74AreDa1HQvtwTjSrfp5Y5tBimI0SagFX3PTzRyoED_kx3SK4Ctkqf90NlEV37uoQH-JE1od6sPyRFoDNq7skHIR-YMePM"/>
+<img class="size-10 rounded-full border-4 border-white dark:border-slate-900 bg-slate-200" data-alt="User avatar 2 portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeoCy8brr0_QR8afx-395vLTHDIqiuvbDFPx-qWjzmkfca2qRMchkDbRLKdCyal926MgvP0JWb0wdMebzkBoM5s1v43x3uOFlfrv467qfbG_KZsu4WTDdB1IH1td-ZK9QDeBvIEVsbQpGkyGcvnyNS-1grCVp6d_zj6uJNwkAIMK9EgKXBpmZAwfYVCCCPeY-MlSnAwx-1c06JG3qNlsQ0wt59YfegmTPyMaTloVGwYG8Uai4DX-lcsT-QZBr4fHSK6XY6Fv7vjqM"/>
+<img class="size-10 rounded-full border-4 border-white dark:border-slate-900 bg-slate-200" data-alt="User avatar 3 portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeJii6u3UlQ_wtvzHv-nxdQzdSs0HWy0l3SpnHUA7TG6HK-XLxPloR65ehrMLQud4YweZW_2fab-Txc1ILkNHjdqWcwujtRcIoWhJj3d8znhmhkBdalhPviaDzL69POjzdo2wxvCpzbpAcuuDHqx-5FiKwFxxnLm7gj7yGucBy0f3pqrgkZDuBM5e4EQC6nTMJSSXIy95R0ET8CNI_zjENMyr-wx-SqU6773RVBWHY248xvlWK92KU7oGzh6b_Qm4S-93q1fHuVLw"/>
+<button class="size-10 rounded-full border-4 border-white dark:border-slate-900 bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<button onclick="window.location.href='/admin/user-management'" class="bg-primary text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all">
+                                Manage Users
+                            </button>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-gradient-to-br from-indigo-600 to-primary rounded-2xl p-6 shadow-lg shadow-primary/20 text-white group cursor-pointer hover:-translate-y-1 transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-3xl opacity-80">library_books</span>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity">arrow_forward</span>
+</div>
+<h4 class="text-xl font-bold">CONTENT HUB</h4>
+<p class="text-indigo-100 text-sm mt-1 mb-6">Manage all learning resources and study materials.</p>
+<button onclick="window.location.href='/admin/content-hub'" class="w-full py-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-lg text-xs font-bold tracking-widest uppercase hover:bg-white/30 transition-all">
+                            Manage Resources
+                        </button>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm group cursor-pointer hover:border-primary transition-all">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-3xl text-primary">school</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+<h4 class="text-xl font-bold text-slate-900 dark:text-white">TEST PORTAL</h4>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1 mb-6">Deploy mock exams and evaluate results.</p>
+<button onclick="window.location.href='/admin/test-portal'" class="w-full py-2 bg-primary/10 text-primary rounded-lg text-xs font-bold tracking-widest uppercase hover:bg-primary hover:text-white transition-all">
+                            Deploy Mocks
+                        </button>
+</div>
+</div>
+</div>
+<!-- System Tools & Analytics -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+<!-- System Tool Small Cards -->
+<div class="lg:col-span-1 space-y-4">
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between group hover:border-primary transition-all">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+<span class="material-symbols-outlined">trophy</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">RANKINGS</p>
+<p class="text-[10px] text-slate-500 font-bold tracking-widest uppercase">Leaderboard</p>
+</div>
+</div>
+<button onclick="window.location.href='/admin/rankings'" class="text-primary font-bold text-xs hover:underline">Manage</button>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between group hover:border-primary transition-all">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">BROADCAST</p>
+<p class="text-[10px] text-slate-500 font-bold tracking-widest uppercase">Announcements</p>
+</div>
+</div>
+<button onclick="window.location.href='/admin/notifications'" class="text-primary font-bold text-xs hover:underline">Manage</button>
+</div>
+<div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between group hover:border-primary transition-all">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">CONFIG</p>
+<p class="text-[10px] text-slate-500 font-bold tracking-widest uppercase">System Settings</p>
+</div>
+</div>
+<button onclick="window.location.href='/admin/config'" class="text-primary font-bold text-xs hover:underline">Manage</button>
+</div>
+</div>
+<!-- Analytics Card -->
+<div class="lg:col-span-3 bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h4 class="text-lg font-bold text-slate-900 dark:text-white">PLATFORM TRAFFIC</h4>
+<p class="text-slate-500 text-xs font-medium">User activity across the week</p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-red-100 text-red-600 rounded-full">
+<span class="flex h-1.5 w-1.5 rounded-full bg-red-600 animate-pulse"></span>
+<span class="text-[10px] font-bold tracking-widest">LIVE</span>
+</div>
+</div>
+<div class="flex items-end justify-between h-48 gap-4 px-2">
+<!-- Monday (Empty) -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full bg-slate-100 dark:bg-slate-800 rounded-t-lg h-0"></div>
+<span class="text-[10px] font-bold text-slate-400">MON</span>
+</div>
+<!-- Tuesday -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full bg-primary/40 dark:bg-primary/20 rounded-t-lg h-24"></div>
+<span class="text-[10px] font-bold text-slate-400">TUE</span>
+</div>
+<!-- Wednesday -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full bg-primary/60 dark:bg-primary/30 rounded-t-lg h-32"></div>
+<span class="text-[10px] font-bold text-slate-400">WED</span>
+</div>
+<!-- Thursday -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full bg-primary/40 dark:bg-primary/20 rounded-t-lg h-20"></div>
+<span class="text-[10px] font-bold text-slate-400">THU</span>
+</div>
+<!-- Friday -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full bg-primary/80 dark:bg-primary/40 rounded-t-lg h-40"></div>
+<span class="text-[10px] font-bold text-slate-400">FRI</span>
+</div>
+<!-- Saturday -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full bg-primary rounded-t-lg h-44"></div>
+<span class="text-[10px] font-bold text-slate-900 dark:text-white">SAT</span>
+</div>
+<!-- Sunday -->
+<div class="flex-1 flex flex-col items-center gap-3">
+<div class="w-full bg-primary/30 dark:bg-primary/10 rounded-t-lg h-16"></div>
+<span class="text-[10px] font-bold text-slate-400">SUN</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</main>
+</div>
+<script>
+    function logout() {
+        window.location.href = '/logout';
+    }
+</script>
+</body></html>

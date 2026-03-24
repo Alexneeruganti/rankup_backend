@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Take Mock Test - RankUp</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <!-- Monaco Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121"
+                    },
+                    fontFamily: { "display": ["Inter"] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .option-card { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+        .option-card:hover:not(.disabled) { border-color: #4f1dd7; background-color: rgba(79, 29, 215, 0.05); }
+        .selected-option { border-color: #4f1dd7; background-color: rgba(79, 29, 215, 0.1); box-shadow: 0 0 0 2px #4f1dd7; }
+        
+        .animate-slide { animation: slideIn 0.4s ease-out; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined' !important;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+
+        /* Coding Drill Specific Styles */
+        .coding-container { min-height: 500px; display: flex; flex-direction: column; gap: 24px; }
+        @media (min-width: 1024px) {
+            .coding-container { flex-direction: row; height: 600px; width: calc(100vw - 4rem); max-width: 1200px; margin-left: calc(-50vw + 50% + 2rem); }
+        }
+        .problem-pane { flex: 1; overflow-y: auto; padding-right: 12px; }
+        .editor-pane { flex: 1.5; display: flex; flex-direction: column; background: #1e1e1e; border-radius: 20px; overflow: hidden; border: 1px solid #334155; }
+        #monaco-editor-container { flex: 1; width: 100%; min-height: 400px; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #4b5563; }
+    </style>
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="max-w-4xl mx-auto p-4 md:p-8 space-y-6">
+        <!-- Header / Progress Area -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm sticky top-4 z-50">
+            <div class="flex items-center gap-4">
+                <button onclick="confirmExit()" class="size-10 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+                <div>
+                    <h1 id="testTitle" class="font-black text-lg truncate max-w-[200px] md:max-w-md">Loading Test...</h1>
+                    <p id="questionProgress" class="text-[10px] font-black uppercase text-slate-400 tracking-widest">Question -- of --</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="flex flex-col items-end">
+                    <p class="text-[10px] uppercase font-bold text-slate-400 mb-0.5 tracking-wider">Time Remaining</p>
+                    <div class="flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined text-lg">timer</span>
+                        <span id="timer" class="text-xl font-black tabular-nums">00:00</span>
+                    </div>
+                </div>
+                <button onclick="submitTest()" class="px-6 py-2.5 bg-primary text-white rounded-xl text-sm font-black shadow-lg shadow-primary/20 hover:shadow-primary/40 active:scale-95 transition-all">
+                    Finish Test
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Question Area -->
+        <main id="questionArea" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 py-12 px-6 md:px-12 shadow-sm min-h-[500px] flex flex-col items-center justify-center">
+            <div class="animate-spin size-10 border-4 border-primary border-t-transparent rounded-full mb-4"></div>
+            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">Preparing your assessment...</p>
+        </main>
+
+        <!-- Navigation -->
+        <footer id="navigationArea" class="flex justify-between items-center gap-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md p-4 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl sticky bottom-4">
+            <button id="btnPrev" onclick="navigate(-1)" class="flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 transition-all">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Previous
+            </button>
+            
+            <div id="paginationCircles" class="hidden md:flex gap-1.5">
+                <!-- Dots rendered by JS -->
+            </div>
+
+            <button id="btnNext" onclick="navigate(1)" class="flex items-center gap-2 px-8 py-3 bg-primary text-white rounded-2xl font-black shadow-lg shadow-primary/20 hover:shadow-primary/40 active:scale-95 transition-all">
+                <span id="btnNextText">Next Question</span>
+                <span id="btnNextIcon" class="material-symbols-outlined">arrow_forward</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Results Modal (Hidden Initially) -->
+    <div id="resultsModal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-[40px] p-10 text-center shadow-2xl animate-slide border border-white dark:border-slate-800 relative overflow-hidden">
+             <!-- Celebration Sparkles -->
+             <div class="absolute -top-10 -left-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl"></div>
+             <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl"></div>
+
+             <div class="size-24 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-8 ring-8 ring-primary/5">
+                 <span class="material-symbols-outlined text-5xl">emoji_events</span>
+             </div>
+             
+             <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-2">Test Completed!</h2>
+             <p class="text-slate-500 font-medium mb-10">Your results have been processed and saved to your profile.</p>
+             
+             <div class="grid grid-cols-2 gap-4 mb-10">
+                 <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-100 dark:border-white/5">
+                     <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Final Score</p>
+                     <p id="finalScore" class="text-4xl font-black text-primary">0/0</p>
+                 </div>
+                 <div class="bg-slate-50 dark:bg-slate-800/50 p-6 rounded-3xl border border-slate-100 dark:border-white/5">
+                     <p id="rankDeltaText" class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Accuracy</p>
+                     <p id="accuracyValue" class="text-4xl font-black text-slate-900 dark:text-white">0%</p>
+                 </div>
+             </div>
+
+             <button id="viewLeaderboardBtn" onclick="window.location.href='/student/leaderboard'" class="w-full py-4 bg-primary text-white rounded-2xl font-black shadow-xl shadow-primary/30 hover:shadow-primary/50 transition-all hover:-translate-y-1 mb-4">
+                 View Leaderboard
+             </button>
+             <button id="backToDashBtn" onclick="window.location.href='/studentdash'" class="w-full py-4 text-slate-500 font-bold hover:text-slate-900 dark:hover:text-white transition-colors">
+                 Back to Dashboard
+             </button>
+        </div>
+    </div>
+
+    <script>
+        const TEST_ID = Number("{{ test_id }}");
+        let questions = [];
+        let currentIndex = 0;
+        let userAnswers = {}; // map of index -> option text or code
+        let timeLeft = 0;
+        let timerInterval;
+        let monacoEditor = null;
+        let studentId = null;
+        let userRole = null;
+
+        async function init() {
+            // Get student ID from session
+            try {
+                const meRes = await fetch('/api/me');
+                if (meRes.ok) {
+                    const data = await meRes.json();
+                    studentId = data.user_id;
+                    userRole = data.role;
+                    
+                    // Update modal buttons if Higher Education
+                    if (userRole === 'Higher Education') {
+                        const lbBtn = document.getElementById('viewLeaderboardBtn');
+                        const dashBtn = document.getElementById('backToDashBtn');
+                        if (lbBtn) lbBtn.onclick = () => window.location.href = '/higher/leaderboard';
+                        if (dashBtn) dashBtn.onclick = () => window.location.href = '/higher/dashboard';
+                    }
+                }
+            } catch(e) {}
+
+            // Load Test Questions
+            try {
+                const questionsRes = await fetch(`/get-mock-test-questions/${TEST_ID}`);
+                const metaRes = await fetch(`/get-mock-tests`); // To get the title and duration
+                
+                if (questionsRes.ok) {
+                    const qData = await questionsRes.json();
+                    questions = qData.questions;
+                }
+                
+                if (metaRes.ok) {
+                    const mData = await metaRes.json();
+                    const testMeta = mData.mock_tests.find(t => t.id == TEST_ID);
+                    if (testMeta) {
+                        document.getElementById('testTitle').textContent = testMeta.title;
+                        timeLeft = testMeta.duration_minutes * 60;
+                        startTimer();
+                    }
+                }
+
+                if (questions.length > 0) {
+                    renderQuestion();
+                    renderPagination();
+                } else {
+                    document.getElementById('questionArea').innerHTML = `
+                        <div class="text-center">
+                            <span class="material-symbols-outlined text-6xl text-slate-300 mb-4 block">error</span>
+                            <h3 class="text-xl font-bold">No questions found</h3>
+                            <p class="text-slate-500 mt-2">This assessment doesn't seem to have any questions yet.</p>
+                            <button onclick="window.history.back()" class="mt-8 px-6 py-2 bg-primary text-white rounded-xl font-bold">Go Back</button>
+                        </div>
+                    `;
+                    document.getElementById('navigationArea').style.display = 'none';
+                }
+
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function startTimer() {
+            const display = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+                display.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmit();
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        function renderQuestion() {
+            const area = document.getElementById('questionArea');
+            const q = questions[currentIndex];
+            const hasAnswered = userAnswers[currentIndex] !== undefined;
+            
+            document.getElementById('questionProgress').textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+            
+            // Layout clear
+            area.innerHTML = '';
+            area.className = "bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 md:p-12 shadow-sm animate-slide flex flex-col";
+
+            // Module Label
+            const label = document.createElement('div');
+            label.className = 'mb-6';
+            label.innerHTML = `<span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-black uppercase tracking-widest text-slate-500 rounded-lg">${q.module_name}</span>`;
+            area.appendChild(label);
+
+            // Question Text
+            const qText = document.createElement('h2');
+            qText.className = 'text-2xl font-black text-slate-900 dark:text-white mb-10 leading-tight';
+            qText.textContent = q.question_text;
+            area.appendChild(qText);
+
+            if (q.question_type === 'MCQ') {
+                area.className = "bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 md:p-12 shadow-sm animate-slide flex flex-col max-w-4xl mx-auto";
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4 w-full';
+                
+                const labels = ['A', 'B', 'C', 'D'];
+                const options = [q.option_a, q.option_b, q.option_c, q.option_d];
+                
+                options.forEach((opt, idx) => {
+                    if (!opt) return;
+                    const label = labels[idx];
+                    const isSelected = userAnswers[currentIndex] === label;
+                    const card = document.createElement('button');
+                    card.className = `option-card text-left p-4 rounded-2xl border-2 flex items-center gap-4 group ${isSelected ? 'selected-option' : 'border-slate-100 dark:border-slate-800'}`;
+                    card.onclick = () => selectMCQ(label);
+                    card.innerHTML = `
+                        <div class="size-8 rounded-lg flex items-center justify-center font-black transition-all ${isSelected ? 'bg-primary text-white' : 'bg-slate-50 dark:bg-slate-800 text-slate-500'}">${label}</div>
+                        <span class="text-sm font-bold text-slate-700 dark:text-slate-300">${opt}</span>
+                    `;
+                    grid.appendChild(card);
+                });
+                area.appendChild(grid);
+            } else if (q.question_type === 'CODING') {
+                area.className = "w-full animate-slide";
+                area.innerHTML = `
+                    <div class="coding-container">
+                        <!-- Left Pane: Problem -->
+                        <div class="problem-pane bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm flex flex-col custom-scrollbar">
+                            <div class="mb-6">
+                                <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/30 text-[10px] font-black uppercase tracking-widest text-emerald-600 rounded-lg">${q.module_name}</span>
+                            </div>
+                            <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-6 leading-tight">${q.question_text}</h2>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900/30 p-4 rounded-xl">
+                                    <p class="text-[10px] font-black uppercase text-amber-600 mb-2">Technical Constraints</p>
+                                    <p class="text-xs font-mono text-slate-600 dark:text-slate-400 leading-relaxed">${q.constraints || "No constraints specified."}</p>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                     <div>
+                                         <p class="text-[10px] font-black uppercase text-slate-400 mb-2">Sample Input</p>
+                                         <pre class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-xs font-mono whitespace-pre-wrap border border-slate-100 dark:border-slate-800">${q.sample_input || "N/A"}</pre>
+                                     </div>
+                                     <div>
+                                         <p class="text-[10px] font-black uppercase text-slate-400 mb-2">Sample Output</p>
+                                         <pre class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl text-xs font-mono whitespace-pre-wrap border border-slate-100 dark:border-slate-800">${q.sample_output || "N/A"}</pre>
+                                     </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Pane: Editor -->
+                        <div class="editor-pane shadow-2xl">
+                             <div class="h-12 bg-[#1e1e1e] border-b border-slate-800 px-6 flex items-center justify-between">
+                                 <div class="flex items-center gap-2">
+                                     <span class="material-symbols-outlined text-emerald-500 text-sm">code</span>
+                                     <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Main.py</span>
+                                 </div>
+                                 <div class="flex items-center gap-3">
+                                     <button id="runBtn" onclick="runCode()" class="flex items-center gap-2 px-3 py-1 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg text-[10px] font-black uppercase transition-all">
+                                         <span class="material-symbols-outlined text-xs">play_arrow</span> Run
+                                     </button>
+                                 </div>
+                             </div>
+                             <div id="monaco-editor-container"></div>
+                             
+                             <!-- Bottom Panel: Output -->
+                             <div id="outputPanel" class="h-40 bg-[#0f172a] border-t border-slate-800 overflow-y-auto custom-scrollbar p-4 font-mono text-[11px] text-slate-400">
+                                 <p class="text-slate-500 italic opacity-50">Execution output will appear here...</p>
+                             </div>
+                        </div>
+                    </div>
+                `;
+
+                // Initialize Monaco
+                require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs' } });
+                require(['vs/editor/editor.main'], function () {
+                    if (monacoEditor) {
+                        try { monacoEditor.dispose(); } catch(e) {}
+                    }
+                    const container = document.getElementById('monaco-editor-container');
+                    if (!container) return; // Guard for fast navigation
+                    
+                    monacoEditor = monaco.editor.create(container, {
+                        value: userAnswers[currentIndex] || "# Write your python code here\nprint('Hello World')",
+                        language: 'python',
+                        theme: 'vs-dark',
+                        automaticLayout: true,
+                        fontSize: 14,
+                        minimap: { enabled: false },
+                        padding: { top: 20 },
+                        roundedSelection: true,
+                        scrollBeyondLastLine: false,
+                        fontFamily: "'Fira Code', 'Cascadia Code', 'Source Code Pro', monospace"
+                    });
+                    
+                    monacoEditor.onDidChangeModelContent(() => {
+                        userAnswers[currentIndex] = monacoEditor.getValue();
+                        updatePagDot();
+                    });
+                });
+            }
+
+            // Button states
+            document.getElementById('btnPrev').disabled = (currentIndex === 0);
+            document.getElementById('btnPrev').disabled = (currentIndex === 0);
+            
+            const isLast = currentIndex === questions.length - 1;
+            document.getElementById('btnNextText').textContent = isLast ? 'Finish Test' : 'Next Question';
+            document.getElementById('btnNextIcon').textContent = isLast ? 'check_circle' : 'arrow_forward';
+        }
+
+        function selectMCQ(label) {
+            userAnswers[currentIndex] = label;
+            renderQuestion();
+            updatePagDot();
+        }
+
+        async function runCode() {
+            if (!monacoEditor) return;
+            const code = monacoEditor.getValue();
+            const btn = document.getElementById('runBtn');
+            const outputPanel = document.getElementById('outputPanel');
+            const q = questions[currentIndex];
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="material-symbols-outlined text-xs animate-spin">sync</span> Running...`;
+            outputPanel.innerHTML = `<p class="text-emerald-500/50 italic animate-pulse">Waiting for server output...</p>`;
+
+            try {
+                const res = await fetch('/execute-code', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        language: 'python',
+                        files: [{ content: code }],
+                        stdin: q.sample_input || ""
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    const run = data.run || {};
+                    const output = run.stdout || run.output || run.stderr || "Code executed with no output.";
+                    const isCorrect = output.trim() === (q.sample_output || "").trim();
+                    
+                    outputPanel.innerHTML = `
+                        <div class="flex items-center gap-2 mb-2 ${isCorrect ? 'text-emerald-500' : 'text-amber-500'}">
+                            <span class="material-symbols-outlined text-xs">${isCorrect ? 'check_circle' : 'info'}</span>
+                            <span class="font-black uppercase tracking-widest text-[9px]">${isCorrect ? 'Sample Passed' : 'Execution Finished'}</span>
+                        </div>
+                        <pre class="text-slate-300 whitespace-pre-wrap">${output}</pre>
+                    `;
+                } else {
+                    outputPanel.innerHTML = `<p class="text-red-500">Error: ${data.error || 'Execution failed'}</p>`;
+                }
+            } catch (e) {
+                outputPanel.innerHTML = `<p class="text-red-500">Network error. Please check your connection.</p>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span class="material-symbols-outlined text-xs">play_arrow</span> Run`;
+            }
+        }
+
+        function navigate(dir) {
+            currentIndex += dir;
+            if (currentIndex >= 0 && currentIndex < questions.length) {
+                renderQuestion();
+                renderPagination();
+            } else if (currentIndex >= questions.length) {
+                submitTest();
+            }
+        }
+
+        function renderPagination() {
+            const container = document.getElementById('paginationCircles');
+            container.innerHTML = '';
+            questions.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                const isCurrent = idx === currentIndex;
+                const isAnswered = userAnswers[idx] !== undefined;
+                
+                dot.className = `size-2 rounded-full transition-all ${isCurrent ? 'bg-primary w-4' : (isAnswered ? 'bg-primary/40' : 'bg-slate-200 dark:bg-slate-700')}`;
+                container.appendChild(dot);
+            });
+        }
+
+        function updatePagDot() {
+            renderPagination();
+        }
+
+        function confirmExit() {
+            Swal.fire({
+                title: 'Exit Assessment?',
+                text: "Your progress will not be saved if you leave now.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#4f1dd7',
+                cancelButtonColor: '#f1f5f9',
+                confirmButtonText: 'Yes, Exit',
+                cancelButtonText: 'Stay',
+                customClass: {
+                    confirmButton: 'text-white rounded-xl px-6 py-2.5 font-bold',
+                    cancelButton: 'text-slate-500 rounded-xl px-6 py-2.5 font-bold'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = userRole === 'Higher Education' ? '/higher/mock-test' : '/student/mock-test';
+                }
+            });
+        }
+
+        async function submitTest() {
+            const total = questions.length;
+            const answeredCount = Object.keys(userAnswers).length;
+            
+            if (answeredCount < total) {
+                const missing = total - answeredCount;
+                const confirmRes = await Swal.fire({
+                    title: 'Unanswered Questions',
+                    text: `You have ${missing} unanswered questions. Submit anyway?`,
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Submit Now',
+                    confirmButtonColor: '#4f1dd7'
+                });
+                if (!confirmRes.isConfirmed) return;
+            }
+
+            // Calculate Score
+            let marks = 0;
+            questions.forEach((q, idx) => {
+                if (q.question_type === 'MCQ') {
+                    if (userAnswers[idx] === q.correct_option) marks++;
+                } else {
+                    // Coding questions are marked as 1 if not empty for this automated demo flow
+                    // In a real system, would involve test case validation
+                    if (userAnswers[idx] && userAnswers[idx].trim().length > 10) marks++;
+                }
+            });
+
+            // Post Result
+            try {
+                Swal.fire({ title: 'Processing Results...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+                
+                const res = await fetch('/submit-test-result', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        student_id: studentId,
+                        test_id: TEST_ID,
+                        marks: marks,
+                        total_marks: total
+                    })
+                });
+
+                if (res.ok) {
+                    clearInterval(timerInterval);
+                    Swal.close();
+                    
+                    document.getElementById('finalScore').textContent = `${marks}/${total}`;
+                    document.getElementById('accuracyValue').textContent = `${Math.round((marks/total)*100)}%`;
+                    document.getElementById('resultsModal').classList.remove('hidden');
+                } else {
+                    Swal.fire('Error', 'Failed to save results. Please try again.', 'error');
+                }
+            } catch (e) {
+                console.error(e);
+                Swal.fire('Error', 'Connection failed.', 'error');
+            }
+        }
+
+        function autoSubmit() {
+            Swal.fire('Time Expired!', 'Your test is being submitted automatically.', 'info').then(() => submitTest());
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

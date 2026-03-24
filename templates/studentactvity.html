@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "rankup": {
+                            "primary": "#4f1dd7",
+                            "dark": "#3a15a0",
+                            "light": "#f3f0ff",
+                            "surface": "#f8fafc"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>My Activity | RankUp</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: rgba(79, 29, 215, 0.1);
+            color: #4f1dd7;
+            border-right: 3px solid #4f1dd7;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary rounded-lg p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl">trending_up</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">RankUp</h1>
+        {% if session.get('role') == 'Faculty' %}
+        <p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Faculty Access Protocol</p>
+        {% else %}
+        <p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Student Excellence</p>
+        {% endif %}
+</div>
+</div>
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        {% if session.get('role') == 'Faculty' %}
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/dashboard">
+                <span class="material-symbols-outlined group-hover:text-primary">grid_view</span>
+                <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/profile">
+                <span class="material-symbols-outlined group-hover:text-primary">person</span>
+                <span class="text-sm font-medium">My Profile</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/admin/notifications">
+                <span class="material-symbols-outlined group-hover:text-primary">notifications</span>
+                <span class="text-sm font-medium">Admin Alerts</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/academic-forge">
+                <span class="material-symbols-outlined group-hover:text-primary">account_balance</span>
+                <span class="text-sm font-medium">Academic Forge</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/placementhub">
+                <span class="material-symbols-outlined group-hover:text-primary">work</span>
+                <span class="text-sm font-medium">Placement Hub</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/requests">
+                <span class="material-symbols-outlined group-hover:text-primary">person_add</span>
+                <span class="text-sm font-medium">Student Requests</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/upload">
+                <span class="material-symbols-outlined group-hover:text-primary">cloud_upload</span>
+                <span class="text-sm font-medium">Upload Content</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg active-nav group" href="/faculty/student-activity">
+                <span class="material-symbols-outlined">bar_chart</span>
+                <span class="text-sm font-medium">Student Analytics</span>
+            </a>
+        {% else %}
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/dashboard">
+                <span class="material-symbols-outlined text-[20px]">grid_view</span>
+                <span class="text-sm">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/find-faculty">
+                <span class="material-symbols-outlined text-[20px]">person_search</span>
+                <span class="text-sm">Find Faculty</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/coding-drill">
+                <span class="material-symbols-outlined text-[20px]">code</span>
+                <span class="text-sm">Coding Practice</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/leaderboard">
+                <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+                <span class="text-sm">Leaderboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/mock-test">
+                <span class="material-symbols-outlined text-[20px]">fact_check</span>
+                <span class="text-sm">Mock Test</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/resources">
+                <span class="material-symbols-outlined text-[20px]">description</span>
+                <span class="text-sm">Resources</span>
+            </a>
+        {% endif %}
+    </nav>
+<div class="p-4 mt-auto border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl mb-4">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden">
+<img id="sidebarProfilePic" class="w-full h-full object-cover hidden" data-alt="Faculty profile picture" src=""/>
+<span id="sidebarInitials" class="text-primary font-bold uppercase">RF</span>
+</div>
+<div class="flex-1 min-w-0">
+<p id="userNameDisplaySidebar" class="text-sm font-semibold truncate">Loading...</p>
+<p id="userRoleDisplaySidebar" class="text-xs text-slate-500 truncate">...</p>
+</div>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" href="/login">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64">
+<!-- Header -->
+<header class="h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10 px-8 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="bg-primary/10 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<h2 class="text-xl font-bold">My Activity Tracking</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-2">
+<button class="size-10 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all relative">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full"></span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-6 border-l border-slate-200 dark:border-slate-800">
+<div class="text-right">
+<p id="userNameDisplay" class="text-sm font-bold leading-none">Loading...</p>
+<p id="userRoleDisplay" class="text-xs text-slate-500 mt-1">...</p>
+</div>
+<img id="headerProfilePic" alt="Faculty Avatar" class="size-10 rounded-full object-cover border-2 border-primary/20" data-alt="Faculty profile photo" src=""/>
+</div>
+</div>
+</header>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                document.getElementById('userNameDisplay').textContent = data.name;
+                document.getElementById('userRoleDisplay').textContent = data.role === 'faculty' ? 'Faculty' : data.role;
+                
+                let picUrl = data.profile_pic;
+                if (!picUrl) {
+                    picUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.name) + '&background=random';
+                } else if (!picUrl.startsWith('http')) {
+                    picUrl = '/static/uploads/' + picUrl;
+                }
+                document.getElementById('headerProfilePic').src = picUrl;
+                
+                // Populate Sidebar Profile Info
+                document.getElementById('userNameDisplaySidebar').textContent = data.name;
+                document.getElementById('userRoleDisplaySidebar').textContent = data.role === 'faculty' ? 'Faculty' : data.role;
+                const sidebarPicEl = document.getElementById('sidebarProfilePic');
+                const sidebarInitEl = document.getElementById('sidebarInitials');
+                
+                if (data.profile_pic) {
+                    sidebarPicEl.src = picUrl;
+                    sidebarPicEl.classList.remove('hidden');
+                    sidebarInitEl.classList.add('hidden');
+                } else {
+                    sidebarInitEl.textContent = data.name.substring(0, 2).toUpperCase();
+                    sidebarPicEl.classList.add('hidden');
+                    sidebarInitEl.classList.remove('hidden');
+                }
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching user data:', error);
+        }
+    });
+</script>
+<div class="p-8 max-w-7xl mx-auto space-y-8">
+<!-- Title & Search -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl font-black tracking-tight">Student Performance</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg mt-2">Track individual progress and analytics</p>
+</div>
+<div class="w-full md:w-96">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-slate-900 dark:text-slate-100 shadow-sm" placeholder="Search by name or roll number..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<p class="text-slate-500 dark:text-slate-400 font-medium">Overall Avg.</p>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full">+5.2%</span>
+</div>
+<h3 class="text-4xl font-black group-hover:text-primary transition-colors">75%</h3>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<p class="text-slate-500 dark:text-slate-400 font-medium">Aptitude Avg.</p>
+<span class="bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold px-2 py-1 rounded-full">+2.1%</span>
+</div>
+<h3 class="text-4xl font-black group-hover:text-primary transition-colors">82%</h3>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 82%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<p class="text-slate-500 dark:text-slate-400 font-medium">Coding Avg.</p>
+<span class="bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold px-2 py-1 rounded-full">-1.4%</span>
+</div>
+<h3 class="text-4xl font-black group-hover:text-primary transition-colors">68%</h3>
+<div class="mt-4 w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 68%"></div>
+</div>
+</div>
+</div>
+<!-- Trend Section -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-xl font-bold">Class Progress Trend</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Weekly assessment performance data</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 text-sm font-medium bg-slate-100 dark:bg-slate-800 rounded-lg hover:bg-slate-200 transition-colors">Monthly</button>
+<button class="px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg shadow-lg shadow-primary/20">Weekly</button>
+</div>
+</div>
+<!-- Chart Placeholder -->
+<div class="h-64 flex items-end gap-2 md:gap-4 px-4 relative">
+<div class="absolute inset-0 flex flex-col justify-between py-2">
+<div class="w-full border-t border-slate-100 dark:border-slate-800 border-dashed"></div>
+<div class="w-full border-t border-slate-100 dark:border-slate-800 border-dashed"></div>
+<div class="w-full border-t border-slate-100 dark:border-slate-800 border-dashed"></div>
+<div class="w-full border-t border-slate-100 dark:border-slate-800 border-dashed"></div>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 relative z-10">
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-xl hover:bg-primary/40 transition-all cursor-pointer group relative" style="height: 60%">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">62%</div>
+</div>
+<span class="text-xs font-bold text-slate-500 uppercase">W1</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 relative z-10">
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-xl hover:bg-primary/40 transition-all cursor-pointer group relative" style="height: 75%">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">75%</div>
+</div>
+<span class="text-xs font-bold text-slate-500 uppercase">W2</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 relative z-10">
+<div class="w-full bg-primary rounded-t-xl hover:opacity-80 transition-all cursor-pointer group relative" style="height: 68%">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">68%</div>
+</div>
+<span class="text-xs font-bold text-slate-900 dark:text-white uppercase">W3</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 relative z-10">
+<div class="w-full bg-primary/20 dark:bg-primary/10 rounded-t-xl hover:bg-primary/40 transition-all cursor-pointer group relative" style="height: 85%">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">85%</div>
+</div>
+<span class="text-xs font-bold text-slate-500 uppercase">W4</span>
+</div>
+</div>
+</div>
+<!-- Individual Tracks -->
+<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-8 border-b border-slate-200 dark:border-slate-800">
+<h3 class="text-xl font-bold">Individual Student Track</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Detailed performance breakdown per student</p>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Student Name</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Roll No.</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Aptitude</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Coding</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Overall</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group cursor-pointer">
+<td class="px-8 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-xs">AS</div>
+<span class="font-semibold">Alex Smith</span>
+</div>
+</td>
+<td class="px-8 py-4 text-sm text-slate-500">CS2024001</td>
+<td class="px-8 py-4 text-sm font-medium">88%</td>
+<td class="px-8 py-4 text-sm font-medium">92%</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-green-500 h-full" style="width: 90%"></div>
+</div>
+<span class="text-sm font-bold">90%</span>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400">Excellent</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group cursor-pointer">
+<td class="px-8 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-purple-100 flex items-center justify-center text-purple-700 font-bold text-xs">RJ</div>
+<span class="font-semibold">Ryan Johnson</span>
+</div>
+</td>
+<td class="px-8 py-4 text-sm text-slate-500">CS2024045</td>
+<td class="px-8 py-4 text-sm font-medium">72%</td>
+<td class="px-8 py-4 text-sm font-medium">65%</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 68%"></div>
+</div>
+<span class="text-sm font-bold">68%</span>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary">Average</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group cursor-pointer">
+<td class="px-8 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 font-bold text-xs">MW</div>
+<span class="font-semibold">Maya Williams</span>
+</div>
+</td>
+<td class="px-8 py-4 text-sm text-slate-500">CS2024012</td>
+<td class="px-8 py-4 text-sm font-medium">45%</td>
+<td class="px-8 py-4 text-sm font-medium">52%</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full" style="width: 48%"></div>
+</div>
+<span class="text-sm font-bold">48%</span>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400">Needs Review</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group cursor-pointer">
+<td class="px-8 py-4 whitespace-nowrap">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-teal-100 flex items-center justify-center text-teal-700 font-bold text-xs">LC</div>
+<span class="font-semibold">Lucas Chen</span>
+</div>
+</td>
+<td class="px-8 py-4 text-sm text-slate-500">CS2024088</td>
+<td class="px-8 py-4 text-sm font-medium">81%</td>
+<td class="px-8 py-4 text-sm font-medium">78%</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-16 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 79%"></div>
+</div>
+<span class="text-sm font-bold">79%</span>
+</div>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400">Good</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-4 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between">
+<p class="text-xs text-slate-500 font-medium uppercase">Showing 1-4 of 124 students</p>
+<div class="flex gap-2">
+<button class="p-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

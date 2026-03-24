@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "rankup": {
+                            "primary": "#4f1dd7",
+                            "dark": "#3a15a0",
+                            "light": "#f3f0ff",
+                            "surface": "#f8fafc"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <title>Academic Forge - RankUp</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+    <div class="p-6 flex items-center gap-3">
+        <div class="size-9 bg-primary rounded-lg flex items-center justify-center text-white">
+            <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <h2 class="text-xl font-black tracking-tighter text-primary uppercase">RankUp</h2>
+    </div>
+    
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary/10 text-primary font-bold shadow-sm transition-all" href="/student/dashboard">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span class="text-sm">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/find-faculty">
+            <span class="material-symbols-outlined text-[20px]">person_search</span>
+            <span class="text-sm">Find Faculty</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/coding-drill">
+            <span class="material-symbols-outlined text-[20px]">code</span>
+            <span class="text-sm">Coding Practice</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/leaderboard">
+            <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+            <span class="text-sm">Leaderboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/mock-test">
+            <span class="material-symbols-outlined text-[20px]">fact_check</span>
+            <span class="text-sm">Mock Test</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/resources">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span class="text-sm">Resources</span>
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-2xl mb-3">
+            <div class="size-10 rounded-full border-2 border-white dark:border-slate-700 p-0.5">
+                <div id="sideProfilePic" class="w-full h-full rounded-full bg-cover bg-center bg-primary/10 flex items-center justify-center text-xs font-bold text-primary"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p id="sideUserName" class="text-xs font-bold text-slate-900 dark:text-white truncate">Loading...</p>
+                <p class="text-[10px] text-slate-500 truncate uppercase tracking-widest font-bold">Student</p>
+            </div>
+        </div>
+        <button onclick="window.location.href='/logout'" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-50/50 dark:bg-red-900/10 text-red-600 dark:text-red-400 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">logout</span> Logout
+        </button>
+    </div>
+</aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-8 no-scrollbar bg-background-light dark:bg-background-dark">
+            <div class="max-w-5xl mx-auto space-y-8">
+                <!-- Header Section -->
+                <div>
+                    <h1 class="text-3xl font-black tracking-tight">Academic Forge</h1>
+                    <p class="text-slate-500 mt-2">Elevate your academic credentials for global opportunities.</p>
+                </div>
+
+                <!-- Academic Tracks -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- GATE Preparation -->
+                    <div class="bg-indigo-600 rounded-3xl p-8 text-white shadow-xl shadow-indigo-500/20 hover:scale-[1.02] transition-all cursor-pointer group">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="size-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+                                <span class="material-symbols-outlined text-3xl">precision_manufacturing</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-widest">Active Track</span>
+                        </div>
+                        <h2 class="text-2xl font-black mb-2">GATE Mastery</h2>
+                        <p class="text-indigo-100/80 text-sm mb-6">In-depth technical prep for Graduate Aptitude Test in Engineering.</p>
+                        <button class="w-full py-3 bg-white text-indigo-600 rounded-xl font-bold flex items-center justify-center gap-2 group-hover:bg-indigo-50 transition-colors">
+                            Enter Forge <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+
+                    <!-- IELTS/GRE Preparation -->
+                    <div class="bg-emerald-600 rounded-3xl p-8 text-white shadow-xl shadow-emerald-500/20 hover:scale-[1.02] transition-all cursor-pointer group">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="size-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+                                <span class="material-symbols-outlined text-3xl">language</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-widest">Global Track</span>
+                        </div>
+                        <h2 class="text-2xl font-black mb-2">IELTS / GRE</h2>
+                        <p class="text-emerald-100/80 text-sm mb-6">Verbal, Quantitative, and Analytical writing for overseas education.</p>
+                        <button class="w-full py-3 bg-white text-emerald-600 rounded-xl font-bold flex items-center justify-center gap-2 group-hover:bg-emerald-50 transition-colors">
+                            Enter Forge <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Latest Materials -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <h3 class="font-bold">Latest Academic Resources</h3>
+                        <button class="text-sm font-bold text-primary hover:underline">View All</button>
+                    </div>
+                    <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                        <div class="p-12 text-center text-slate-500">
+                            <span class="material-symbols-outlined text-4xl mb-2">import_contacts</span>
+                            <p>No new academic resources available at this moment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function loadProfile() {
+             try {
+                const response = await fetch('/api/me');
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('sideUserName').textContent = data.name;
+                    const sideProfilePic = document.getElementById('sideProfilePic');
+                    if (data.profile_pic) {
+                         const picUrl = data.profile_pic.startsWith('http') ? data.profile_pic : '/static/uploads/' + data.profile_pic;
+                         sideProfilePic.style.backgroundImage = `url('${picUrl}')`;
+                    } else {
+                         sideProfilePic.textContent = data.name.substring(0, 2).toUpperCase();
+                    }
+                }
+            } catch (error) { console.error(error); }
+        }
+        document.addEventListener('DOMContentLoaded', loadProfile);
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+81: def role_required(roles):
+88:             user_role = session.get('role', '').upper()
+89:             allowed_roles = [r.upper() for r in roles]
+91:             if user_role not in allowed_roles:
+92:                 if user_role == 'ADMIN':
+94:                 elif user_role == 'FACULTY':
+96:                 elif user_role in ['HIGHER EDUCATION', 'HIGHERSTUDENT']:
+164: @role_required(['Faculty'])
+170: @role_required(['Faculty'])
+210: @role_required(['Faculty'])
+250: @role_required(['Placement Student', 'Student'])
+255: @role_required(['Higher Education'])
+260: @role_required(['Faculty'])
+265: @role_required(['Admin'])
+275: @role_required(['Faculty'])
+281: @role_required(['Faculty'])
+287: @role_required(['Placement Student', 'Student'])
+292: @role_required(['Placement Student', 'Student', 'Higher Education'])
+297: @role_required(['Placement Student', 'Student', 'Higher Education'])
+302: @role_required(['Placement Student', 'Student'])
+322: @role_required(['Admin'])
+327: @role_required(['Admin'])
+332: @role_required(['Admin'])
+337: @role_required(['Admin'])
+342: @role_required(['Admin'])
+347: @role_required(['Admin'])
+354: @role_required(['Admin'])
+371: @role_required(['Placement Student', 'Student', 'Higher Education'])
+395: @role_required(['Faculty'])
+447:             "SELECT id, name, register_number, email, profile_pic, role FROM users WHERE register_number = %s AND password = %s",
+470:         session['role']     = user[5]
+473:         role = user[5].upper()
+474:         if role == 'ADMIN':
+476:         elif role == 'FACULTY':
+478:         elif role == 'HIGHERSTUDENT' or role == 'HIGHER EDUCATION':
+490:     if session.get('role', '').upper() != 'ADMIN':
+493:         cursor.execute("SELECT id, name, register_number, email, role, 'Active' as status FROM users ORDER BY id DESC")
+500:                 'email': u[3], 'role': u[4], 'status': u[5]
+511:     role = session.get('role', '')
+512:     print(f"Session Role Found: '{role}'")
+514:     if role.upper() != 'ADMIN':
+515:         print(f"Rejecting user because role '{role.upper()}' != 'ADMIN'")
+519:     if not data or not all(k in data for k in ("name", "register_number", "email", "password", "role")):
+530:             INSERT INTO users (name, register_number, email, password, role, department, age, gender)
+532:         """, (data['name'], data['register_number'], data['email'], data['password'], data['role'], data.get('department', ''), data.get('age'), data.get('gender')))
+553:         'role':       session.get('role'),
+664:         cursor.execute("SELECT id, name, email, department, profile_pic FROM users WHERE role = 'Faculty'")
+702: @role_required(['Faculty'])
+730: @role_required(['Faculty'])
+781:     role = session.get('role', '').upper()
+787:         if role == 'ADMIN':
+790:         elif role == 'FACULTY' or faculty_only:
+793:         else: # Student roles
+815: @role_required(['Faculty', 'Admin'])
+818:     role = session.get('role', '').upper()
+820:         if role == 'ADMIN':
+840:             WHERE u.role IN ('Placement Student', 'Student')
+1004:             role = user[8]
+1010:                 if role.upper() != "ADMIN":
+1019:                 "role": role
+1030:         cursor.execute("SELECT id, name, register_number, email, role, age, gender, department, profile_pic, phone FROM users WHERE id = %s", (user_id,))
+1041:                     "role": user[4],
+1108:     role = data.get("role", "Student") # Student or Faculty
+1132:                (name, register_number, email, password, role, age, gender, department) 
+1134:             (name, register_id, email, password, role, age, gender, department)
+1138:         return jsonify({"message": f"{role} Added Successfully"}), 201
+1146:         # Fetch all users where role is Faculty
+1147:         cursor.execute("SELECT id, name, department, register_number FROM users WHERE role = 'Faculty'")
+1440:     role = session.get("role", "").upper()
+1443:         if role in ["ADMIN", "FACULTY"]:
+1941:     role_filter = request.args.get('role', None)
+1943:         if role_filter:
+1944:             cursor.execute("SELECT id, name, email, role, status, placement_status, gender, age, department, register_number FROM users WHERE role = %s ORDER BY id DESC", (role_filter,))
+1946:             cursor.execute("SELECT id, name, email, role, status, placement_status, gender, age, department, register_number FROM users ORDER BY id DESC")
+1955:                 "role": u[3],
+2262:         cursor.execute("SELECT COUNT(*) FROM users WHERE role = 'Student'")
+2265:         cursor.execute("SELECT COUNT(*) FROM users WHERE role = 'Faculty'")
+2274:         cursor.execute("SELECT COUNT(*) FROM users WHERE role = 'Student' AND placement_status = 'Placed'")

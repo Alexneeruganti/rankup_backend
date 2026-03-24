@@ -1,0 +1,119 @@
+{
+  "class_students": [
+    "id (int(11))",
+    "faculty_id (int(11))",
+    "student_id (int(11))",
+    "joined_at (timestamp)"
+  ],
+  "coding_challenges": [
+    "id (int(11))",
+    "test_id (int(11))",
+    "title (varchar(255))",
+    "description (text)",
+    "difficulty (varchar(20))",
+    "constraints (text)",
+    "input_format (text)",
+    "output_format (text)",
+    "sample_input (text)",
+    "sample_output (text)",
+    "hidden_test_cases (longtext)"
+  ],
+  "company_questions": [
+    "id (int(11))",
+    "company (varchar(255))",
+    "title (varchar(255))",
+    "difficulty (varchar(50))",
+    "description (text)",
+    "constraints (text)",
+    "input_format (text)",
+    "created_at (timestamp)"
+  ],
+  "join_requests": [
+    "id (int(11))",
+    "student_id (int(11))",
+    "faculty_id (int(11))",
+    "status (enum('PENDING','APPROVED','REJECTED'))",
+    "request_type (enum('MENTORSHIP','CLASS'))",
+    "created_at (timestamp)"
+  ],
+  "leaderboard": [
+    "id (int(11))",
+    "register_number (varchar(50))",
+    "name (varchar(100))",
+    "score (int(11))"
+  ],
+  "mentees": [
+    "id (int(11))",
+    "faculty_id (int(11))",
+    "student_id (int(11))",
+    "joined_at (timestamp)"
+  ],
+  "mock_test_questions": [
+    "id (int(11))",
+    "test_id (int(11))",
+    "module_name (varchar(150))",
+    "question_text (text)",
+    "option_a (varchar(255))",
+    "option_b (varchar(255))",
+    "option_c (varchar(255))",
+    "option_d (varchar(255))",
+    "correct_option (char(1))",
+    "difficulty (varchar(20))",
+    "explanation (text)"
+  ],
+  "mock_tests": [
+    "id (int(11))",
+    "faculty_id (int(11))",
+    "title (varchar(255))",
+    "duration_minutes (int(11))",
+    "created_at (timestamp)"
+  ],
+  "password_resets": [
+    "id (int(11))",
+    "email (varchar(100))",
+    "otp (varchar(6))",
+    "expires_at (datetime)",
+    "created_at (datetime)"
+  ],
+  "questions": [
+    "id (int(11))",
+    "category (varchar(50))",
+    "difficulty (varchar(50))",
+    "question_text (text)",
+    "option1 (text)",
+    "option2 (text)",
+    "option3 (text)",
+    "option4 (text)",
+    "correct_answer (text)"
+  ],
+  "resources": [
+    "id (int(11))",
+    "faculty_id (int(11))",
+    "title (varchar(255))",
+    "description (text)",
+    "tags (varchar(255))",
+    "resource_type (varchar(50))",
+    "file_link (varchar(500))",
+    "created_at (timestamp)"
+  ],
+  "resume_reviews": [
+    "id (int(11))",
+    "student_id (int(11))",
+    "mentor_id (int(11))",
+    "resume_url (varchar(500))",
+    "status (varchar(50))",
+    "feedback (text)",
+    "created_at (timestamp)"
+  ],
+  "users": [
+    "id (int(11))",
+    "name (varchar(100))",
+    "register_number (varchar(50))",
+    "email (varchar(100))",
+    "password (varchar(255))",
+    "age (int(11))",
+    "gender (varchar(20))",
+    "department (varchar(100))",
+    "role (varchar(50))"
+  ]
+}

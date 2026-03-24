@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RankUp - Study Vault</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "rankup": {
+                            "primary": "#4f1dd7",
+                            "dark": "#3a15a0",
+                            "light": "#f3f0ff",
+                            "surface": "#f8fafc"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            border-bottom: 3px solid #4f1dd7;
+            color: #4f1dd7;
+        }
+    </style>
+<style>html { scroll-behavior: smooth; }</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+    <div class="p-6 flex items-center gap-3">
+        <div class="size-9 bg-primary rounded-lg flex items-center justify-center text-white">
+            <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <h2 class="text-xl font-black tracking-tighter text-primary uppercase">RankUp</h2>
+    </div>
+    
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/dashboard">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span class="text-sm">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/find-faculty">
+            <span class="material-symbols-outlined text-[20px]">person_search</span>
+            <span class="text-sm">Find Faculty</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/coding-drill">
+            <span class="material-symbols-outlined text-[20px]">code</span>
+            <span class="text-sm">Coding Practice</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/leaderboard">
+            <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+            <span class="text-sm">Leaderboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/mock-test">
+            <span class="material-symbols-outlined text-[20px]">fact_check</span>
+            <span class="text-sm">Mock Test</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary/10 text-primary font-bold shadow-sm transition-all" href="/student/resources">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span class="text-sm">Resources</span>
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-2xl mb-3">
+            <div class="size-10 rounded-full border-2 border-white dark:border-slate-700 p-0.5">
+                <div id="sideProfilePic" class="w-full h-full rounded-full bg-cover bg-center bg-primary/10 flex items-center justify-center text-xs font-bold text-primary"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p id="sideUserName" class="text-xs font-bold text-slate-900 dark:text-white truncate">Loading...</p>
+                <p id="sideRole" class="text-[10px] text-slate-500 truncate uppercase tracking-widest font-bold">Student</p>
+            </div>
+        </div>
+        <button onclick="window.location.href='/logout'" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-50/50 dark:bg-red-900/10 text-red-600 dark:text-red-400 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">logout</span> Logout
+        </button>
+    </div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Header -->
+<header class="h-20 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-4 flex-1 max-w-2xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-12 pr-4 py-2.5 rounded-xl border-none bg-slate-100 dark:bg-slate-800 focus:ring-2 focus:ring-primary/50 text-sm" placeholder="Search for notes, lectures or modules..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">notifications</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-400">settings</span>
+</button>
+</div>
+</header>
+<div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<!-- Title Section -->
+<div class="space-y-1">
+<p class="text-primary font-bold text-xs tracking-widest uppercase">Library • Placement Prep Hub</p>
+<h2 class="text-4xl font-black tracking-tight dark:text-white">Study Vault</h2>
+</div><div class="relative max-w-2xl">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-12 pr-4 py-3.5 rounded-2xl border-none bg-white dark:bg-slate-800 shadow-sm focus:ring-2 focus:ring-primary/50 text-sm font-medium transition-all hover:shadow-md" placeholder="Search for notes, lectures or modules..." type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2">
+<span class="h-4 w-px bg-slate-200 dark:bg-slate-700"></span>
+<button class="flex items-center gap-1 text-xs font-bold text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">tune</span>
+            Filters
+        </button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex border-b border-slate-200 dark:border-slate-800 gap-8">
+<a class="pb-4 text-sm font-bold tracking-wider text-primary border-b-2 border-primary transition-all" href="#notes-section">NOTES</a>
+<a class="pb-4 text-sm font-bold tracking-wider text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-all" href="#lectures-section">LECTURES</a>
+</div>
+<!-- Section: Available Modules -->
+<!-- Daily Motivation -->
+<!-- Section: Notes -->
+<section class="space-y-6 scroll-mt-24" id="notes-section">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold uppercase tracking-wide text-slate-800 dark:text-white">Notes &amp; Study Material</h3>
+<button class="text-primary text-sm font-bold hover:underline">View all</button>
+</div>
+<div id="notesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Rendered by JS -->
+</div>
+</section>
+<!-- Section: Lectures -->
+<section class="space-y-6 pt-12 scroll-mt-24" id="lectures-section">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold uppercase tracking-wide text-slate-800 dark:text-white">Video Lectures</h3>
+<button class="text-primary text-sm font-bold hover:underline">View all</button>
+</div>
+<div id="lecturesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Rendered by JS -->
+</div>
+</section>
+
+<section class="mt-12">
+<div class="relative overflow-hidden bg-primary rounded-3xl p-8 lg:p-12 text-white shadow-xl shadow-primary/20"><div class="absolute -right-20 -top-20 size-64 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -left-20 -bottom-20 size-64 bg-primary-dark/20 rounded-full blur-3xl"></div>
+<div class="relative z-10 flex flex-col items-center text-center gap-6">
+<div class="space-y-4">
+<div class="flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">format_quote</span>
+<h4 class="text-sm font-bold tracking-widest uppercase opacity-80">Daily Motivation</h4>
+</div>
+<blockquote class="text-2xl md:text-3xl font-bold leading-tight italic">
+    "Learning is the only thing the mind never exhausts, never fears, and never regrets."
+</blockquote>
+<cite class="block text-lg font-medium not-italic opacity-80">— Leonardo da Vinci</cite>
+</div>
+</div></div>
+</section>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', fetchResources);
+
+    async function fetchResources() {
+        try {
+            // Fetch User Profile
+            const profileResp = await fetch('/api/me');
+            if (profileResp.ok) {
+                const userData = await profileResp.json();
+                const nameEl = document.getElementById('sideUserName');
+                const roleEl = document.getElementById('sideRole');
+                if (nameEl) nameEl.textContent = userData.name;
+                if (roleEl) roleEl.textContent = userData.role || 'Student';
+                
+                let picUrl = userData.profile_pic;
+                const picContainer = document.getElementById('sideProfilePic');
+                
+                if (picContainer) {
+                    if (picUrl) {
+                        if (!picUrl.startsWith('http')) {
+                            picUrl = '/static/uploads/' + picUrl;
+                        }
+                        picContainer.style.backgroundImage = `url('${picUrl}')`;
+                        picContainer.textContent = '';
+                    } else {
+                        const initials = userData.name.substring(0, 2).toUpperCase();
+                        picContainer.textContent = initials;
+                        picContainer.style.backgroundImage = 'none';
+                    }
+                }
+            } else if (profileResp.status === 401) {
+                window.location.href = '/login';
+            }
+
+            // Fetch Resources
+            const response = await fetch('/api/get-resources');
+            if (response.ok) {
+                const data = await response.json();
+                renderResources(data.resources);
+            } else if (response.status === 403) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching resources:', error);
+        }
+    }
+
+    function renderResources(resources) {
+        const notesContainer = document.getElementById('notesContainer');
+        const lecturesContainer = document.getElementById('lecturesContainer');
+        
+        notesContainer.innerHTML = '';
+        lecturesContainer.innerHTML = '';
+        
+        let notesCount = 0;
+        let lecturesCount = 0;
+
+        resources.forEach(res => {
+            const id = res.id;
+            const title = res.title;
+            const desc = res.description || '';
+            const link = res.file_link;
+            const uploader = res.author;
+            const category = res.category || 'General';
+            const resourceType = res.resource_type; // 'NOTES' or 'VIDEO'
+            const dateStr = res.created_at ? new Date(res.created_at).toLocaleDateString() : 'Recently';
+
+            const isVideo = resourceType === 'VIDEO' || link.toLowerCase().includes('youtube') || link.toLowerCase().includes('vimeo');
+
+            if (isVideo) {
+                lecturesCount++;
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col gap-4 hover:shadow-lg transition-all shadow-sm";
+                card.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="size-16 rounded-full bg-red-50 flex items-center justify-center flex-shrink-0">
+                            <span class="material-symbols-outlined text-red-500 text-3xl">play_circle</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-lg leading-tight line-clamp-2">${title}</h4>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mt-1">${category}</p>
+                            <p class="text-xs font-semibold text-primary mt-0.5">By: ${uploader}</p>
+                        </div>
+                    </div>
+                    <a href="${link}" target="_blank" class="w-full flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2.5 rounded-xl text-sm font-bold transition-colors mt-auto">
+                        <span class="material-symbols-outlined text-sm">open_in_new</span>
+                        Watch Video
+                    </a>
+                `;
+                lecturesContainer.appendChild(card);
+            } else {
+                notesCount++;
+                const isPdf = link.toLowerCase().includes('.pdf');
+                const fileType = isPdf ? 'PDF' : 'DOC';
+                const fileIcon = isPdf ? 'picture_as_pdf' : 'description';
+                const colorTheme = isPdf ? 'red' : 'blue';
+                
+                const card = document.createElement('div');
+                card.className = "bg-white dark:bg-background-dark border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col gap-4 hover:shadow-lg transition-all group";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <div class="size-12 rounded-xl bg-${colorTheme}-100 dark:bg-${colorTheme}-900/30 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-${colorTheme}-600 dark:text-${colorTheme}-400 text-2xl">${fileIcon}</span>
+                        </div>
+                        <span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold rounded text-slate-500 uppercase">${fileType}</span>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg group-hover:text-primary transition-colors line-clamp-2" title="${title}">${title}</h4>
+                        <p class="text-xs text-slate-500 mt-1">By ${uploader} • ${dateStr}</p>
+                        <p class="text-xs text-slate-400 mt-2 line-clamp-2">${desc}</p>
+                    </div>
+                    <div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">${category}</span>
+                        <a href="${link}" target="_blank" class="flex items-center gap-1.5 text-primary bg-primary/10 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-primary hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[14px]">download</span>
+                            View/DL
+                        </a>
+                    </div>
+                `;
+                notesContainer.appendChild(card);
+            }
+        });
+
+        if (notesCount === 0) {
+            notesContainer.innerHTML = '<p class="text-slate-500 p-4">No notes available at the moment.</p>';
+        }
+        if (lecturesCount === 0) {
+            lecturesContainer.innerHTML = '<p class="text-slate-500 p-4">No video lectures available at the moment.</p>';
+        }
+    }
+
+    function logout() {
+        window.location.href = '/logout';
+    }
+</script>
+<!-- Footer for Desktop -->
+<footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark p-8 text-center">
+<p class="text-sm text-slate-500">© 2024 RankUp Learning Systems. All study materials are property of RankUp.</p>
+</footer>
+</main>
+</div>
+</body></html>
