@@ -354,33 +354,44 @@ def create_company_question():
     constraints = data.get('constraints', '').strip()
     sample_input = data.get('sample_input', '').strip()
     sample_output = data.get('sample_output', '').strip()
-    faculty_id = session.get('user_id')
 
     if not title or not company or not description:
         return jsonify({'error': 'Title, company, and description are required.'}), 400
 
     try:
-        conn = get_db()
-        cursor = conn.cursor()
-        # Ensure new columns exist (safe on repeated calls)
-        for col_def in [
-            "ALTER TABLE company_questions ADD COLUMN sample_input TEXT",
-            "ALTER TABLE company_questions ADD COLUMN sample_output TEXT",
-        ]:
+        # Ensure new columns exist (silent if already present)
+        for col in ["sample_input", "sample_output"]:
             try:
-                cursor.execute(col_def)
-                conn.commit()
-            except Exception:
-                pass  # Column already exists — fine
+                cursor.execute(f"ALTER TABLE company_questions ADD COLUMN {col} TEXT")
+                db.commit()
+            except:
+                pass
 
         cursor.execute("""
             INSERT INTO company_questions
             (company, title, difficulty, description, constraints, input_format, sample_input, sample_output)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         """, (company, title, difficulty, description, constraints, sample_input, sample_input, sample_output))
-        conn.commit()
+        db.commit()
         return jsonify({'message': 'Question published successfully!', 'id': cursor.lastrowid})
     except Exception as e:
+        db.rollback()
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/api/faculty/company-questions/<int:question_id>', methods=['DELETE'])
+@role_required(['Faculty'])
+def delete_company_question(question_id):
+    """Faculty deletes a company question."""
+    try:
+        cursor.execute("DELETE FROM company_questions WHERE id = %s", (question_id,))
+        db.commit()
+        
+        if cursor.rowcount == 0:
+            return jsonify({'error': 'Question not found.'}), 404
+            
+        return jsonify({'message': 'Question deleted successfully!'}), 200
+    except Exception as e:
+        db.rollback()
         return jsonify({'error': str(e)}), 500
 
 @app.route('/api/company-questions/<int:question_id>', methods=['GET'])
@@ -388,15 +399,20 @@ def create_company_question():
 def get_single_company_question(question_id):
     """Return full details of a single company question for the compiler."""
     try:
+        # Use a local dict cursor for this specific GET request
         conn = get_db()
-        cursor = conn.cursor(dictionary=True)
-        cursor.execute("SELECT * FROM company_questions WHERE id = %s", (question_id,))
-        question = cursor.fetchone()
+        dict_cursor = conn.cursor(dictionary=True)
+        dict_cursor.execute("SELECT * FROM company_questions WHERE id = %s", (question_id,))
+        question = dict_cursor.fetchone()
+        dict_cursor.close()
+        
         if not question:
             return jsonify({'error': 'Question not found'}), 404
+            
         # Normalize field names for frontend
         if question and 'input_format' in question and not question.get('sample_input'):
             question['sample_input'] = question.get('input_format', '')
+            
         return jsonify({'question': question})
     except Exception as e:
         return jsonify({'error': str(e)}), 500
@@ -533,19 +549,22 @@ def web_login():
     user_id_input = str(data.get('id')).strip()
     password = data.get('password')
 
-    # Validate ID format — allow student (9 digits), faculty (SSE+6), admin (admin+any), higher (H+any)
-    is_student  = re.match(r'^\d{4,12}$', user_id_input)
-    is_faculty  = re.match(r'(?i)^sse\d+$', user_id_input)
-    is_admin    = re.match(r'(?i)^admin', user_id_input)
-    is_higher   = re.match(r'(?i)^h\d+$', user_id_input)
+    # Basic Validations
+    if not user_id_input:
+        return jsonify({'error': 'Register ID or Email is required'}), 400
+    if not password or len(password) < 4:
+        return jsonify({'error': 'Password must be at least 4 characters.'}), 400
 
-    if not (is_student or is_faculty or is_admin or is_higher):
-        return jsonify({'error': 'Invalid ID format. Try your register number or admin ID.'}), 400
+    # Email format validation if input looks like an email
+    if '@' in user_id_input:
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", user_id_input):
+            return jsonify({'error': 'Invalid email format.'}), 400
 
     try:
+        # Allow login by register_number OR email
         cursor.execute(
-            "SELECT id, name, register_number, email, profile_pic, role FROM users WHERE register_number = %s AND password = %s",
-            (user_id_input, password)
+            "SELECT id, name, register_number, email, profile_pic, role FROM users WHERE (register_number = %s OR email = %s) AND password = %s",
+            (user_id_input, user_id_input, password)
         )
         user = cursor.fetchone()
 
@@ -559,12 +578,11 @@ def web_login():
             return jsonify({'error': 'Platform is under maintenance. Only Admins can log in.'}), 403
 
         # Store session
-        # Store session
         session.permanent = True
         session['user_id']  = user[0]
         session['name']     = user[1]
-        session['register_number'] = user[2]  # Standardized key
-        session['register'] = user[2]          # Legacy compatibility
+        session['register_number'] = user[2]
+        session['register'] = user[2]
         session['email']    = user[3]
         session['profile_pic'] = user[4] or ''
         session['role']     = user[5]
@@ -755,6 +773,35 @@ def api_resume_submit():
         db.rollback()
         return jsonify({"error": str(e)}), 500
 
+@app.route('/resume/view/<int:student_id>')
+@login_required
+def view_student_resume(student_id):
+    """Render the built resume for a student."""
+    try:
+        # Fetch user name for the page title/header
+        cursor.execute("SELECT name FROM users WHERE id = %s", (student_id,))
+        user = cursor.fetchone()
+        if not user:
+            return "Student not found", 404
+        
+        student_name = user[0]
+
+        # Fetch resume data
+        cursor.execute("SELECT resume_data, template_name FROM student_resumes WHERE student_id = %s", (student_id,))
+        row = cursor.fetchone()
+        if not row:
+            return render_template('resume_view.html', student_name=student_name, resume_data=None, template_name='minimalist')
+        
+        resume_data = json.loads(row[0])
+        template_name = row[1]
+        
+        return render_template('resume_view.html', 
+                             student_name=student_name, 
+                             resume_data=resume_data, 
+                             template_name=template_name)
+    except Exception as e:
+        return str(e), 500
+
 
 @app.route('/api/resume/status', methods=['GET'])
 @login_required
@@ -803,17 +850,23 @@ def api_faculty_resume_reviews():
             ORDER BY rr.created_at DESC
         """, (mentor_id,))
         reviews = []
+        base_url = request.host_url.rstrip('/')
         for row in cursor.fetchall():
+            resume_url = row[3]
+            # Ensure URL is absolute for app compatibility
+            if resume_url.startswith('/'):
+                resume_url = f"{base_url}{resume_url}"
+                
             reviews.append({
                 "id": row[0],
                 "student_id": row[1],
                 "student_name": row[2],
-                "resume_url": row[3],
+                "resume_url": resume_url,
                 "status": row[4],
                 "feedback": row[5],
-                "submitted_at": str(row[6])
+                "submitted_at": row[6].strftime("%Y-%m-%d %H:%M:%S") if row[6] else ""
             })
-        return jsonify({"reviews": reviews}), 200
+        return jsonify({"message": "Success", "reviews": reviews}), 200
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
@@ -1319,28 +1372,35 @@ def generate_questions():
         return jsonify({"error": str(e)}), 500
 
 @app.route("/placement-login", methods=["POST"])
-def placement_login():
+@app.route("/higher-login", methods=["POST"])
+@app.route("/app-login", methods=["POST"])
+def app_login():
     data = request.get_json()
 
     if not data or "id" not in data or "password" not in data:
         return jsonify({"error": "Missing id or password"}), 400
 
-    student_id = str(data.get("id")).strip()
+    user_id_input = str(data.get("id")).strip()
     password = data.get("password")
 
-    # VALIDATION
-    if not (re.match(r"^\d{9}$", student_id) or re.match(r"(?i)^sse\d{6}$", student_id) or re.match(r"(?i)^admin\d{4}$", student_id)):
-        return jsonify({
-            "error": "Invalid ID format. Must be 9 digits, sse+6 digits, or admin+4 digits."
-        }), 400
+    # Basic Validations
+    if not user_id_input:
+        return jsonify({'error': 'ID or Email is required'}), 400
+    if not password:
+        return jsonify({'error': 'Password is required'}), 400
+
+    # Email format validation if input looks like an email
+    if '@' in user_id_input:
+        if not re.match(r"[^@]+@[^@]+\.[^@]+", user_id_input):
+            return jsonify({'error': 'Invalid email format.'}), 400
 
     try:
-        # Check against 'register_number' as the 9-digit ID identifier
-        cursor.execute("SELECT * FROM users WHERE register_number = %s AND password = %s", (student_id, password))
+        # Check against 'register_number' OR 'email'
+        cursor.execute("SELECT * FROM users WHERE (register_number = %s OR email = %s) AND password = %s", (user_id_input, user_id_input, password))
         user = cursor.fetchone()
 
         if user:
-            role = user[8]
+            role = user[8] # Role column index
             
             # Check Maintenance Mode
             cursor.execute("SELECT maintenance_mode FROM app_settings WHERE id = 1")
@@ -1638,7 +1698,15 @@ def update_join_request():
 def get_class_students(faculty_id):
     try:
         cursor.execute("""
-            SELECT cs.student_id, u.name, u.department, u.register_number, cs.joined_at 
+            SELECT 
+                cs.student_id, 
+                u.name, 
+                u.department, 
+                u.register_number, 
+                cs.joined_at,
+                COALESCE((SELECT AVG(marks * 100.0 / total_marks) FROM test_results WHERE student_id = cs.student_id), 0) as overall_score,
+                COALESCE((SELECT AVG(tr.marks * 100.0 / tr.total_marks) FROM test_results tr JOIN mock_tests m ON tr.test_id = m.id WHERE tr.student_id = cs.student_id AND m.category = 'Aptitude'), 0) as aptitude_score,
+                COALESCE((SELECT AVG(tr.marks * 100.0 / tr.total_marks) FROM test_results tr JOIN mock_tests m ON tr.test_id = m.id WHERE tr.student_id = cs.student_id AND m.category = 'Coding'), 0) as coding_score
             FROM class_students cs
             JOIN users u ON cs.student_id = u.id
             WHERE cs.faculty_id = %s
@@ -1654,7 +1722,10 @@ def get_class_students(faculty_id):
                 "student_name": s[1],
                 "department": s[2] if s[2] else "Not Specified",
                 "register_number": s[3],
-                "joined_at": s[4].strftime("%Y-%m-%d %H:%M:%S") if s[4] else ""
+                "joined_at": s[4].strftime("%Y-%m-%d %H:%M:%S") if s[4] else "",
+                "overall_score": float(s[5]),
+                "aptitude_score": float(s[6]),
+                "coding_score": float(s[7])
             })
 
         return jsonify({
@@ -1792,7 +1863,7 @@ def upload_resource():
 @app.route("/get-resources", methods=["GET"])
 def get_resources():
     category = request.args.get("category")
-    user_id = session.get("user_id")
+    user_id = request.args.get("student_id") or session.get("user_id")
     role = session.get("role", "").upper()
 
     try:
@@ -1893,15 +1964,19 @@ def get_mentor_resumes(mentor_id):
         """, (mentor_id,))
         
         resumes_data = cursor.fetchall()
-        
+        base_url = request.host_url.rstrip('/')
         resume_list = []
         for r in resumes_data:
+            resume_url = r[4]
+            if resume_url and resume_url.startswith('/'):
+                resume_url = f"{base_url}{resume_url}"
+                
             resume_list.append({
                 "review_id": r[0],
                 "student_id": r[1],
                 "student_name": r[2],
                 "department": r[3] if r[3] else "Not Specified",
-                "resume_url": r[4],
+                "resume_url": resume_url,
                 "status": r[5],
                 "feedback": r[6] if r[6] else "",
                 "created_at": r[7].strftime("%Y-%m-%d %H:%M:%S") if r[7] else ""
@@ -1923,14 +1998,18 @@ def get_student_resumes(student_id):
         """, (student_id,))
         
         resumes_data = cursor.fetchall()
-        
+        base_url = request.host_url.rstrip('/')
         resume_list = []
         for r in resumes_data:
+            resume_url = r[3]
+            if resume_url and resume_url.startswith('/'):
+                resume_url = f"{base_url}{resume_url}"
+                
             resume_list.append({
                 "review_id": r[0],
                 "mentor_id": r[1],
                 "mentor_name": r[2],
-                "resume_url": r[3],
+                "resume_url": resume_url,
                 "status": r[4],
                 "feedback": r[5] if r[5] else "",
                 "created_at": r[6].strftime("%Y-%m-%d %H:%M:%S") if r[6] else ""
@@ -2007,6 +2086,14 @@ def add_company_question():
     description = data.get("description")
     constraints = data.get("constraints", "")
     input_format = data.get("input_format", "")
+
+    # Ensure columns exist for Android app too
+    for col in ["sample_input", "sample_output"]:
+        try:
+            cursor.execute(f"ALTER TABLE company_questions ADD COLUMN {col} TEXT")
+            db.commit()
+        except:
+            pass
     
     try:
          cursor.execute(
@@ -2022,7 +2109,7 @@ def add_company_question():
 @app.route("/get-company-questions", methods=["GET"])
 def get_company_questions():
     try:
-         cursor.execute("SELECT id, company, title, difficulty, description, constraints, input_format, created_at FROM company_questions ORDER BY created_at DESC")
+         cursor.execute("SELECT id, company, title, difficulty, description, constraints, input_format, created_at, COALESCE(sample_input, ''), COALESCE(sample_output, '') FROM company_questions ORDER BY created_at DESC")
          records = cursor.fetchall()
          questions = []
          for r in records:
@@ -2034,11 +2121,22 @@ def get_company_questions():
                  "description": r[4],
                  "constraints": r[5],
                  "input_format": r[6],
-                 "created_at": r[7].strftime("%Y-%m-%d %H:%M:%S") if r[7] else None
+                 "created_at": r[7].strftime("%Y-%m-%d %H:%M:%S") if r[7] else None,
+                 "sample_input": r[8],
+                 "sample_output": r[9]
              })
          return jsonify({"message": "Success", "questions": questions}), 200
     except Exception as e:
          return jsonify({"error": str(e)}), 500
+
+@app.route("/delete-company-question/<int:question_id>", methods=["DELETE"])
+def android_delete_company_question(question_id):
+    try:
+        cursor.execute("DELETE FROM company_questions WHERE id = %s", (question_id,))
+        db.commit()
+        return jsonify({"message": "Question deleted successfully"}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 @app.route("/generate-mock-test", methods=["POST"])
 def generate_mock_test():
@@ -2560,31 +2658,31 @@ def test_leaderboard():
     try:
         if category == "Higher Education":
             cursor.execute("""
-                SELECT u.id, u.name, u.register_number, SUM(tr.marks) as total_score
+                SELECT u.id, u.name, u.register_number, SUM(tr.marks) as total_score, u.profile_pic
                 FROM higher_edu_test_results tr
                 JOIN users u ON tr.student_id = u.id
                 JOIN mock_tests mt ON tr.test_id = mt.id
                 WHERE mt.category = %s
-                GROUP BY u.id, u.name, u.register_number
+                GROUP BY u.id, u.name, u.register_number, u.profile_pic
                 ORDER BY total_score DESC
             """, (category,))
         elif category:
             cursor.execute("""
-                SELECT u.id, u.name, u.register_number, SUM(tr.marks) as total_score
+                SELECT u.id, u.name, u.register_number, SUM(tr.marks) as total_score, u.profile_pic
                 FROM test_results tr
                 JOIN users u ON tr.student_id = u.id
                 JOIN mock_tests mt ON tr.test_id = mt.id
                 WHERE mt.category = %s
-                GROUP BY u.id, u.name, u.register_number
+                GROUP BY u.id, u.name, u.register_number, u.profile_pic
                 ORDER BY total_score DESC
             """, (category,))
         else:
             # Sum all marks per student_id and sort descending
             cursor.execute("""
-                SELECT u.id, u.name, u.register_number, SUM(tr.marks) as total_score
+                SELECT u.id, u.name, u.register_number, SUM(tr.marks) as total_score, u.profile_pic
                 FROM test_results tr
                 JOIN users u ON tr.student_id = u.id
-                GROUP BY u.id, u.name, u.register_number
+                GROUP BY u.id, u.name, u.register_number, u.profile_pic
                 ORDER BY total_score DESC
             """)
         records = cursor.fetchall()
@@ -2595,7 +2693,8 @@ def test_leaderboard():
                 "student_id": r[0],
                 "name": r[1],
                 "register_number": r[2] if r[2] else "",
-                "score": int(r[3])
+                "score": int(r[3]),
+                "profile_pic": r[4]
             })
             
         return jsonify({"message": "Success", "leaderboard": leaderboard}), 200

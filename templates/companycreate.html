@@ -254,15 +254,38 @@
                         <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.4em] italic opacity-60">Encrypting Secure Challenge Stream...</p>
                     </div>
                 </form>
+                </div>
+
+                <!-- Manage Questions Section -->
+                <div class="mt-16">
+                    <div class="flex items-center gap-4 mb-10">
+                        <div class="h-10 w-2 bg-primary/40 rounded-full"></div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Manage Questions</h3>
+                    </div>
+
+                    <div id="questionsList" class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <!-- Questions will be dynamically loaded here -->
+                        <div class="col-span-full py-20 text-center opacity-50">
+                            <span class="material-symbols-outlined text-4xl mb-3">auto_awesome_motion</span>
+                            <p class="text-lg font-medium">Detecting existing protocols...</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </main>
     </div>
 
-    <!-- Script Integration -->
+    <!-- UI Overlay for deletion loading -->
+    <div id="loadingOverlay" class="hidden fixed inset-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm z-[100] flex flex-col items-center justify-center">
+        <div class="w-12 h-12 border-4 border-primary/20 border-t-primary rounded-full animate-spin mb-4"></div>
+        <p class="text-primary font-bold uppercase tracking-widest text-sm">Processing...</p>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             await fetchUserProfile();
+            loadExistingQuestions();
         });
 
         async function fetchUserProfile() {
@@ -271,6 +294,7 @@
                 if (response.ok) {
                     const data = await response.json();
                     document.getElementById('userNameDisplaySidebar').textContent = data.name;
+                    document.getElementById('userRoleDisplaySidebar').textContent = data.role === 'faculty' ? 'Faculty' : data.role;
                     
                     let picUrl = data.profile_pic;
                     const imgEl = document.getElementById('sidebarProfilePic');
@@ -281,7 +305,7 @@
                         imgEl.classList.remove('hidden');
                         initEl.classList.add('hidden');
                     } else {
-                        initEl.textContent = data.name.substring(0, 1).toUpperCase();
+                        initEl.textContent = data.name.substring(0, 2).toUpperCase();
                         imgEl.classList.add('hidden');
                         initEl.classList.remove('hidden');
                     }
@@ -289,7 +313,88 @@
             } catch (e) { console.error(e); }
         }
 
-        async function submitQuestion() {
+        async function loadExistingQuestions() {
+            const listEl = document.getElementById('questionsList');
+            try {
+                const response = await fetch('/get-company-questions');
+                const data = await response.json();
+                
+                if (data.questions && data.questions.length > 0) {
+                    listEl.innerHTML = '';
+                    data.questions.forEach(q => {
+                        const card = document.createElement('div');
+                        card.className = "bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm relative group hover:border-primary transition-all duration-300";
+                        card.innerHTML = `
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-4 py-1 bg-slate-100 dark:bg-slate-800 rounded-full text-[10px] font-black uppercase tracking-widest text-slate-500">${q.company}</span>
+                                    <span class="text-[10px] font-bold text-slate-400">#${q.id}</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-900 dark:text-white truncate">${q.title}</h4>
+                                    <p class="text-xs font-semibold text-primary uppercase mt-1">${q.difficulty}</p>
+                                </div>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">${q.description}</p>
+                                <div class="pt-4 flex items-center gap-3">
+                                    <button onclick="deleteQuestion(${q.id})" class="flex-1 py-3 bg-red-50 hover:bg-red-100 dark:bg-red-900/10 dark:hover:bg-red-900/20 text-red-500 rounded-xl text-xs font-bold transition-all border border-red-100 dark:border-red-900/20 flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-sm">delete</span>
+                                        Decommission Question
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                        listEl.appendChild(card);
+                    });
+                } else {
+                    listEl.innerHTML = `
+                        <div class="col-span-full py-20 text-center opacity-50">
+                            <span class="material-symbols-outlined text-4xl mb-3">inventory_2</span>
+                            <p class="text-lg font-medium">No published protocols found</p>
+                        </div>
+                    `;
+                }
+            } catch (e) {
+                console.error(e);
+                listEl.innerHTML = `<p class="col-span-full text-center text-red-500 py-10">Failed to load protocols.</p>`;
+            }
+        }
+
+        async function deleteQuestion(id) {
+            const result = await Swal.fire({
+                title: 'Confirm Decommission?',
+                text: "This action will permanently purge the question protocol from our systems.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#1C52E6',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Confirm Purge',
+                background: document.documentElement.classList.contains('dark') ? '#151121' : '#ffffff',
+                color: document.documentElement.classList.contains('dark') ? '#ffffff' : '#000000'
+            });
+
+            if (result.isConfirmed) {
+                document.getElementById('loadingOverlay').classList.remove('hidden');
+                try {
+                    const response = await fetch(`/api/faculty/company-questions/${id}`, {
+                        method: 'DELETE'
+                    });
+                    const resData = await response.json();
+                    
+                    if (response.ok) {
+                        Swal.fire('Purged!', 'Question protocol has been decommissioned.', 'success');
+                        loadExistingQuestions();
+                    } else {
+                        Swal.fire('Error', resData.error || 'Purge failed.', 'error');
+                    }
+                } catch (e) {
+                    Swal.fire('Critical Error', e.message, 'error');
+                } finally {
+                    document.getElementById('loadingOverlay').classList.add('hidden');
+                }
+            }
+        }
+
+        async function publishQuestion() {
             const title = document.getElementById('question-title').value.trim();
             const company = document.getElementById('company-name').value.trim();
             const difficulty = document.getElementById('difficulty').value;
@@ -330,7 +435,14 @@
                         icon: 'success',
                         confirmButtonColor: '#1C52E6'
                     }).then(() => {
-                        window.location.href = '/faculty/dashboard';
+                        // Clear form
+                        document.getElementById('question-title').value = '';
+                        document.getElementById('description').value = '';
+                        document.getElementById('constraints').value = '';
+                        document.getElementById('sample-input').value = '';
+                        document.getElementById('sample-output').value = '';
+                        // Refresh list
+                        loadExistingQuestions();
                     });
                 } else {
                     Swal.fire('Deployment Error', data.error || 'Failed to sync with central engine.', 'error');
