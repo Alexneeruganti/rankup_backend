@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RankUp - Code Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "rankup": {
+                            "primary": "#4f1dd7",
+                            "dark": "#3a15a0",
+                            "light": "#f3f0ff",
+                            "surface": "#f8fafc"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .editor-bg { background-color: #1e1e1e; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #4b4b4b; border-radius: 10px; }
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+    <div class="p-6 flex items-center gap-3">
+        <div class="size-9 bg-primary rounded-lg flex items-center justify-center text-white">
+            <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <h2 class="text-xl font-black tracking-tighter text-primary uppercase">RankUp</h2>
+    </div>
+    
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/dashboard">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span class="text-sm">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/find-faculty">
+            <span class="material-symbols-outlined text-[20px]">person_search</span>
+            <span class="text-sm">Find Faculty</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary/10 text-primary font-bold shadow-sm transition-all" href="/student/coding-drill">
+            <span class="material-symbols-outlined text-[20px]">code</span>
+            <span class="text-sm">Coding Practice</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/leaderboard">
+            <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+            <span class="text-sm">Leaderboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/mock-test">
+            <span class="material-symbols-outlined text-[20px]">fact_check</span>
+            <span class="text-sm">Mock Test</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/resources">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span class="text-sm">Resources</span>
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-2xl mb-3">
+            <div class="size-10 rounded-full border-2 border-white dark:border-slate-700 p-0.5">
+                <div id="sideProfilePic" class="w-full h-full rounded-full bg-cover bg-center bg-primary/10 flex items-center justify-center text-xs font-bold text-primary"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p id="sideUserName" class="text-xs font-bold text-slate-900 dark:text-white truncate">Loading...</p>
+                <p class="text-[10px] text-slate-500 truncate uppercase tracking-widest font-bold">Student</p>
+            </div>
+        </div>
+        <button onclick="window.location.href='/logout'" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-50/50 dark:bg-red-900/10 text-red-600 dark:text-red-400 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">logout</span> Logout
+        </button>
+    </div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Header -->
+<header class="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+<div class="flex items-center gap-4">
+<div class="bg-primary/10 p-1.5 rounded-lg text-primary">
+<span class="material-symbols-outlined text-xl">auto_awesome</span>
+</div>
+<h2 class="text-lg font-bold" id="problemTitle">Code Editor</h2>
+</div>
+<div class="flex items-center gap-3">
+<select class="bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm font-medium px-4 py-2 focus:ring-2 focus:ring-primary transition-all">
+<option>Python 3.10</option>
+<option>Java 17</option>
+<option>C++ 20</option>
+<option>TypeScript</option>
+</select>
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white rounded-lg text-sm font-bold transition-colors">
+<span class="material-symbols-outlined text-lg">play_arrow</span>
+                    Run Code
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-bold shadow-lg shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-lg">publish</span>
+                    Submit
+                </button>
+</div>
+</header>
+<!-- Editor Interface -->
+<div class="flex-1 flex min-h-0">
+<!-- Left Panel: Problem Description -->
+<div class="w-[40%] flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-y-auto custom-scrollbar">
+<div class="flex border-b border-slate-200 dark:border-slate-800 shrink-0">
+<button class="px-6 py-4 border-b-2 border-primary text-primary text-sm font-bold">Description</button>
+<button class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-bold hover:text-slate-700 dark:hover:text-slate-200">Solutions</button>
+<button class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-bold hover:text-slate-700 dark:hover:text-slate-200">Submissions</button>
+</div>
+<div class="p-8 space-y-6" id="problemPanel">
+<!-- Content loaded dynamically -->
+<section>
+<h3 class="text-2xl font-bold mb-4" id="descTitle">Loading...</h3>
+<div class="flex gap-2 mb-6">
+<span id="difficultyBadge" class="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-bold rounded">Loading</span>
+<span id="companyBadge" class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold rounded"></span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed" id="descText">Fetching problem details...</p>
+</section>
+<section class="space-y-4" id="sampleSection">
+<h4 class="font-bold text-slate-900 dark:text-white">Example</h4>
+<div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 border border-slate-200 dark:border-slate-800">
+<p class="text-xs font-bold text-slate-400 uppercase mb-2">Input</p>
+<code class="text-sm font-mono text-primary" id="sampleInput">-</code>
+<p class="text-xs font-bold text-slate-400 uppercase mt-4 mb-2">Output</p>
+<code class="text-sm font-mono text-slate-900 dark:text-slate-200" id="sampleOutput">-</code>
+</div>
+</section>
+<section class="space-y-4" id="constraintsSection">
+<h4 class="font-bold text-slate-900 dark:text-white">Constraints</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400 font-mono" id="constraintsText">-</p>
+</section>
+</div>
+</div>
+<!-- Right Panel: Code Editor & Bottom Panel -->
+<div class="flex-1 flex flex-col bg-[#1e1e1e] min-w-0 overflow-hidden">
+    <!-- Monaco Style Editor Container -->
+    <div class="flex-1 relative overflow-hidden" id="editor-container"></div>
+    
+    <!-- Action Buttons -->
+    <div class="p-4 border-t border-slate-800 flex items-center gap-3 bg-white dark:bg-slate-900/50">
+        <button id="runBtn" class="flex items-center gap-2 px-6 py-2 bg-emerald-500 text-white rounded-lg font-bold text-sm hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">play_arrow</span>
+            Run Code
+        </button>
+        <button id="submitBtn" class="flex items-center gap-2 px-6 py-2 bg-primary text-white rounded-lg font-bold text-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">rocket_launch</span>
+            Submit Solution
+        </button>
+        <div class="ml-auto flex items-center gap-4 text-xs font-bold text-slate-400">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">timer</span> 12:45</span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">memory</span> 256MB</span>
+        </div>
+    </div>
+
+    <!-- Bottom Panel: Tabs -->
+    <div class="h-64 border-t border-slate-800 bg-[#1e1e1e] flex flex-col">
+        <div class="flex border-b border-slate-800 shrink-0">
+            <button id="testResultsTabBtn" class="px-6 py-3 text-xs font-bold text-slate-100 border-b-2 border-primary bg-primary/10 transition-all">Test Results</button>
+            <button id="consoleTabBtn" class="px-6 py-3 text-xs font-bold text-slate-500 hover:text-slate-400 transition-all">Console</button>
+            <button class="px-6 py-3 text-xs font-bold text-slate-500 hover:text-slate-400 transition-all">Custom Input</button>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto custom-scrollbar">
+            <!-- Test Results View -->
+            <div id="testResultsView" class="p-6 space-y-4">
+                <div class="flex items-center gap-2 text-emerald-500 text-sm font-bold">
+                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                    Case 1 Passed
+                    <span class="text-slate-500 font-normal ml-auto">Runtime: 12ms</span>
+                </div>
+                <div class="bg-slate-800/50 rounded-xl p-4 space-y-3 border border-slate-700/50">
+                    <div class="grid grid-cols-[80px_1fr] gap-2 text-[11px]">
+                        <span class="text-slate-500 font-bold uppercase tracking-wider">Input:</span>
+                        <span class="text-slate-400 font-mono">weights = [[0.1, 0.2], [0.4, 0.5]], lr = 0.01</span>
+                    </div>
+                    <div class="grid grid-cols-[80px_1fr] gap-2 text-[11px] border-t border-slate-700/50 pt-2">
+                        <span class="text-slate-500 font-bold uppercase tracking-wider">Output:</span>
+                        <span class="text-emerald-400 font-mono">[[0.0999, 0.1998], [0.3996, 0.4995]]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Console View -->
+            <div id="consoleView" class="hidden p-6 font-mono text-sm leading-relaxed text-slate-400">
+                <div id="outputArea" class="whitespace-pre-wrap">Click "Run Code" to execute your logic...</div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+</div>
+
+<!-- Monaco Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+<script>
+    require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs' } });
+    require(['vs/editor/editor.main'], function () {
+        window.editor = monaco.editor.create(document.getElementById('editor-container'), {
+            value: [
+                '# Problem: Optimize Weights',
+                '# Implement the weight update rule: w = w - learning_rate * g',
+                '',
+                'def optimize_weights(weights, gradients, learning_rate=0.01):',
+                '    optimized = []',
+                '    for w, g in zip(weights, gradients):',
+                '        optimized.append(round(w - learning_rate * g, 4))',
+                '    return optimized',
+                '',
+                '# Test case',
+                'w = [0.5, 0.2, -0.1]',
+                'g = [0.1, -0.05, 0.02]',
+                'print(optimize_weights(w, g))'
+            ].join('\n'),
+            language: 'python',
+            theme: 'vs-dark',
+            automaticLayout: true,
+            fontSize: 14,
+            minimap: { enabled: false },
+            padding: { top: 20 }
+        });
+    });// Tab Switching Logic
+const testResultsTabBtn = document.getElementById('testResultsTabBtn');
+const consoleTabBtn = document.getElementById('consoleTabBtn');
+const testResultsView = document.getElementById('testResultsView');
+const consoleView = document.getElementById('consoleView');
+
+function switchTab(tab) {
+    if (tab === 'test') {
+        testResultsView.classList.remove('hidden');
+        consoleView.classList.add('hidden');
+        testResultsTabBtn.classList.add('border-primary', 'text-slate-100', 'bg-primary/10');
+        testResultsTabBtn.classList.remove('text-slate-500');
+        consoleTabBtn.classList.remove('border-primary', 'text-slate-100', 'bg-primary/10');
+        consoleTabBtn.classList.add('text-slate-500');
+    } else {
+        testResultsView.classList.add('hidden');
+        consoleView.classList.remove('hidden');
+        consoleTabBtn.classList.add('border-primary', 'text-slate-100', 'bg-primary/10');
+        consoleTabBtn.classList.remove('text-slate-500');
+        testResultsTabBtn.classList.remove('border-primary', 'text-slate-100', 'bg-primary/10');
+        testResultsTabBtn.classList.add('text-slate-500');
+    }
+}
+
+testResultsTabBtn.addEventListener('click', () => switchTab('test'));
+consoleTabBtn.addEventListener('click', () => switchTab('console'));
+
+// Execution Logic
+const runBtn = document.getElementById('runBtn');
+const submitBtn = document.getElementById('submitBtn');
+const outputArea = document.getElementById('outputArea');
+
+async function executeCode(isSubmit = false) {
+    if (!window.editor) return;
+    
+    // Switch to console view automatically
+    switchTab('console');
+    
+    const code = window.editor.getValue();
+    runBtn.disabled = true;
+    submitBtn.disabled = true;
+    runBtn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">sync</span> Running...';
+    outputArea.innerHTML = '<span class="text-primary italic">Executing on HackerEarth cloud...</span>';
+
+    try {
+        const response = await fetch('/execute-code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                language: 'python',
+                files: [{ content: code }],
+                stdin: ''
+            })
+        });
+
+        const data = await response.json();
+        
+        if (response.ok) {
+            const result = data.run.stdout || data.run.output || 'Code executed successfully (no output).';
+            outputArea.innerHTML = `<span class="text-emerald-500 font-bold">>>> Output:</span>\n${result}`;
+            if (isSubmit) {
+                alert('Solution submitted successfully! Your performance has been logged.');
+            }
+        } else {
+            outputArea.innerHTML = `<span class="text-red-500 font-bold">Error:</span>\n${data.error || 'Unknown error during execution'}`;
+        }
+    } catch (error) {
+        outputArea.innerHTML = `<span class="text-red-500 font-bold">Network Error:</span>\n${error.message}`;
+    } finally {
+        runBtn.disabled = false;
+        submitBtn.disabled = false;
+        runBtn.innerHTML = '<span class="material-symbols-outlined text-sm">play_arrow</span> Run Code';
+    }
+}
+
+runBtn.addEventListener('click', () => executeCode(false));
+submitBtn.addEventListener('click', () => executeCode(true));
+
+// Load question from URL param
+document.addEventListener('DOMContentLoaded', async () => {
+    // Profile loading
+    try {
+        const response = await fetch('/api/me');
+        if (response.ok) {
+            const data = await response.json();
+            document.getElementById('sideUserName').textContent = data.name;
+            let picUrl = data.profile_pic;
+            const sideProfilePic = document.getElementById('sideProfilePic');
+            if (picUrl) {
+                if (!picUrl.startsWith('http')) picUrl = '/static/uploads/' + picUrl;
+                sideProfilePic.style.backgroundImage = `url('${picUrl}')`;
+                sideProfilePic.textContent = '';
+            } else {
+                sideProfilePic.textContent = (data.name || 'AJ').substring(0, 2).toUpperCase();
+                sideProfilePic.style.backgroundImage = 'none';
+            }
+        } else if (response.status === 401) {
+            window.location.href = '/login';
+        }
+    } catch (error) {
+        console.error('Error fetching user data:', error);
+    }
+
+    // Load company question if question_id is present
+    const params = new URLSearchParams(window.location.search);
+    const questionId = params.get('question_id');
+    if (questionId) {
+        try {
+            const qRes = await fetch(`/api/company-questions/${questionId}`);
+            if (qRes.ok) {
+                const qData = await qRes.json();
+                const q = qData.question;
+
+                // Update header
+                document.getElementById('problemTitle').textContent = `${q.company} — ${q.title}`;
+
+                // Update problem panel
+                document.getElementById('descTitle').textContent = q.title;
+                document.getElementById('descText').textContent = q.description || 'No description provided.';
+                document.getElementById('constraintsText').textContent = q.constraints || 'No constraints specified.';
+                document.getElementById('sampleInput').textContent = q.sample_input || '-';
+                document.getElementById('sampleOutput').textContent = q.sample_output || '-';
+
+                // Difficulty badge
+                const diff = (q.difficulty || 'easy').toLowerCase();
+                const diffBadge = document.getElementById('difficultyBadge');
+                const colors = { easy: 'bg-emerald-100 text-emerald-700', medium: 'bg-yellow-100 text-yellow-700', hard: 'bg-red-100 text-red-700' };
+                diffBadge.className = `px-2 py-1 text-xs font-bold rounded ${colors[diff] || colors.easy}`;
+                diffBadge.textContent = diff.charAt(0).toUpperCase() + diff.slice(1);
+
+                // Company badge
+                document.getElementById('companyBadge').textContent = q.company;
+
+                // Seed editor with a starter comment
+                if (window.editor) {
+                    window.editor.setValue(`# Problem: ${q.title}\n# Company: ${q.company}\n# Difficulty: ${q.difficulty}\n\n# Write your solution below:\n\n`);
+                }
+            }
+        } catch (e) {
+            console.error('Error loading question:', e);
+        }
+    }
+});
+
+function logout() {
+    window.location.href = '/logout';
+}
+</script>
+</body></html>

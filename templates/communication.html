@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "rankup": {
+                            "primary": "#4f1dd7",
+                            "dark": "#3a15a0",
+                            "light": "#f3f0ff",
+                            "surface": "#f8fafc"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex h-screen w-full overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+    <div class="p-6 flex items-center gap-3">
+        <div class="size-9 bg-primary rounded-lg flex items-center justify-center text-white">
+            <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <h2 class="text-xl font-black tracking-tighter text-primary uppercase">RankUp</h2>
+    </div>
+    
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/dashboard">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span class="text-sm">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/find-faculty">
+            <span class="material-symbols-outlined text-[20px]">person_search</span>
+            <span class="text-sm">Find Faculty</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/coding-drill">
+            <span class="material-symbols-outlined text-[20px]">code</span>
+            <span class="text-sm">Coding Practice</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/leaderboard">
+            <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+            <span class="text-sm">Leaderboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/mock-test">
+            <span class="material-symbols-outlined text-[20px]">fact_check</span>
+            <span class="text-sm">Mock Test</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/resources">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span class="text-sm">Resources</span>
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-2xl mb-3">
+            <div class="size-10 rounded-full border-2 border-white dark:border-slate-700 p-0.5">
+                <div id="sideProfilePic" class="w-full h-full rounded-full bg-cover bg-center bg-primary/10 flex items-center justify-center text-xs font-bold text-primary"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p id="sideUserName" class="text-xs font-bold text-slate-900 dark:text-white truncate">Loading...</p>
+                <p class="text-[10px] text-slate-500 truncate uppercase tracking-widest font-bold">Student</p>
+            </div>
+        </div>
+        <button onclick="window.location.href='/logout'" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-50/50 dark:bg-red-900/10 text-red-600 dark:text-red-400 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">logout</span> Logout
+        </button>
+    </div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-primary/10 bg-white dark:bg-background-dark px-8 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+<h2 class="text-lg font-bold">Communication Round</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-primary/5 transition-colors relative">
+<span class="material-symbols-outlined text-slate-600">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-slate-600">settings</span>
+</button>
+<div class="h-8 w-px bg-primary/10 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p id="userNameDisplay" class="text-xs font-bold leading-none">Loading...</p>
+<p id="userRoleDisplay" class="text-[10px] text-slate-500">...</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary/10 border-2 border-primary/20 overflow-hidden">
+<img id="headerProfilePic" alt="User profile photo" class="w-full h-full object-cover" data-alt="Student profile avatar placeholder" src=""/>
+</div>
+</div>
+</div>
+</header>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                
+                document.getElementById('userNameDisplay').textContent = data.name;
+                document.getElementById('userRoleDisplay').textContent = data.role || 'Student';
+
+                let picUrl = data.profile_pic;
+                if (!picUrl) {
+                    picUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.name) + '&background=random';
+                } else if (!picUrl.startsWith('http')) {
+                    picUrl = '/static/uploads/' + picUrl; // assuming local upload
+                }
+                
+                document.getElementById('headerProfilePic').src = picUrl;
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching user data:', error);
+        }
+    });
+</script>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8 no-scrollbar bg-background-light dark:bg-background-dark">
+<div class="max-w-4xl mx-auto space-y-8 pb-12">
+<!-- Welcome Section -->
+<div>
+<h1 class="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Communication Practice</h1>
+<p class="text-slate-500 mt-2">Enhance your professional English skills through reading, listening, and speaking exercises.</p>
+</div>
+<!-- Reading Passage Section -->
+<section class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">menu_book</span>
+<h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">Reading Passage</h2>
+</div>
+<div class="bg-white dark:bg-background-dark rounded-xl shadow-sm border border-primary/10 overflow-hidden">
+<div class="md:flex">
+<div class="md:w-1/3 bg-primary/5 p-4 flex items-center justify-center">
+<div class="w-full h-48 rounded-lg bg-cover bg-center shadow-inner" data-alt="Futuristic digital technology network visualization" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCs-45RAcHJsab6N7Trf9Uo4-psx12Kh64YA9wt0ExyR06N2KrgNWMwbhVQl_NvNhFDXYEutXU_0oS7wEXUPX3RSmighXhZFx3X05CvXH2sByoKg68SzWwsbwGhYvZRz4TZ0AJRJQF1RoYZqWug9jEtAQziRXUmuSeuDrzAvvnJ4bpYYFKSkaD1xLuxFcGjkk42OzV7al5i8eoHLiHtUWZH27YOfItK4bWJREQYq24S8TqfRntVPExw6gZPkQADNH_MSFajiAY0HQ')"></div>
+</div>
+<div class="md:w-2/3 p-6 space-y-4">
+<h3 class="text-xl font-bold text-primary">Digital Transformation</h3>
+<div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-lg border-l-4 border-primary italic text-slate-700 dark:text-slate-400 leading-relaxed">
+                                    Digital transformation is the integration of digital technology into all areas of a business, fundamentally changing how you operate and deliver value to customers. It is also a cultural change that requires organizations to continually challenge the status quo, experiment, and get comfortable with failure.
+                                </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Multiple Choice Questions -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-white dark:bg-background-dark rounded-xl p-6 border border-primary/10 shadow-sm space-y-4">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary/10 text-primary text-[10px] flex items-center justify-center">01</span>
+                            What does digital transformation involve?
+                        </h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-primary/5 hover:border-primary/30 transition-all cursor-pointer bg-slate-50/50 dark:bg-slate-800/20">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" name="q1" type="radio"/>
+<span class="text-sm text-slate-600 dark:text-slate-400">Buying more computers</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-primary/5 hover:border-primary/30 transition-all cursor-pointer bg-slate-50/50 dark:bg-slate-800/20">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" name="q1" type="radio"/>
+<span class="text-sm text-slate-600 dark:text-slate-400">Integrating tech into all business areas</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-primary/5 hover:border-primary/30 transition-all cursor-pointer bg-slate-50/50 dark:bg-slate-800/20">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" name="q1" type="radio"/>
+<span class="text-sm text-slate-600 dark:text-slate-400">Hiring more IT staff only</span>
+</label>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark rounded-xl p-6 border border-primary/10 shadow-sm space-y-4">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary/10 text-primary text-[10px] flex items-center justify-center">02</span>
+                            What defines a digital ecosystem?
+                        </h3>
+<div class="space-y-2">
+<label class="flex items-center gap-3 p-3 rounded-lg border border-primary/5 hover:border-primary/30 transition-all cursor-pointer bg-slate-50/50 dark:bg-slate-800/20">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" name="q2" type="radio"/>
+<span class="text-sm text-slate-600 dark:text-slate-400">Interconnected digital services</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-primary/5 hover:border-primary/30 transition-all cursor-pointer bg-slate-50/50 dark:bg-slate-800/20">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" name="q2" type="radio"/>
+<span class="text-sm text-slate-600 dark:text-slate-400">A garden with smart sensors</span>
+</label>
+<label class="flex items-center gap-3 p-3 rounded-lg border border-primary/5 hover:border-primary/30 transition-all cursor-pointer bg-slate-50/50 dark:bg-slate-800/20">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300" name="q2" type="radio"/>
+<span class="text-sm text-slate-600 dark:text-slate-400">Only cloud storage solutions</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Fill In The Blanks Section -->
+<section class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+<h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">Fill In The Blanks</h2>
+</div>
+<div class="bg-white dark:bg-background-dark rounded-xl p-8 border border-primary/10 shadow-sm">
+<p class="text-lg font-medium text-slate-800 dark:text-slate-200 mb-6 flex flex-wrap items-center gap-x-2 gap-y-4">
+                            He <span class="px-6 py-2 border-b-2 border-dashed border-primary bg-primary/5 text-primary">_____</span> to the gym every morning to maintain his fitness routine.
+                        </p>
+<div class="flex flex-wrap gap-4">
+<label class="flex items-center gap-3 px-5 py-3 rounded-full border border-primary/10 hover:border-primary transition-all cursor-pointer bg-slate-50 dark:bg-slate-800/30">
+<input class="w-4 h-4 text-primary" name="blank1" type="radio"/>
+<span class="text-sm font-bold">go</span>
+</label>
+<label class="flex items-center gap-3 px-5 py-3 rounded-full border border-primary/10 hover:border-primary transition-all cursor-pointer bg-slate-50 dark:bg-slate-800/30">
+<input class="w-4 h-4 text-primary" name="blank1" type="radio"/>
+<span class="text-sm font-bold">goes</span>
+</label>
+<label class="flex items-center gap-3 px-5 py-3 rounded-full border border-primary/10 hover:border-primary transition-all cursor-pointer bg-slate-50 dark:bg-slate-800/30">
+<input class="w-4 h-4 text-primary" name="blank1" type="radio"/>
+<span class="text-sm font-bold">going</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Speech Practice Session -->
+<section class="space-y-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">mic</span>
+<h2 class="text-sm font-bold uppercase tracking-widest text-slate-500">Speech Practice</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="bg-gradient-to-br from-primary to-indigo-700 rounded-xl p-8 text-white shadow-xl shadow-primary/20 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-2 mb-4 opacity-80">
+<span class="material-symbols-outlined text-sm">record_voice_over</span>
+<span class="text-xs font-bold uppercase tracking-widest">Target Sentence</span>
+</div>
+<h4 class="text-2xl font-bold leading-tight">"Good morning, how are you today?"</h4>
+<p class="mt-4 text-white/70 text-sm">Pronounce each word clearly, paying attention to the rising intonation at the end of the question.</p>
+</div>
+<button class="mt-12 group relative flex items-center justify-center w-20 h-20 mx-auto">
+<div class="absolute inset-0 bg-white/20 rounded-full animate-ping"></div>
+<div class="relative bg-white text-primary w-16 h-16 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl font-bold">mic</span>
+</div>
+</button>
+<p class="text-center mt-4 text-xs font-bold tracking-widest uppercase">Tap to Speak</p>
+</div>
+<div class="bg-white dark:bg-background-dark rounded-xl p-6 border border-primary/10 shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Speech Analysis</span>
+<span class="flex items-center gap-1 text-[10px] font-bold text-green-500 bg-green-50 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-xs">check_circle</span>
+                                    Listening...
+                                </span>
+</div>
+<textarea class="flex-1 w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border-none focus:ring-2 focus:ring-primary/20 text-slate-600 dark:text-slate-400 italic placeholder:text-slate-400 resize-none min-h-[180px]" placeholder="Your spoken text will appear here..."></textarea>
+<div class="mt-4 flex gap-4">
+<div class="flex-1 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+<p class="text-[10px] uppercase font-bold text-slate-400">Accuracy</p>
+<p class="text-lg font-black text-slate-900 dark:text-slate-100">--%</p>
+</div>
+<div class="flex-1 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+<p class="text-[10px] uppercase font-bold text-slate-400">Fluency</p>
+<p class="text-lg font-black text-slate-900 dark:text-slate-100">--%</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Button -->
+<div class="pt-8 flex justify-center">
+<button class="bg-primary text-white font-black text-lg py-5 px-16 rounded-2xl shadow-2xl shadow-primary/40 hover:scale-105 active:scale-95 transition-all flex items-center gap-3 group">
+                        FINISH EXERCISE
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

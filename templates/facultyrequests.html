@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Student Requests - RankUp Faculty</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: rgba(79, 29, 215, 0.1);
+            color: #4f1dd7;
+            border-right: 3px solid #4f1dd7;
+        }
+        .request-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .request-card:hover { transform: translateY(-4px); }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full">
+            <div class="p-6 flex items-center gap-3">
+                <div class="bg-primary rounded-lg p-1.5 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-2xl">trending_up</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">RankUp</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Faculty Access Protocol</p>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/dashboard">
+                    <span class="material-symbols-outlined group-hover:text-primary">grid_view</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/profile">
+                    <span class="material-symbols-outlined group-hover:text-primary">person</span>
+                    <span class="text-sm font-medium">My Profile</span>
+                </a>
+
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/academic-forge">
+                    <span class="material-symbols-outlined group-hover:text-primary">account_balance</span>
+                    <span class="text-sm font-medium">Academic Forge</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/placementhub">
+                    <span class="material-symbols-outlined group-hover:text-primary">work</span>
+                    <span class="text-sm font-medium">Placement Hub</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg active-nav group" href="/faculty/requests">
+                    <span class="material-symbols-outlined">person_add</span>
+                    <span class="text-sm font-medium">Student Requests</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/upload">
+                    <span class="material-symbols-outlined group-hover:text-primary">cloud_upload</span>
+                    <span class="text-sm font-medium">Upload Content</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/student-activity">
+                    <span class="material-symbols-outlined group-hover:text-primary">bar_chart</span>
+                    <span class="text-sm font-medium">Student Analytics</span>
+                </a>
+            </nav>
+            <div class="p-4 mt-auto border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl mb-4">
+                    <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden">
+                        <img id="sidebarProfilePic" class="w-full h-full object-cover hidden" src=""/>
+                        <span id="sidebarInitials">F</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p id="userNameDisplaySidebar" class="text-sm font-bold truncate">Loading...</p>
+                        <p id="userRoleDisplaySidebar" class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Faculty</p>
+                    </div>
+                </div>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" href="/login">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="text-sm font-medium">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-72 p-8 lg:p-12">
+            <div class="max-w-5xl mx-auto">
+                <header class="mb-12">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-4xl font-black text-slate-900 dark:text-white tracking-tight">Student Requests</h2>
+                            <p class="text-slate-500 dark:text-slate-400 mt-2 font-medium">Manage incoming join and mentorship requests from students.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                                <button onclick="filterRequests('ALL')" class="px-4 py-2 rounded-lg text-xs font-bold transition-all bg-white dark:bg-slate-700 shadow-sm text-primary" id="filter-all">All</button>
+                                <button onclick="filterRequests('CLASS')" class="px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-500" id="filter-class">Class</button>
+                                <button onclick="filterRequests('MENTORSHIP')" class="px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-500" id="filter-mentor">Mentorship</button>
+                            </div>
+                            <button onclick="fetchRequests()" class="p-2 text-primary hover:bg-primary/10 rounded-xl transition-all">
+                                <span class="material-symbols-outlined">refresh</span>
+                            </button>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="requestsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Skeleton Loading -->
+                    <div class="animate-pulse bg-white dark:bg-slate-900 h-48 rounded-2xl border border-slate-200 dark:border-slate-800"></div>
+                    <div class="animate-pulse bg-white dark:bg-slate-900 h-48 rounded-2xl border border-slate-200 dark:border-slate-800"></div>
+                </div>
+                
+                <div id="emptyState" class="hidden flex flex-col items-center justify-center py-20 bg-white dark:bg-slate-900 rounded-3xl border-2 border-dashed border-slate-200 dark:border-slate-800 mt-8">
+                    <div class="w-20 h-20 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-4xl text-slate-300">group_add</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">All Caught Up!</h3>
+                    <p class="text-slate-500 dark:text-slate-400 mt-2">No pending student requests at the moment.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let allRequests = [];
+        let currentFilter = 'ALL';
+
+        async function fetchRequests() {
+            const grid = document.getElementById('requestsGrid');
+            const empty = document.getElementById('emptyState');
+            
+            try {
+                const response = await fetch('/api/faculty/requests');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    allRequests = data.requests;
+                    renderRequests();
+                } else {
+                    console.error('Failed to fetch requests');
+                }
+            } catch (error) {
+                console.error('Error fetching requests:', error);
+            }
+        }
+
+        function renderRequests() {
+            const grid = document.getElementById('requestsGrid');
+            const empty = document.getElementById('emptyState');
+            
+            const filtered = allRequests.filter(req => 
+                currentFilter === 'ALL' || req.request_type === currentFilter
+            );
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(req => `
+                <div class="request-card bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm border-l-4 ${req.request_type === 'MENTORSHIP' ? 'border-l-amber-400' : 'border-l-primary'}">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="size-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex-shrink-0 flex items-center justify-center overflow-hidden border border-slate-200 dark:border-slate-700">
+                            <span class="text-lg font-bold text-slate-400">${req.student_name[0]}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-slate-900 dark:text-white truncate text-lg">${req.student_name}</h3>
+                                <span class="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest ${req.request_type === 'MENTORSHIP' ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-primary/10 text-primary'}">
+                                    ${req.request_type}
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Reg: ${req.register_number}</p>
+                            <p class="text-xs text-slate-400 font-medium truncate mt-0.5">${req.email}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 pt-6 border-t border-slate-50 dark:border-slate-800">
+                        <button onclick="handleRequest(${req.id}, 'REJECT')" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                            Reject
+                        </button>
+                        <button onclick="handleRequest(${req.id}, 'APPROVE')" class="flex-1 py-2.5 rounded-xl bg-primary text-white font-bold text-sm shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+                            Approve
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function handleRequest(requestId, action) {
+            const result = await Swal.fire({
+                title: 'Are you sure?',
+                text: `Do you want to ${action.toLowerCase()} this request?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: action === 'APPROVE' ? '#4f1dd7' : '#ef4444',
+                confirmButtonText: action === 'APPROVE' ? 'Yes, Approve' : 'Yes, Reject'
+            });
+
+            if (result.isConfirmed) {
+                try {
+                    const response = await fetch('/api/faculty/handle-request', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ request_id: requestId, action: action })
+                    });
+                    
+                    if (response.ok) {
+                        Swal.fire({
+                            title: action === 'APPROVE' ? 'Approved!' : 'Rejected',
+                            text: `Request has been ${action === 'APPROVE' ? 'accepted' : 'declined'}.`,
+                            icon: 'success',
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+                        fetchRequests();
+                    }
+                } catch (error) {
+                    console.error('Error handling request:', error);
+                }
+            }
+        }
+
+        function filterRequests(filter) {
+            currentFilter = filter;
+            
+            // Update UI buttons
+            const buttons = {
+                'ALL': 'filter-all',
+                'CLASS': 'filter-class',
+                'MENTORSHIP': 'filter-mentor'
+            };
+            
+            Object.keys(buttons).forEach(key => {
+                const btn = document.getElementById(buttons[key]);
+                if (key === filter) {
+                    btn.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-primary');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-primary');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+            
+            renderRequests();
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            fetchRequests();
+            
+            // Fetch User Info for Sidebar
+            try {
+                const meRes = await fetch('/api/me');
+                if (meRes.ok) {
+                    const data = await meRes.json();
+                    
+                    let picUrl = data.profile_pic;
+                    if (!picUrl) {
+                        picUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(data.name) + '&background=random';
+                    } else if (!picUrl.startsWith('http')) {
+                        picUrl = '/static/uploads/' + picUrl;
+                    }
+                    
+                    document.getElementById('userNameDisplaySidebar').textContent = data.name;
+                    document.getElementById('userRoleDisplaySidebar').textContent = data.role === 'faculty' ? 'Faculty' : data.role;
+                    const sidebarPicEl = document.getElementById('sidebarProfilePic');
+                    const sidebarInitEl = document.getElementById('sidebarInitials');
+                    
+                    if (data.profile_pic) {
+                        sidebarPicEl.src = picUrl;
+                        sidebarPicEl.classList.remove('hidden');
+                        sidebarInitEl.classList.add('hidden');
+                    } else {
+                        sidebarInitEl.textContent = data.name.substring(0, 2).toUpperCase();
+                        sidebarPicEl.classList.add('hidden');
+                        sidebarInitEl.classList.remove('hidden');
+                    }
+                }
+            } catch (e) {
+                console.error('Error fetching me:', e);
+            }
+        });
+    </script>
+</body>
+</html>

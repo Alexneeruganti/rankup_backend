@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resume Hub | RankUp Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "rankup": {
+                            "primary": "#4f1dd7",
+                            "dark": "#3a15a0",
+                            "light": "#f3f0ff",
+                            "surface": "#f8fafc"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+    <div class="p-6 flex items-center gap-3">
+        <div class="size-9 bg-primary rounded-lg flex items-center justify-center text-white">
+            <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <h2 class="text-xl font-black tracking-tighter text-primary uppercase">RankUp</h2>
+    </div>
+    
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/dashboard">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span class="text-sm">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/find-faculty">
+            <span class="material-symbols-outlined text-[20px]">person_search</span>
+            <span class="text-sm">Find Faculty</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/coding-drill">
+            <span class="material-symbols-outlined text-[20px]">code</span>
+            <span class="text-sm">Coding Practice</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/leaderboard">
+            <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+            <span class="text-sm">Leaderboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/mock-test">
+            <span class="material-symbols-outlined text-[20px]">fact_check</span>
+            <span class="text-sm">Mock Test</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/resources">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span class="text-sm">Resources</span>
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-2xl mb-3">
+            <div class="size-10 rounded-full border-2 border-white dark:border-slate-700 p-0.5">
+                <div id="sideProfilePic" class="w-full h-full rounded-full bg-cover bg-center bg-primary/10 flex items-center justify-center text-xs font-bold text-primary"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p id="sideUserName" class="text-xs font-bold text-slate-900 dark:text-white truncate">Loading...</p>
+                <p class="text-[10px] text-slate-500 truncate uppercase tracking-widest font-bold">Student</p>
+            </div>
+        </div>
+        <button onclick="window.location.href='/logout'" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-50/50 dark:bg-red-900/10 text-red-600 dark:text-red-400 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">logout</span> Logout
+        </button>
+    </div>
+</aside>
+<script>
+    let currentStep = 1;
+    let selectedTemplate = 'minimalist';
+    let resumeData = {
+        name: 'Alex Johnson',
+        title: 'Junior Developer',
+        email: 'alex.j@university.edu',
+        phone: '(555) 012-3456',
+        location: 'San Francisco, CA',
+        summary: 'Highly motivated Computer Science student with a focus on full-stack development...',
+        experience: [
+            { company: 'TechFlow Solutions', position: 'Junior Developer Intern', duration: '2023 - Present', achievements: 'Assisted in the development of a customer-facing dashboard...' }
+        ],
+        education: [
+            { school: 'University of Technology', degree: 'B.S. in Computer Science', duration: 'Exp. May 2025' }
+        ],
+        skills: ['React', 'Node.js', 'Python', 'Tailwind CSS']
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                resumeData.name = data.name;
+                resumeData.email = data.email;
+                
+                // Update Sidebar
+                document.getElementById('sideUserName').textContent = data.name;
+                const sideProfile = document.getElementById('sideProfilePic');
+                if (data.profile_pic) {
+                    sideProfile.style.backgroundImage = `url('/static/uploads/${data.profile_pic}')`;
+                } else {
+                    sideProfile.textContent = data.name.substring(0, 2).toUpperCase();
+                }
+                
+                // Fetch existing resume if any
+                const resResponse = await fetch('/api/resume/me');
+                if (resResponse.ok) {
+                    const resData = await resResponse.json();
+                    if (resData.resume_data) {
+                        resumeData = resData.resume_data;
+                        selectedTemplate = resData.template_name || 'minimalist';
+                        selectTemplate(selectedTemplate);
+                    }
+                }
+
+                // Initial update
+                updateForm();
+                updatePreview();
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching user data:', error);
+        }
+        
+        // Setup Form Listeners
+        setupListeners();
+    });
+
+    function setupListeners() {
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('input', (e) => {
+                const field = e.target.getAttribute('data-field');
+                if (field) {
+                    if (field === 'skills') {
+                        resumeData.skills = e.target.value.split(',').map(s => s.trim()).filter(s => s);
+                    } else {
+                        resumeData[field] = e.target.value;
+                    }
+                    updatePreview();
+                    debouncedSave();
+                }
+            });
+        });
+    }
+
+    let saveTimeout;
+    function debouncedSave() {
+        clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(saveResume, 2000);
+    }
+
+    async function saveResume() {
+        try {
+            const response = await fetch('/api/resume/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    resume_data: resumeData,
+                    template_name: selectedTemplate
+                })
+            });
+            if (response.ok) {
+                console.log('Resume saved automatically');
+            }
+        } catch (error) {
+            console.error('Error saving resume:', error);
+        }
+    }
+
+    async function submitForReview() {
+        try {
+            const facultyRes = await fetch('/api/get-faculty');
+            const facultyData = await facultyRes.json();
+            
+            if (!facultyData.faculty || facultyData.faculty.length === 0) {
+                Swal.fire("Unavailable", "No faculty available to review.", "info");
+                return;
+            }
+
+            const mentorOptions = {};
+            facultyData.faculty.forEach(f => {
+                mentorOptions[f.id] = f.name + (f.department ? ` (${f.department})` : '');
+            });
+
+            const { value: mentorId } = await Swal.fire({
+                title: 'Select a Mentor',
+                text: 'Choose a faculty mentor to review your resume',
+                input: 'select',
+                inputOptions: mentorOptions,
+                inputPlaceholder: 'Select a mentor',
+                showCancelButton: true,
+                confirmButtonColor: '#4f1dd7',
+                inputValidator: (value) => {
+                    return new Promise((resolve) => {
+                        if (value) {
+                            resolve();
+                        } else {
+                            resolve('You need to select a mentor');
+                        }
+                    });
+                }
+            });
+
+            if (mentorId) {
+                Swal.fire({
+                    title: 'Submitting...',
+                    allowOutsideClick: false,
+                    didOpen: () => { Swal.showLoading(); }
+                });
+                
+                const response = await fetch('/api/resume/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mentor_id: mentorId })
+                });
+                
+                if (response.ok) {
+                    Swal.fire("Success", "Resume submitted successfully!", "success").then(() => {
+                        setStep(4);
+                    });
+                } else {
+                    const err = await response.json();
+                    Swal.fire("Failed", err.message || "Failed to submit.", "error");
+                }
+            }
+        } catch (error) {
+            console.error('Error submitting resume:', error);
+            Swal.fire("Error", "An unexpected error occurred.", "error");
+        }
+    }
+
+    async function updateReviewStatus() {
+        try {
+            const response = await fetch('/api/resume/status');
+            const data = await response.json();
+            
+            const statusSection = document.getElementById('section-review');
+            if (data.status === 'NOT_SUBMITTED') {
+                statusSection.innerHTML = `
+                    <div class="text-center py-20">
+                        <span class="material-symbols-outlined text-6xl text-slate-200 mb-4">description</span>
+                        <h3 class="text-xl font-bold mb-2">Not Submitted Yet</h3>
+                        <p class="text-slate-500 mb-6">Complete your details and submit for review to get feedback from faculty.</p>
+                        <button onclick="setStep(3)" class="px-8 py-3 bg-primary text-white rounded-xl font-bold">Go to Preview</button>
+                    </div>
+                `;
+            } else {
+                // Update existing review UI with real data
+                const statusText = document.getElementById('reviewStatusText');
+                if (statusText) statusText.textContent = data.status;
+                
+                const reviewerName = document.getElementById('reviewerName');
+                if (reviewerName) reviewerName.textContent = data.mentor_name;
+                
+                const feedbackText = document.getElementById('feedbackText');
+                if (feedbackText) feedbackText.textContent = data.feedback || "No feedback yet.";
+            }
+        } catch (error) {
+            console.error('Error fetching status:', error);
+        }
+    }
+
+    async function setStep(step) {
+        currentStep = step;
+        
+        if (step === 4) {
+            updateReviewStatus();
+        }
+
+        // Update Wizard Header
+        const steps = document.querySelectorAll('.wizard-step');
+        steps.forEach((s, idx) => {
+            const num = idx + 1;
+            const circle = s.querySelector('.step-circle');
+            const label = s.querySelector('.step-label');
+            if (num < step) {
+                circle.className = 'step-circle size-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm';
+                circle.innerHTML = '<span class="material-symbols-outlined">check</span>';
+                label.className = 'step-label text-xs font-bold text-emerald-500';
+            } else if (num === step) {
+                circle.className = 'step-circle size-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm ring-4 ring-primary/20';
+                circle.innerHTML = num;
+                label.className = 'step-label text-xs font-bold text-primary';
+            } else {
+                circle.className = 'step-circle size-10 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 flex items-center justify-center font-bold text-sm';
+                circle.innerHTML = num;
+                label.className = 'step-label text-xs font-bold text-slate-500';
+            }
+        });
+
+        // Toggle Sections
+        document.getElementById('section-templates').classList.toggle('hidden', step !== 1);
+        document.getElementById('section-details').classList.toggle('hidden', step !== 2);
+        document.getElementById('section-preview').classList.toggle('hidden', step !== 3);
+        document.getElementById('section-review').classList.toggle('hidden', step !== 4);
+    }
+
+    function selectTemplate(tmpl) {
+        selectedTemplate = tmpl;
+        // Update UI selection
+        const cards = document.querySelectorAll('.template-card');
+        cards.forEach(card => {
+            const isSelected = card.getAttribute('data-template') === tmpl;
+            card.classList.toggle('border-primary', isSelected);
+            card.classList.toggle('border-slate-200', !isSelected);
+            card.classList.toggle('border-2', isSelected);
+            const selectStatus = card.querySelector('.select-status');
+            if (selectStatus) selectStatus.classList.toggle('hidden', !isSelected);
+            
+            const btnStatus = card.querySelector('.btn-status');
+            if (btnStatus) btnStatus.textContent = isSelected ? 'Currently Selected' : 'Select Template';
+        });
+        updatePreview();
+    }
+
+    function addExperience() {
+        resumeData.experience.push({ company: '', position: '', duration: '', achievements: '' });
+        renderExperienceInputs();
+        updatePreview();
+    }
+
+    function removeExperience(index) {
+        resumeData.experience.splice(index, 1);
+        renderExperienceInputs();
+        updatePreview();
+    }
+
+    function renderExperienceInputs() {
+        const container = document.getElementById('experienceContainer');
+        container.innerHTML = resumeData.experience.map((exp, idx) => `
+            <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 relative group">
+                <button onclick="removeExperience(${idx})" class="absolute top-2 right-2 size-6 rounded-full bg-red-50 text-red-500 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="material-symbols-outlined text-sm">delete</span>
+                </button>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500">Company</label>
+                        <input oninput="updateExp(${idx}, 'company', this.value)" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" type="text" value="${exp.company}"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500">Position</label>
+                        <input oninput="updateExp(${idx}, 'position', this.value)" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" type="text" value="${exp.position}"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500">Duration</label>
+                        <input oninput="updateExp(${idx}, 'duration', this.value)" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" type="text" value="${exp.duration}"/>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-bold text-slate-500">Key Achievements</label>
+                    <textarea oninput="updateExp(${idx}, 'achievements', this.value)" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" rows="3">${exp.achievements}</textarea>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function updateExp(idx, field, val) {
+        resumeData.experience[idx][field] = val;
+        updatePreview();
+    }
+
+    function addEducation() {
+        if (!resumeData.education) resumeData.education = [];
+        resumeData.education.push({ school: '', degree: '', duration: '' });
+        renderEducationInputs();
+        updatePreview();
+    }
+
+    function removeEducation(index) {
+        resumeData.education.splice(index, 1);
+        renderEducationInputs();
+        updatePreview();
+    }
+
+    function renderEducationInputs() {
+        const container = document.getElementById('educationContainer');
+        if (!resumeData.education) resumeData.education = [];
+        container.innerHTML = resumeData.education.map((edu, idx) => `
+            <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700 relative group">
+                <button onclick="removeEducation(${idx})" class="absolute top-2 right-2 size-6 rounded-full bg-red-50 text-red-500 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="material-symbols-outlined text-sm">delete</span>
+                </button>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500">School/University</label>
+                        <input oninput="updateEdu(${idx}, 'school', this.value)" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" type="text" value="${edu.school}"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500">Degree</label>
+                        <input oninput="updateEdu(${idx}, 'degree', this.value)" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" type="text" value="${edu.degree}"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold text-slate-500">Duration</label>
+                        <input oninput="updateEdu(${idx}, 'duration', this.value)" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" type="text" value="${edu.duration}"/>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function updateEdu(idx, field, val) {
+        resumeData.education[idx][field] = val;
+        updatePreview();
+    }
+
+    function updateForm() {
+        document.getElementById('inputName').value = resumeData.name || '';
+        document.getElementById('inputEmail').value = resumeData.email || '';
+        document.getElementById('inputTitle').value = resumeData.title || '';
+        document.getElementById('inputPhone').value = resumeData.phone || '';
+        document.getElementById('inputLocation').value = resumeData.location || '';
+        document.getElementById('inputSummary').value = resumeData.summary || '';
+        const inputSkills = document.getElementById('inputSkills');
+        if (inputSkills) inputSkills.value = (resumeData.skills || []).join(', ');
+        renderExperienceInputs();
+        renderEducationInputs();
+    }
+
+    function updatePreview() {
+        const previewContainer = document.getElementById('resumePreview');
+        
+        let html = '';
+        if (selectedTemplate === 'minimalist') {
+            html = `
+                <div class="bg-white text-slate-900 w-full min-h-[900px] p-12 flex flex-col gap-8">
+                    <header class="border-b-4 border-primary pb-6">
+                        <h1 class="text-4xl font-black uppercase tracking-tighter mb-1">${resumeData.name}</h1>
+                        <p class="text-primary font-bold tracking-widest text-xs uppercase">${resumeData.title}</p>
+                        <div class="mt-4 flex gap-4 text-[10px] font-medium text-slate-500">
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">mail</span> ${resumeData.email}</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">call</span> ${resumeData.phone}</span>
+                            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> ${resumeData.location}</span>
+                        </div>
+                    </header>
+                    <section>
+                        <h2 class="text-sm font-black text-primary uppercase tracking-widest mb-3">Professional Summary</h2>
+                        <p class="text-xs leading-relaxed text-slate-700">${resumeData.summary}</p>
+                    </section>
+                    <section>
+                        <h2 class="text-sm font-black text-primary uppercase tracking-widest mb-3">Work Experience</h2>
+                        <div class="space-y-4">
+                            ${(resumeData.experience || []).map(exp => `
+                                <div>
+                                    <div class="flex justify-between items-baseline">
+                                        <h3 class="text-xs font-bold uppercase">${exp.company}</h3>
+                                        <span class="text-[10px] text-slate-500 font-bold italic">${exp.duration}</span>
+                                    </div>
+                                    <p class="text-[11px] font-bold text-slate-800">${exp.position}</p>
+                                    <p class="text-[10px] text-slate-600 mt-1">${exp.achievements}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                    <section>
+                        <h2 class="text-sm font-black text-primary uppercase tracking-widest mb-3">Education</h2>
+                        <div class="space-y-4">
+                            ${(resumeData.education || []).map(edu => `
+                                <div>
+                                    <div class="flex justify-between items-baseline">
+                                        <h3 class="text-xs font-bold uppercase">${edu.school}</h3>
+                                        <span class="text-[10px] text-slate-500 font-bold italic">${edu.duration}</span>
+                                    </div>
+                                    <p class="text-[11px] font-bold text-slate-800">${edu.degree}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                    <section>
+                        <h2 class="text-sm font-black text-primary uppercase tracking-widest mb-3">Skills</h2>
+                        <div class="flex flex-wrap gap-2">
+                            ${(resumeData.skills || []).map(s => `<span class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-bold">${s}</span>`).join('')}
+                        </div>
+                    </section>
+                </div>
+            `;
+        } else if (selectedTemplate === 'modern') {
+            html = `
+                <div class="bg-slate-50 text-slate-800 w-full min-h-[900px] flex">
+                    <div class="w-1/3 bg-slate-900 text-white p-10 flex flex-col gap-8">
+                        <div>
+                            <h1 class="text-2xl font-black uppercase tracking-tight mb-2">${resumeData.name}</h1>
+                            <p class="text-primary text-xs font-bold uppercase tracking-widest">${resumeData.title}</p>
+                        </div>
+                        <div class="space-y-4 text-[10px] opacity-80">
+                            <p class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">mail</span> ${resumeData.email}</p>
+                            <p class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">call</span> ${resumeData.phone}</p>
+                            <p class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">location_on</span> ${resumeData.location}</p>
+                        </div>
+                        <div>
+                            <h2 class="text-xs font-black uppercase tracking-widest border-b border-white/20 pb-2 mb-4">Skills</h2>
+                            <div class="flex flex-wrap gap-2">
+                                ${(resumeData.skills || []).map(s => `<span class="px-2 py-1 bg-white/10 rounded text-[9px]">${s}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 p-10 space-y-8">
+                        <section>
+                            <h2 class="text-xs font-black uppercase tracking-widest text-primary border-b border-primary/20 pb-2 mb-4">Summary</h2>
+                            <p class="text-xs leading-relaxed opacity-80">${resumeData.summary}</p>
+                        </section>
+                        <section>
+                            <h2 class="text-xs font-black uppercase tracking-widest text-primary border-b border-primary/20 pb-2 mb-4">Experience</h2>
+                            <div class="space-y-6">
+                                ${(resumeData.experience || []).map(exp => `
+                                    <div>
+                                        <h3 class="text-sm font-bold">${exp.company}</h3>
+                                        <div class="flex justify-between text-[10px] opacity-60 mb-2">
+                                            <span>${exp.position}</span>
+                                            <span>${exp.duration}</span>
+                                        </div>
+                                        <p class="text-[10px] leading-relaxed">${exp.achievements}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+                        <section>
+                            <h2 class="text-xs font-black uppercase tracking-widest text-primary border-b border-primary/20 pb-2 mb-4">Education</h2>
+                            <div class="space-y-4">
+                                ${(resumeData.education || []).map(edu => `
+                                    <div>
+                                        <h3 class="text-sm font-bold">${edu.school}</h3>
+                                        <div class="flex justify-between text-[10px] opacity-60 mb-1">
+                                            <span>${edu.degree}</span>
+                                            <span>${edu.duration}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            `;
+        }
+
+        previewContainer.innerHTML = html;
+    }
+
+    async function exportPDF() {
+        const element = document.getElementById('resumePreview');
+        const opt = {
+            margin:       0,
+            filename:     `${resumeData.name}_Resume.pdf`,
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+        
+        // Wait for library if not loaded
+        if (typeof html2pdf === 'undefined') {
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+            document.head.appendChild(script);
+            script.onload = () => html2pdf().set(opt).from(element).save();
+        } else {
+            html2pdf().set(opt).from(element).save();
+        }
+    }
+</script>
+<!-- Main Content -->
+<main class="ml-64 flex-1 p-8">
+<header class="mb-8">
+<h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Resume Hub</h2>
+<p class="text-slate-500 dark:text-slate-400">Design, build, and finalize your professional portfolio for career success.</p>
+</header>
+<!-- Multi-step Wizard Header -->
+<div class="mb-10">
+<div class="flex items-center justify-between max-w-4xl mx-auto">
+<!-- Step 1 -->
+<div class="wizard-step flex flex-col items-center gap-2 group cursor-pointer" onclick="setStep(1)">
+<div class="step-circle size-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm ring-4 ring-primary/20">1</div>
+<span class="step-label text-xs font-bold text-primary">Select Template</span>
+</div>
+<div class="h-px bg-primary/20 flex-1 mx-4"></div>
+<!-- Step 2 -->
+<div class="wizard-step flex flex-col items-center gap-2 group cursor-pointer" onclick="setStep(2)">
+<div class="step-circle size-10 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 flex items-center justify-center font-bold text-sm">2</div>
+<span class="step-label text-xs font-medium text-slate-500">Enter Details</span>
+</div>
+<div class="h-px bg-primary/20 flex-1 mx-4"></div>
+<!-- Step 3 -->
+<div class="wizard-step flex flex-col items-center gap-2 group cursor-pointer" onclick="setStep(3)">
+<div class="step-circle size-10 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 flex items-center justify-center font-bold text-sm">3</div>
+<span class="step-label text-xs font-medium text-slate-500">Preview &amp; Actions</span>
+</div>
+<div class="h-px bg-primary/20 flex-1 mx-4"></div>
+<!-- Step 4 -->
+<div class="wizard-step flex flex-col items-center gap-2 group cursor-pointer" onclick="setStep(4)">
+<div class="step-circle size-10 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 flex items-center justify-center font-bold text-sm">4</div>
+<span class="step-label text-xs font-medium text-slate-500">Faculty Review</span>
+</div>
+</div>
+</div>
+<div class="space-y-12">
+<!-- Section 1: Template Selection -->
+<section id="section-templates">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">style</span>
+                            Choose a Starting Point
+                        </h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Template Card 1 -->
+<div class="template-card group relative rounded-xl overflow-hidden border-2 border-primary bg-white dark:bg-slate-800 shadow-xl cursor-pointer" data-template="minimalist" onclick="selectTemplate('minimalist')">
+<div class="aspect-[3/4] bg-slate-100 dark:bg-slate-700 relative overflow-hidden">
+<img src="/static/images/resume_templates/minimalist.png" alt="Professional Minimalist Resume Template" class="w-full h-full object-cover">
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="btn-status bg-primary text-white px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">Currently Selected</button>
+</div>
+</div>
+<div class="p-4 flex justify-between items-center">
+<span class="font-bold text-sm">Professional Minimalist</span>
+<span class="select-status material-symbols-outlined text-primary text-xl">check_circle</span>
+</div>
+</div>
+<!-- Template Card 2 -->
+<div class="template-card group relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-primary/50 transition-all cursor-pointer shadow-sm hover:shadow-lg" data-template="modern" onclick="selectTemplate('modern')">
+<div class="aspect-[3/4] bg-slate-100 dark:bg-slate-700 relative overflow-hidden">
+<img src="/static/images/resume_templates/modern.png" alt="Creative Executive Resume Template" class="w-full h-full object-cover">
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="btn-status bg-primary text-white px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider">Select Template</button>
+</div>
+</div>
+<div class="p-4 flex justify-between items-center">
+<span class="font-bold text-sm">Creative Executive</span>
+<span class="select-status material-symbols-outlined text-primary text-xl hidden">check_circle</span>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+    <button onclick="setStep(2)" class="px-8 py-3 bg-primary text-white rounded-xl font-black shadow-xl shadow-primary/20 hover:shadow-primary/40 active:scale-95 transition-all flex items-center gap-2">
+        Next: Enter Details <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+</div>
+</section>
+<hr class="border-primary/10"/>
+<!-- Section 2: Form Details -->
+<section id="section-details" class="hidden">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+                            Personalize Your Resume
+                        </h3>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-6">
+<!-- Personal Info -->
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<h4 class="font-bold text-sm mb-4 uppercase tracking-wider text-primary">Personal Information</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-xs font-bold text-slate-500">Full Name</label>
+<input id="inputName" data-field="name" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary focus:border-primary" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-slate-500">Professional Title</label>
+<input id="inputTitle" data-field="title" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary focus:border-primary" placeholder="e.g. Software Engineering Intern" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-slate-500">Email Address</label>
+<input id="inputEmail" data-field="email" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary focus:border-primary" type="email"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-slate-500">Phone Number</label>
+<input id="inputPhone" data-field="phone" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary focus:border-primary" placeholder="+1 (555) 000-0000" type="text"/>
+</div>
+<div class="space-y-1 md:col-span-2">
+<label class="text-xs font-bold text-slate-500">Location</label>
+<input id="inputLocation" data-field="location" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary focus:border-primary" placeholder="City, State" type="text"/>
+</div>
+<div class="space-y-1 md:col-span-2">
+<label class="text-xs font-bold text-slate-500">Professional Summary</label>
+<textarea id="inputSummary" data-field="summary" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" rows="4"></textarea>
+</div>
+</div>
+</div>
+<!-- Experience -->
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-bold text-sm uppercase tracking-wider text-primary">Professional Experience</h4>
+<button onclick="addExperience()" class="text-primary text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">add_circle</span> Add Experience
+                                    </button>
+</div>
+<div id="experienceContainer" class="space-y-6">
+    <!-- Rendered by JS -->
+</div>
+</div>
+<!-- Education -->
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm mt-6">
+    <div class="flex justify-between items-center mb-4">
+        <h4 class="font-bold text-sm uppercase tracking-wider text-primary">Education</h4>
+        <button onclick="addEducation()" class="text-primary text-xs font-bold flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">add_circle</span> Add Education
+        </button>
+    </div>
+    <div id="educationContainer" class="space-y-6">
+        <!-- Rendered by JS -->
+    </div>
+</div>
+<!-- Skills -->
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm mt-6">
+    <h4 class="font-bold text-sm uppercase tracking-wider text-primary mb-4">Core Skills</h4>
+    <div class="space-y-1">
+        <label class="text-xs font-bold text-slate-500">Comma-separated skills</label>
+        <textarea id="inputSkills" data-field="skills" class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" rows="2" placeholder="Java, Python, React, Communication"></textarea>
+    </div>
+</div>
+</div>
+<!-- Sidebar Tips -->
+<div class="space-y-6">
+<div class="bg-primary/5 p-6 rounded-xl border border-primary/10">
+<h4 class="font-bold text-sm mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+                                    AI Writing Assistant
+                                </h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+                                    I noticed your summary is a bit short. Try including metrics like "Improved efficiency by 20%" to catch a recruiter's eye.
+                                </p>
+<button class="w-full py-2 bg-primary text-white rounded-lg text-xs font-bold">Generate Suggestions</button>
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<h4 class="font-bold text-sm mb-3 uppercase tracking-wider text-slate-400">Completion Score</h4>
+<div class="flex items-end gap-3">
+<span class="text-4xl font-black text-primary">78%</span>
+<span class="text-xs text-slate-500 mb-1">Looking good!</span>
+</div>
+<div class="w-full h-2 bg-slate-100 dark:bg-slate-700 rounded-full mt-3 overflow-hidden">
+<div class="w-[78%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-between">
+    <button onclick="setStep(1)" class="px-6 py-3 border border-slate-200 dark:border-slate-700 rounded-xl font-bold flex items-center gap-2">
+        <span class="material-symbols-outlined">arrow_back</span> Back
+    </button>
+    <button onclick="setStep(3)" class="px-8 py-3 bg-primary text-white rounded-xl font-black shadow-xl shadow-primary/20 hover:shadow-primary/40 active:scale-95 transition-all flex items-center gap-2">
+        Next: Preview <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+</div>
+</section>
+<hr class="border-primary/10"/>
+<!-- Section 3: Preview & Actions -->
+<section id="section-preview" class="hidden">
+<div class="flex flex-col md:flex-row items-center justify-between mb-6 gap-4">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">visibility</span>
+                            Final Preview
+                        </h3>
+<div class="flex gap-3">
+<button onclick="exportPDF()" class="flex items-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl text-sm shadow-xl shadow-primary/30 hover:brightness-110 hover:-translate-y-0.5 transition-all">
+<span class="material-symbols-outlined text-xl">picture_as_pdf</span> Export as PDF
+</button>
+<button onclick="submitForReview()" class="flex items-center gap-2 px-6 py-3 bg-primary text-white font-bold rounded-xl text-sm shadow-xl shadow-primary/30 hover:brightness-110 hover:-translate-y-0.5 transition-all"><span class="material-symbols-outlined text-xl">send</span> Submit for Review</button>
+</div>
+</div>
+<div class="bg-slate-200 dark:bg-slate-900 p-12 rounded-2xl flex justify-center overflow-x-auto no-scrollbar">
+<!-- Resume Preview Container -->
+<div id="resumePreview" class="shadow-2xl flex-shrink-0"></div>
+</div>
+</section>
+<hr class="border-primary/10"/>
+<!-- Section 4: Faculty Review Status -->
+<section id="section-review" class="hidden">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">fact_check</span>
+                            Faculty Review &amp; Feedback
+                        </h3>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+<!-- Status Badge & Reviewer -->
+<div class="lg:col-span-1 space-y-4">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Current Status</p>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 rounded-full w-fit">
+<span class="size-2 bg-amber-500 rounded-full animate-pulse"></span>
+<span id="reviewStatusText" class="text-xs font-bold uppercase">Changes Requested</span>
+</div>
+<div class="mt-6">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Assigned Reviewer</p>
+<div class="flex items-center gap-3">
+<img class="size-8 rounded-full" data-alt="Faculty mentor profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0c0xNhvc8Nox9p3eX9tSy0wlb4Z_5NewR2TaESJ6oAsg7khpboae8G1eOdxN60jxZTX94GGbU7h3a3biWUsWDLRRxAYNE6Hspe-0ku_VVSGC6-XI0DuVLQtim-TCxsAbz6wVQyDiq8wkLzNfiibaJy-BkuEQ6eCbjDjfPVCagl2rx1XIrwRmAHV1rQoJaUO3iTqTBRazQYTCQgezxG7KKOLpE3OTFndXz60iPdt1C2Sg8YGpathehY5Jegfmxd1Vh0aa7zOt6wls"/>
+<div>
+<p id="reviewerName" class="text-xs font-bold">Dr. Sarah Miller</p>
+<p class="text-[10px] text-slate-500">Career Development Lead</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feedback Thread -->
+<div class="lg:col-span-3">
+<div class="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
+<div class="p-4 bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+<h4 class="font-bold text-sm">Review History</h4>
+<span class="text-[10px] text-slate-500">3 updates this week</span>
+</div>
+<div class="p-6 space-y-6">
+<!-- Feedback Item -->
+<div class="flex gap-4">
+<div class="flex-shrink-0">
+<div class="size-8 bg-primary/10 text-primary rounded-full flex items-center justify-center font-bold text-xs">SM</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs font-bold">Dr. Sarah Miller</span>
+<span class="text-[10px] text-slate-400">Yesterday, 2:45 PM</span>
+</div>
+<div id="feedbackText" class="bg-slate-50 dark:bg-slate-900/80 p-3 rounded-lg text-sm text-slate-700 dark:text-slate-400 leading-relaxed border-l-4 border-amber-500">
+                                                "Alex, the layout looks clean. However, the 'Work Experience' section needs more focus on the specific technologies you used. Did you use Python or Java in your intern role? Please specify to help with ATS scans."
+                                            </div>
+</div>
+</div>
+<!-- Feedback Item (Student Reply) -->
+<div class="flex gap-4 ml-8">
+<div class="flex-shrink-0">
+<div class="size-8 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center font-bold text-xs">AJ</div>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-xs font-bold">Alex Johnson (You)</span>
+<span class="text-[10px] text-slate-400">Today, 9:12 AM</span>
+</div>
+<div class="bg-primary/5 p-3 rounded-lg text-sm text-slate-700 dark:text-slate-400 leading-relaxed">
+                                                "Thank you for the feedback, Dr. Miller! I've updated the description to highlight my use of React and Node.js. Ready for another look."
+                                            </div>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50">
+<div class="flex gap-2">
+<input class="flex-1 rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-900 text-sm focus:ring-primary" placeholder="Add a comment or question..." type="text"/>
+<button class="bg-primary text-white p-2 rounded-lg">
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Actions for Faculty (Simulation) -->
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body></html>

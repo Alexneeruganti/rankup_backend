@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Placement Hub | RankUp Faculty Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1C52E6",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: rgba(28, 82, 230, 0.1);
+            color: #1C52E6;
+            border-right: 3px solid #1C52E6;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full z-50">
+            <div class="p-6 flex items-center gap-3">
+                <div class="bg-primary rounded-lg p-1.5 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-2xl">trending_up</span>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">RankUp</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Faculty Access Protocol</p>
+                </div>
+            </div>
+            <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/dashboard">
+                    <span class="material-symbols-outlined group-hover:text-primary">grid_view</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/profile">
+                    <span class="material-symbols-outlined group-hover:text-primary">person</span>
+                    <span class="text-sm font-medium">My Profile</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/academic-forge">
+                    <span class="material-symbols-outlined group-hover:text-primary">account_balance</span>
+                    <span class="text-sm font-medium">Academic Forge</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg active-nav group" href="/placementhub">
+                    <span class="material-symbols-outlined">work</span>
+                    <span class="text-sm font-medium">Placement Hub</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/requests">
+                    <span class="material-symbols-outlined group-hover:text-primary">person_add</span>
+                    <span class="text-sm font-medium">Student Requests</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/upload">
+                    <span class="material-symbols-outlined group-hover:text-primary">cloud_upload</span>
+                    <span class="text-sm font-medium">Upload Content</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/student-activity">
+                    <span class="material-symbols-outlined group-hover:text-primary">bar_chart</span>
+                    <span class="text-sm font-medium">Student Analytics</span>
+                </a>
+            </nav>
+            <div class="p-4 mt-auto border-t border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl mb-4">
+                    <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden">
+                        <img id="sidebarProfilePic" class="w-full h-full object-cover hidden" alt="Faculty profile picture" src=""/>
+                        <span id="sidebarInitials" class="text-primary font-bold uppercase">RF</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p id="userNameDisplaySidebar" class="text-sm font-semibold truncate">Loading...</p>
+                        <p id="userRoleDisplaySidebar" class="text-xs text-slate-500 truncate">...</p>
+                    </div>
+                </div>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" href="/login">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="text-sm font-medium">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-64 p-10">
+            <!-- Page Header -->
+            <header class="mb-12">
+                <h2 class="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Placement Hub</h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-3 text-lg">Design and deploy specialized mock tests for placement training protocols.</p>
+            </header>
+
+            <div class="max-w-6xl space-y-12">
+                <!-- Test Configuration -->
+                <div class="bg-white dark:bg-slate-900 p-12 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center gap-4 mb-10">
+                        <div class="h-10 w-2 bg-primary rounded-full"></div>
+                        <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Core Configuration</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="space-y-4">
+                            <label class="text-base font-bold text-slate-700 dark:text-slate-300 ml-1">Test Title</label>
+                            <input id="testTitle" class="w-full px-6 py-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-base font-semibold" placeholder="e.g. TCS Ninja Mock Test 1" type="text"/>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="text-base font-bold text-slate-700 dark:text-slate-300 ml-1">Duration (Minutes)</label>
+                            <input id="testDuration" class="w-full px-6 py-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all text-base font-semibold" placeholder="60" type="number"/>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modules Container -->
+                <div class="space-y-10">
+                    <div class="flex items-center justify-between px-4">
+                        <div class="flex items-center gap-4">
+                            <div class="h-10 w-2 bg-primary/40 rounded-full"></div>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Module Protocols</h3>
+                        </div>
+                        <button onclick="addModule()" class="flex items-center gap-3 px-8 py-4 bg-primary text-white rounded-2xl text-base font-bold hover:bg-primary/90 transition-all shadow-xl shadow-primary/20 active:scale-95">
+                            <span class="material-symbols-outlined text-2xl">add</span>
+                            Initialize Module
+                        </button>
+                    </div>
+
+                    <div id="modulesContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                        <!-- Module items injected here -->
+                    </div>
+                </div>
+
+                <!-- Action Section -->
+                <div class="pt-10 flex flex-col items-center gap-8">
+                    <button onclick="generateMockTest()" id="generateBtn" class="w-full max-w-2xl bg-primary text-white font-bold py-6 rounded-3xl transition-all shadow-2xl hover:shadow-primary/30 transform hover:-translate-y-1.5 active:translate-y-0 flex items-center justify-center gap-5 text-xl">
+                        <span class="material-symbols-outlined text-3xl">auto_fix_high</span>
+                        Generate Mock Test Protocol
+                    </button>
+                    <div class="flex items-center gap-3 text-sm text-slate-500 font-semibold bg-white dark:bg-slate-900 px-6 py-3 rounded-full border border-slate-100 dark:border-slate-800 shadow-sm">
+                        <span class="material-symbols-outlined text-base text-primary">info</span>
+                        AI-driven question balancing and distribution will be applied automatically.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="hidden fixed inset-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl z-[100] flex flex-col items-center justify-center">
+        <div class="w-20 h-20 border-6 border-primary/20 border-t-primary rounded-full animate-spin mb-8"></div>
+        <p class="text-2xl font-black text-primary animate-pulse tracking-[0.2em] uppercase">Architecting Protocol</p>
+    </div>
+
+    <!-- Module Card Template -->
+    <template id="moduleTemplate">
+        <div class="module-card bg-white dark:bg-slate-900 p-10 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md relative group hover:border-primary/50 transition-all duration-500">
+            <button onclick="this.closest('.module-card').remove()" class="absolute top-8 right-8 p-3 text-slate-300 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-all">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+            
+            <div class="space-y-8">
+                <div class="space-y-3">
+                    <label class="text-xs font-black uppercase text-slate-400 tracking-[0.2em] ml-2">Module Identity</label>
+                    <input class="module-name w-full bg-transparent border-b-4 border-slate-50 dark:border-slate-800 p-0 pb-3 focus:ring-0 focus:border-primary text-xl font-black text-slate-900 dark:text-white transition-colors placeholder-slate-200 dark:placeholder-slate-700" placeholder="e.g. Quantitative Aptitude" type="text"/>
+                </div>
+
+                <div>
+                    <span class="text-xs font-black uppercase text-slate-400 tracking-[0.2em] ml-2 block mb-5">Difficulty Matrix</span>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-center gap-6 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800/50">
+                            <span class="w-20 text-xs font-black text-emerald-500 uppercase tracking-widest">Easy</span>
+                            <input class="module-easy flex-1 h-10 bg-white dark:bg-slate-900 rounded-xl px-4 text-base font-bold border border-slate-200 dark:border-slate-800 focus:ring-4 focus:ring-emerald-500/10" placeholder="0" type="number"/>
+                        </div>
+                        <div class="flex items-center gap-6 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800/50">
+                            <span class="w-20 text-xs font-black text-amber-500 uppercase tracking-widest">Medium</span>
+                            <input class="module-medium flex-1 h-10 bg-white dark:bg-slate-900 rounded-xl px-4 text-base font-bold border border-slate-200 dark:border-slate-800 focus:ring-4 focus:ring-amber-500/10" placeholder="0" type="number"/>
+                        </div>
+                        <div class="flex items-center gap-6 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-800/50">
+                            <span class="w-20 text-xs font-black text-rose-500 uppercase tracking-widest">Hard</span>
+                            <input class="module-hard flex-1 h-10 bg-white dark:bg-slate-900 rounded-xl px-4 text-base font-bold border border-slate-200 dark:border-slate-800 focus:ring-4 focus:ring-rose-500/10" placeholder="0" type="number"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await fetchUserProfile();
+            addModule(); 
+        });
+
+        async function fetchUserProfile() {
+            try {
+                const response = await fetch('/api/me');
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('userNameDisplaySidebar').textContent = data.name;
+                    document.getElementById('userRoleDisplaySidebar').textContent = data.role === 'faculty' ? 'Faculty' : data.role;
+                    
+                    let picUrl = data.profile_pic;
+                    const imgEl = document.getElementById('sidebarProfilePic');
+                    const initEl = document.getElementById('sidebarInitials');
+                    
+                    if (picUrl) {
+                        imgEl.src = picUrl.startsWith('http') ? picUrl : '/static/uploads/' + picUrl;
+                        imgEl.classList.remove('hidden');
+                        initEl.classList.add('hidden');
+                    } else {
+                        initEl.textContent = data.name.substring(0, 2).toUpperCase();
+                        imgEl.classList.add('hidden');
+                        initEl.classList.remove('hidden');
+                    }
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        function addModule() {
+            const container = document.getElementById('modulesContainer');
+            const template = document.getElementById('moduleTemplate');
+            const clone = template.content.cloneNode(true);
+            container.appendChild(clone);
+        }
+
+        async function generateMockTest() {
+            const title = document.getElementById('testTitle').value.trim();
+            const duration = parseInt(document.getElementById('testDuration').value) || 60;
+
+            if (!title) return Swal.fire('Error', 'Test Title Required', 'error');
+
+            const moduleCards = document.querySelectorAll('.module-card');
+            const modules = [];
+
+            for (let card of moduleCards) {
+                const name = card.querySelector('.module-name').value.trim() || 'General';
+                const easy = parseInt(card.querySelector('.module-easy').value) || 0;
+                const medium = parseInt(card.querySelector('.module-medium').value) || 0;
+                const hard = parseInt(card.querySelector('.module-hard').value) || 0;
+                const coding = 0; // Removed from UI
+
+                if (easy + medium + hard === 0) continue;
+
+                modules.push({ 
+                    name, 
+                    type: "MCQ",
+                    easy, medium, hard, coding 
+                });
+            }
+
+            if (modules.length === 0) return Swal.fire('Error', 'Add at least one module', 'error');
+
+            const userRes = await fetch('/api/me');
+            const userData = await userRes.json();
+            
+            const payload = {
+                faculty_id: userData.user_id,
+                title: title,
+                duration_minutes: duration,
+                modules: modules
+            };
+
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+
+            try {
+                const response = await fetch('/generate-mock-test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                document.getElementById('loadingOverlay').classList.add('hidden');
+
+                if (response.ok) {
+                    Swal.fire({
+                        title: 'Success!',
+                        text: `Mock Test Generated Successfully. Test ID: ${result.test_id}`,
+                        icon: 'success',
+                        confirmButtonColor: '#4f1dd7'
+                    }).then(() => {
+                        window.location.href = '/faculty/dashboard';
+                    });
+                } else {
+                    Swal.fire('Error', result.error || 'Server error', 'error');
+                }
+            } catch (e) {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+                Swal.fire('Error', e.message, 'error');
+            }
+        }
+    </script>
+</body>
+</html>

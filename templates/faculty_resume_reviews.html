@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RankUp - Resume Reviews</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL,GRAD@400,0,0&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { primary: "#4f1dd7" },
+                    fontFamily: { display: ["Inter", "sans-serif"] },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 min-h-screen text-slate-800 dark:text-slate-100 font-display p-6 md:p-12">
+    <div class="max-w-6xl mx-auto space-y-8">
+        <header class="flex justify-between items-center bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+            <div>
+                <h1 class="text-2xl font-black uppercase tracking-tight flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-3xl">description</span> 
+                    Resume Reviews
+                </h1>
+                <p class="text-sm text-slate-500 font-medium mt-1">Review student portfolios and offer critical feedback</p>
+            </div>
+            <a href="/faculty/dashboard" class="flex items-center gap-2 px-6 py-2 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+                <span class="material-symbols-outlined text-lg">arrow_back</span> Dashboard
+            </a>
+        </header>
+
+        <main>
+            <div id="reviewsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Reviews populated here -->
+            </div>
+            <div id="emptyState" class="hidden text-center py-20 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">
+                <span class="material-symbols-outlined text-6xl text-slate-300 dark:text-slate-600 mb-4">inventory_2</span>
+                <h3 class="text-xl font-bold text-slate-800 dark:text-white">No Resumes Pending Review</h3>
+                <p class="text-sm text-slate-500 mt-2">Check back later when students submit their resumes.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', fetchReviews);
+
+        async function fetchReviews() {
+            try {
+                const res = await fetch('/api/faculty/resume-reviews');
+                const data = await res.json();
+                const container = document.getElementById('reviewsContainer');
+                const emptyState = document.getElementById('emptyState');
+
+                container.innerHTML = '';
+
+                if (data.reviews.length === 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    data.reviews.forEach(review => {
+                        let statusColor = review.status === 'PENDING' ? 'text-amber-500 bg-amber-50 dark:bg-amber-500/10' : 
+                                          review.status === 'APPROVED' ? 'text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10' : 
+                                          'text-rose-500 bg-rose-50 dark:bg-rose-500/10';
+                        
+                        let card = document.createElement('div');
+                        card.className = "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between";
+                        card.innerHTML = `
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="size-12 bg-primary/10 text-primary rounded-xl flex items-center justify-center font-bold text-lg">
+                                        ${review.student_name.substring(0,2).toUpperCase()}
+                                    </div>
+                                    <span class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest rounded-full ${statusColor}">${review.status}</span>
+                                </div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">${review.student_name}</h3>
+                                <p class="text-xs text-slate-500 font-medium mb-6">Submitted: ${new Date(review.submitted_at).toLocaleDateString()}</p>
+                            </div>
+                            
+                            <div class="flex gap-2 border-t border-slate-100 dark:border-slate-700 pt-4 mt-4">
+                                <button onclick="window.open('${review.resume_url}', '_blank')" class="flex-1 flex justify-center items-center gap-1 py-2 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold uppercase rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+                                    <span class="material-symbols-outlined text-[16px]">visibility</span> View Resume
+                                </button>
+                                <button onclick="openFeedbackModal(${review.id}, '${review.student_name}')" class="flex-1 flex justify-center items-center gap-1 py-2 bg-primary/10 text-primary text-xs font-bold uppercase rounded-lg hover:bg-primary/20 transition-colors">
+                                    <span class="material-symbols-outlined text-[16px]">rate_review</span> Feedback
+                                </button>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                Swal.fire("Error", "Could not load reviews.", "error");
+            }
+        }
+
+        async function openFeedbackModal(reviewId, studentName) {
+            const { value: formValues } = await Swal.fire({
+                title: 'Review Resume',
+                html: `
+                    <p class="text-sm font-bold text-slate-500 mb-4">Providing feedback for ${studentName}</p>
+                    <select id="swal-status" class="w-full mb-4 p-3 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 text-sm font-bold">
+                        <option value="APPROVED">Approve (Ready for applications)</option>
+                        <option value="NEEDS_REVISION">Needs Revision (Changes required)</option>
+                        <option value="REJECTED">Reject (Major overhaul needed)</option>
+                    </select>
+                    <textarea id="swal-feedback" rows="4" class="w-full p-3 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 text-sm" placeholder="Provide constructive feedback..."></textarea>
+                `,
+                focusConfirm: false,
+                showCancelButton: true,
+                confirmButtonColor: '#4f1dd7',
+                confirmButtonText: 'Submit Feedback',
+                preConfirm: () => {
+                    return {
+                        status: document.getElementById('swal-status').value,
+                        feedback: document.getElementById('swal-feedback').value
+                    }
+                }
+            });
+
+            if (formValues) {
+                if(!formValues.feedback) {
+                    Swal.fire("Error", "Feedback is required.", "error");
+                    return;
+                }
+                
+                try {
+                    const res = await fetch('/api/faculty/submit-review-feedback/' + reviewId, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formValues)
+                    });
+                    
+                    if (res.ok) {
+                        Swal.fire("Success", "Feedback submitted to student.", "success");
+                        fetchReviews(); 
+                    } else {
+                        const err = await res.json();
+                        Swal.fire("Error", err.error || "Submission failed", "error");
+                    }
+                } catch (e) {
+                    console.error('Error submitting feedback', e);
+                }
+            }
+        }
+    </script>
+</body>
+</html>

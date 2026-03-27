@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Profile - RankUp</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Custom Tailwind Config -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#4f1dd7",
+            "background-light": "#f6f6f8",
+            "background-dark": "#151121",
+            brand: {
+              blue: '#1e40af',
+              lightBlue: '#eff6ff',
+              green: '#10b981',
+              dark: '#1e293b'
+            }
+          },
+          fontFamily: {
+             "display": ["Inter"],
+             sans: ['Inter', 'sans-serif'],
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"}
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles -->
+<style data-purpose="layout-styling">
+    .sidebar-transition { transition: all 0.3s ease; }
+    .nav-item-active { @apply bg-brand-blue text-white; }
+    .nav-item-hover:hover { @apply bg-blue-50 text-brand-blue; }
+  </style>
+</head>
+<body class="bg-gray-50 text-slate-800 font-sans">
+<!-- BEGIN: MainLayout -->
+<div class="flex min-h-screen">
+<!-- BEGIN: Sidebar -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col justify-between py-6">
+<div class="flex flex-col gap-8 px-4">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary rounded-lg p-2 flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">trending_up</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-none">RankUp</h1>
+<p class="text-primary text-xs font-semibold tracking-wider">ADMIN CONSOLE</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/dashboard">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/user-management">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm">User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/content-hub">
+<span class="material-symbols-outlined text-xl">library_books</span>
+<span class="text-sm">Content Hub</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/test-portal">
+<span class="material-symbols-outlined text-xl">school</span>
+<span class="text-sm">Test Portal</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/rankings">
+<span class="material-symbols-outlined text-xl">trophy</span>
+<span class="text-sm">Rankings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/notifications">
+<span class="material-symbols-outlined text-xl">campaign</span>
+<span class="text-sm">Broadcast</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1 px-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/config">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm">Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-semibold" href="/admin/profile">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+<span class="text-sm">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors mt-2" href="javascript:void(0)" onclick="logout()">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- END: Sidebar -->
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen flex flex-col">
+<!-- BEGIN: TopHeader -->
+<header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-8 sticky top-0 z-10" data-purpose="top-navigation">
+<h1 class="text-xl font-semibold text-gray-800">Admin Profile</h1>
+<div class="flex items-center gap-4">
+<button class="p-2 text-gray-400 hover:text-brand-blue transition-colors">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="h-8 w-[1px] bg-gray-200 mx-2"></div>
+<span class="text-sm font-medium text-gray-700">Maintenance Mode</span>
+<!-- Maintenance Mode Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value="" id="maintenance-toggle" onchange="toggleMaintenanceMode(this.checked)"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+</label>
+</div>
+</header>
+<!-- END: TopHeader -->
+<!-- BEGIN: ProfileContent -->
+<div class="p-8 flex-1">
+<div class="max-w-4xl mx-auto space-y-8">
+<!-- Profile Header Card -->
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden" data-purpose="profile-header-card">
+<div class="h-32 bg-gradient-to-r from-brand-blue to-blue-600"></div>
+<div class="px-8 pb-8 -mt-12 flex items-end gap-6">
+<div class="relative group cursor-pointer" onclick="document.getElementById('profilePicInput').click()">
+<img alt="Admin Avatar" class="w-32 h-32 rounded-2xl border-4 border-white object-cover shadow-lg bg-white" id="profilePic" src=""/>
+<div class="absolute inset-0 bg-black/40 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+</div>
+<div class="absolute bottom-2 right-2 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+<input type="file" id="profilePicInput" class="hidden" accept="image/*" onchange="handleProfilePicUpload(event)">
+</div>
+<div class="pb-2">
+<h2 id="adminNameLabel" class="text-3xl font-bold text-gray-900">Loading...</h2>
+<div class="flex items-center gap-2 mt-1">
+<span id="adminRoleBadge" class="px-3 py-1 bg-blue-100 text-brand-blue text-xs font-bold rounded-full tracking-wider uppercase">Admin</span>
+<span class="text-sm text-gray-500">Full Access Privileges</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Info Sections Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- BEGIN: AccountInformation -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-full" data-purpose="account-info">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-blue-50 text-brand-blue rounded-lg">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-lg font-bold text-gray-800">Account Information</h3>
+</div>
+<div class="space-y-6">
+<div>
+<label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Email Address</label>
+<p id="adminEmailLabel" class="text-gray-700 font-medium mt-1">...</p>
+</div>
+<div>
+<label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Member Since</label>
+<p class="text-gray-700 font-medium mt-1 text-lg">January 2024</p>
+</div>
+<div>
+<label class="text-xs font-bold text-gray-400 uppercase tracking-wider">Location</label>
+<p class="text-gray-700 font-medium mt-1">Central Hub, HQ</p>
+</div>
+</div>
+</section>
+<!-- END: AccountInformation -->
+<!-- BEGIN: SystemPermissions -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-full" data-purpose="system-permissions">
+<div class="flex items-center gap-3 mb-6">
+<div class="p-2 bg-green-50 text-brand-green rounded-lg">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04custom 0 00-1.39 9.239c.669 3.39 3.554 5.86 7.008 5.86s6.339-2.47 7.008-5.86a10.012 10.012 0 00-1.39-9.239z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<h3 class="text-lg font-bold text-gray-800">System Permissions</h3>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+<span class="text-sm font-medium text-gray-700">User Management</span>
+<span class="text-xs font-bold text-brand-green">Full Access</span>
+</li>
+<li class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+<span class="text-sm font-medium text-gray-700">Content Control</span>
+<span class="text-xs font-bold text-brand-green">Full Access</span>
+</li>
+<li class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+<span class="text-sm font-medium text-gray-700">System Settings</span>
+<span class="text-xs font-bold text-brand-green">Full Access</span>
+</li>
+<li class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+<span class="text-sm font-medium text-gray-700">Analytics Hub</span>
+<span class="text-xs font-bold text-brand-green">Full Access</span>
+</li>
+</ul>
+</section>
+<!-- END: SystemPermissions -->
+</div>
+<!-- BEGIN: ActionButtons -->
+<div class="flex flex-wrap gap-4 pt-4 border-t border-gray-100" data-purpose="profile-actions">
+<button onclick="Swal.fire('Info', 'Password change flow will be implemented soon.', 'info')" class="flex-1 min-w-[200px] px-6 py-3 bg-brand-blue text-white font-bold rounded-xl hover:bg-blue-700 transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              Change Password
+            </button>
+<button onclick="window.location.href='/logout'" class="flex-1 min-w-[200px] px-6 py-3 bg-white border-2 border-red-100 text-red-600 font-bold rounded-xl hover:bg-red-50 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              Log Out
+            </button>
+</div>
+<!-- END: ActionButtons -->
+</div>
+</div>
+<!-- END: ProfileContent -->
+<!-- BEGIN: Footer -->
+<footer class="p-6 text-center text-sm text-gray-400 border-t border-gray-100 mt-auto">
+        © 2024 RankUp Admin Console • v2.4.0
+      </footer>
+<!-- END: Footer -->
+</main>
+</div>
+<!-- END: MainLayout -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Fetch Maintenance Mode
+        fetch('/admin-settings')
+            .then(response => response.json())
+            .then(data => {
+                const toggle = document.getElementById('maintenance-toggle');
+                if(toggle && data.settings) {
+                    toggle.checked = data.settings.maintenance_mode;
+                }
+            })
+            .catch(err => console.error("Error fetching settings:", err));
+
+        // Fetch Admin Data
+        fetch('/api/me')
+            .then(res => res.json())
+            .then(data => {
+                const profile = data.profile;
+                document.getElementById('adminNameLabel').textContent = profile.name;
+                document.getElementById('adminEmailLabel').textContent = profile.email;
+                document.getElementById('adminRoleBadge').textContent = profile.role;
+                
+                // Set Profile Pic
+                let picUrl = profile.profile_pic;
+                if (!picUrl) {
+                    picUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(profile.name) + '&background=random';
+                } else if (!picUrl.startsWith('http') && !picUrl.startsWith('data:image')) {
+                    picUrl = '/static/uploads/' + picUrl;
+                }
+                document.getElementById('profilePic').src = picUrl;
+            })
+            .catch(err => console.error("Error fetching admin profile:", err));
+    });
+    function toggleMaintenanceMode(isEnabled) {
+        fetch('/admin-settings')
+            .then(response => response.json())
+            .then(data => {
+                if(!data.settings) throw new Error("Could not fetch current settings.");
+                const payload = data.settings;
+                payload.maintenance_mode = isEnabled;
+                return fetch('/admin-settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    Swal.fire('Error', data.error, 'error');
+                    document.getElementById('maintenance-toggle').checked = !isEnabled;
+                } else {
+                    Swal.fire('Success', isEnabled ? 'Maintenance Mode Enabled' : 'Maintenance Mode Disabled', 'success');
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                Swal.fire('Error', 'Failed to update maintenance mode', 'error');
+                document.getElementById('maintenance-toggle').checked = !isEnabled;
+            });
+    }
+</script>
+<script>
+    function handleProfilePicUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const base64Image = e.target.result;
+            
+            // Show loading state using SweetAlert
+            Swal.fire({
+                title: 'Uploading...',
+                text: 'Please wait while your profile picture is updated.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            fetch('/api/upload-profile-pic', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ profile_pic: base64Image })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message === "Profile picture updated successfully!") {
+                    // Update the image source locally
+                    document.getElementById('profilePic').src = base64Image;
+                    // Also update the sidebar header image
+                    if(document.getElementById('headerProfilePic')) {
+                         document.getElementById('headerProfilePic').style.backgroundImage = `url('${base64Image}')`;
+                    }
+                    Swal.fire('Success!', 'Profile picture updated successfully.', 'success');
+                } else {
+                    Swal.fire('Error', data.message || 'Failed to update profile picture.', 'error');
+                }
+            })
+            .catch(error => {
+                console.error("Error updating profile picture:", error);
+                Swal.fire('Error', 'An error occurred while uploading.', 'error');
+            });
+        };
+        reader.readAsDataURL(file);
+    }
+</script>
+</body></html>

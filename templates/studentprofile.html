@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RankUp - My Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+
+
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                        "rankup": {
+                            "primary": "#4f1dd7",
+                            "dark": "#3a15a0",
+                            "light": "#f3f0ff",
+                            "surface": "#f8fafc"
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 hidden lg:flex flex-col">
+    <div class="p-6 flex items-center gap-3">
+        <div class="size-9 bg-primary rounded-lg flex items-center justify-center text-white">
+            <span class="material-symbols-outlined">trending_up</span>
+        </div>
+        <h2 class="text-xl font-black tracking-tighter text-primary uppercase">RankUp</h2>
+    </div>
+    
+    <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/dashboard">
+            <span class="material-symbols-outlined text-[20px]">grid_view</span>
+            <span class="text-sm">Dashboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/find-faculty">
+            <span class="material-symbols-outlined text-[20px]">person_search</span>
+            <span class="text-sm">Find Faculty</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/coding-drill">
+            <span class="material-symbols-outlined text-[20px]">code</span>
+            <span class="text-sm">Coding Practice</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/leaderboard">
+            <span class="material-symbols-outlined text-[20px]">emoji_events</span>
+            <span class="text-sm">Leaderboard</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/mock-test">
+            <span class="material-symbols-outlined text-[20px]">fact_check</span>
+            <span class="text-sm">Mock Test</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all font-medium" href="/student/resources">
+            <span class="material-symbols-outlined text-[20px]">description</span>
+            <span class="text-sm">Resources</span>
+        </a>
+    </nav>
+    
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/50 rounded-2xl mb-3">
+            <div class="size-10 rounded-full border-2 border-white dark:border-slate-700 p-0.5">
+                <div id="sideProfilePic" class="w-full h-full rounded-full bg-cover bg-center bg-primary/10 flex items-center justify-center text-xs font-bold text-primary"></div>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p id="sideUserName" class="text-xs font-bold text-slate-900 dark:text-white truncate">Loading...</p>
+                <p class="text-[10px] text-slate-500 truncate uppercase tracking-widest font-bold">Student</p>
+            </div>
+        </div>
+        <button onclick="window.location.href='/logout'" class="w-full flex items-center justify-center gap-2 py-2.5 bg-red-50/50 dark:bg-red-900/10 text-red-600 dark:text-red-400 rounded-xl font-black text-[10px] uppercase tracking-widest transition-all hover:bg-red-100 dark:hover:bg-red-900/20 active:scale-95">
+            <span class="material-symbols-outlined text-sm">logout</span> Logout
+        </button>
+    </div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col">
+<!-- Header Section -->
+<header class="relative bg-primary h-80 flex items-center text-white overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<div class="absolute top-0 left-0 w-64 h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/4 translate-y-1/4"></div>
+</div>
+<div class="max-w-5xl mx-auto w-full px-6 flex items-center gap-8 z-10">
+<div class="relative group flex-shrink-0 cursor-pointer" onclick="document.getElementById('profilePicInput').click()">
+<div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-white/30 bg-slate-200 overflow-hidden shadow-2xl relative">
+<img id="profilePicImg" class="w-full h-full object-cover transition-opacity group-hover:opacity-75" data-alt="Profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHyDrCVib_vsvyYSGwKIxT8oeOHMlaSYiUcVyk7lJscLOfTbixWF5y6VSSj3-MT391fIwyoCDA-0KzM4JfBO66iTJ7rWTCCN5nfrrDvCQnTf8gjpogUsxiBNVx1AsAJz7saOwNKaYig3Pk4fZ8wLk7kYr3U_ehAJCftRDEwbXw_sMe0CXjFxy_r63EfQoG4b6y4NtPlFZC3Mb-WKoLPaSmH8bRHDvKn_gxLIbNqQFb1YM8b3bNdPQ-Tr7IlAAQfXVFzA7Wj6mFszU"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+    <span class="material-symbols-outlined text-white text-3xl drop-shadow-md">photo_camera</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-green-500 border-2 border-white rounded-full p-1.5 text-white flex items-center justify-center z-20 hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm font-bold">edit</span>
+</div>
+<input type="file" id="profilePicInput" accept="image/*" class="hidden" onchange="handleProfilePicChange(event)" />
+</div>
+<div class="flex-1 text-white">
+<div class="inline-block mb-3 px-3 py-1 bg-white/20 backdrop-blur-md text-white text-[10px] font-bold rounded-full uppercase tracking-widest" id="userRoleBadge">
+                        STUDENT
+                    </div>
+<h3 class="text-3xl md:text-4xl font-black tracking-tight mb-2" id="userNameLabel">LOADING...</h3>
+<div class="flex items-center gap-4 text-white/80 font-medium">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">school</span>
+<span id="userDeptLabel">...</span>
+</div>
+<div class="w-1 h-1 bg-white/40 rounded-full"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-lg">id_card</span>
+<span id="userIdLabel">ID: ...</span>
+</div>
+</div><div class="mt-6 flex flex-wrap gap-4">
+    <!-- Readonly Profile Fields notice -->
+    <div class="bg-white/10 text-white border border-white/30 px-5 py-2 rounded-lg text-sm font-bold backdrop-blur-sm">
+        <span class="text-sm">Read-Only Profile</span>
+    </div>
+</div>
+</div>
+</div></header>
+<div class="max-w-5xl mx-auto w-full px-6 pb-20 z-10 mt-10">
+<!-- User Basic Info -->
+<!-- Grid Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Left Column: Testimonial & Mentorship -->
+<div class="md:col-span-8 space-y-6">
+<!-- Testimonial Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 hover:shadow-md transition-shadow">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-amber-100 dark:bg-amber-900/30 rounded-lg text-amber-500">
+<span class="material-symbols-outlined">stars</span>
+</div>
+<div class="flex-1">
+<h4 class="text-lg font-bold mb-2">Congratulations! Share your success story</h4>
+<textarea class="w-full p-4 rounded-lg bg-slate-50 dark:bg-slate-800 border-none text-sm text-slate-600 dark:text-slate-400 focus:ring-2 focus:ring-primary/20 resize-none h-24 mb-4" placeholder="Tell your juniors how you cracked your dream job..."></textarea>
+<div class="flex justify-end">
+<button class="bg-primary hover:bg-primary/90 text-white px-6 py-2 rounded-lg text-sm font-bold transition-transform active:scale-95 shadow-lg shadow-primary/20">
+                                            POST TESTIMONIAL
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Mentorship Section -->
+<div>
+<h4 class="text-lg font-bold mb-4 px-2">Active Mentorship</h4>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-14 h-14 rounded-full overflow-hidden border-2 border-primary/20 bg-slate-100">
+<img class="w-full h-full object-cover" data-alt="Portrait of academic advisor Raja" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtXyUMArvTvM9sMulxi0QesCX44NIITqm3XXV4aQGCtGbfUROK40XpBZKFwiAtCia7fIx_V3gj0H1DaKpUT99DGUJcsMNlJbFQFZe0KTpnUxfp2Zz-jYe5KD0YRcZLJ_Y8O76tTM6_J_A5MG9r5U_b3ekjw42DaHXDmC4ThqhrLNTRuHLp0eBRnpFniTKxIdFQAPD4AfYtcV-4NJwCS4DgjhugaVAqZ48LZqOos_UvX-cSd3hTvvVTYF0jTlfONxncfoFySvU2SGU"/>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-400 uppercase tracking-tighter">Academic Advisor</p>
+<h5 class="font-bold text-lg">Raja</h5>
+<p class="text-sm text-slate-500">Department: Cse</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold rounded-full">ACTIVE</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Career Documents Section -->
+<div>
+<h4 class="text-lg font-bold mb-4 px-2">Career Documents</h4>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center justify-between hover:border-primary/50 transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-slate-100 dark:bg-slate-800 rounded-lg text-slate-600 dark:text-slate-400 group-hover:bg-primary/10 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<h5 class="font-bold">My Resume</h5>
+<p class="text-xs text-slate-500">Updated 2 days ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Rank & Contact -->
+<div class="md:col-span-4 space-y-6">
+<!-- Leaderboard Rank Card -->
+<div class="bg-white dark:bg-slate-900 p-8 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 text-center flex flex-col items-center justify-center aspect-square md:aspect-auto">
+<h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Leaderboard Rank</h4>
+<div class="text-7xl font-black text-accent-orange mb-4 drop-shadow-sm">NR</div>
+<p class="text-sm font-bold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-4 py-2 rounded-lg">GLOBAL STANDING</p>
+</div>
+<!-- Contact Information Card -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800">
+<h4 class="text-lg font-bold mb-4">Profile Information</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-full text-slate-400">
+<span class="material-symbols-outlined">person</span>
+</div>
+<div>
+<p class="text-xs text-slate-400 font-medium">Gender</p>
+<p class="text-sm font-medium" id="userGenderLabel">Not Provided</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-full text-slate-400">
+<span class="material-symbols-outlined">cake</span>
+</div>
+<div>
+<p class="text-xs text-slate-400 font-medium">Age</p>
+<p class="text-sm font-medium" id="userAgeLabel">Not Provided</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-full text-slate-400">
+<span class="material-symbols-outlined">phone</span>
+</div>
+<div>
+<p class="text-xs text-slate-400 font-medium">Phone</p>
+<p class="text-sm font-medium" id="userPhoneLabel">Not Provided</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-full text-slate-400">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="text-xs text-slate-400 font-medium">Institutional Email</p>
+<p class="text-sm font-medium break-all" id="userEmailLabel">Not Provided</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / Mobile Logout -->
+<div class="mt-12 lg:hidden flex justify-center">
+<button onclick="logout()" class="flex items-center gap-2 text-red-500 font-bold px-8 py-3 rounded-xl border-2 border-red-500 hover:bg-red-50 transition-colors">
+<span class="material-symbols-outlined">logout</span>
+                        LOGOUT
+                    </button>
+</div>
+</div>
+</main>
+</div>
+<script>
+    // Fetch user profile on load
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                const profile = data.profile;
+
+                // Update UI elements
+                document.getElementById('userNameLabel').textContent = profile.name;
+                document.getElementById('userRoleBadge').textContent = profile.role;
+                document.getElementById('userDeptLabel').textContent = profile.department || 'N/A';
+                document.getElementById('userIdLabel').textContent = 'ID: ' + profile.register_number;
+
+                document.getElementById('userGenderLabel').textContent = profile.gender || 'Not Provided';
+                document.getElementById('userAgeLabel').textContent = profile.age || 'Not Provided';
+                document.getElementById('userPhoneLabel').textContent = profile.phone || 'Not Provided';
+                document.getElementById('userEmailLabel').textContent = profile.email || 'Not Provided';
+
+                // Profile Pic
+                let picUrl = profile.profile_pic;
+                if (!picUrl) {
+                    picUrl = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(profile.name) + '&background=random';
+                } else if (!picUrl.startsWith('http') && !picUrl.startsWith('data:image')) {
+                    picUrl = '/static/uploads/' + picUrl; // assuming local upload
+                }
+                document.getElementById('profilePicImg').src = picUrl;
+
+            } else {
+                console.error('Failed to load profile');
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Network Error:', error);
+        }
+    });
+
+    // Handle Profile Picture Upload
+    function handleProfilePicChange(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onloadend = async () => {
+            const base64String = reader.result;
+            document.getElementById('profilePicImg').src = base64String;
+
+            try {
+                const response = await fetch('/api/upload-profile-pic', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ profile_pic: base64String })
+                });
+
+                if (!response.ok) {
+                    alert('Failed to upload profile picture. Please try again.');
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                alert('An error occurred during upload.');
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // Add Desktop Logout override
+    document.querySelector('.text-red-500.hover\\:bg-red-50').addEventListener('click', logout);
+
+    function logout() {
+        window.location.href = '/logout';
+    }
+</script>
+</body></html>

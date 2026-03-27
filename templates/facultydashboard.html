@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RankUp - Faculty Access Protocol</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f1dd7",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#151121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: rgba(79, 29, 215, 0.1);
+            color: #4f1dd7;
+            border-right: 3px solid #4f1dd7;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed h-full top-0 left-0 z-50">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary rounded-lg p-1.5 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl">trending_up</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">RankUp</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Faculty Access Protocol</p>
+</div>
+            </div>
+            <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg active-nav group" href="/faculty/dashboard">
+                    <span class="material-symbols-outlined">grid_view</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/profile">
+                    <span class="material-symbols-outlined group-hover:text-primary">person</span>
+                    <span class="text-sm font-medium">My Profile</span>
+                </a>
+
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/academic-forge">
+                    <span class="material-symbols-outlined group-hover:text-primary">account_balance</span>
+                    <span class="text-sm font-medium">Academic Forge</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/placementhub">
+                    <span class="material-symbols-outlined group-hover:text-primary">work</span>
+                    <span class="text-sm font-medium">Placement Hub</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/requests">
+                    <span class="material-symbols-outlined group-hover:text-primary">person_add</span>
+                    <span class="text-sm font-medium">Student Requests</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/upload">
+                    <span class="material-symbols-outlined group-hover:text-primary">cloud_upload</span>
+                    <span class="text-sm font-medium">Upload Content</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group" href="/faculty/student-activity">
+                    <span class="material-symbols-outlined group-hover:text-primary">bar_chart</span>
+                    <span class="text-sm font-medium">Student Analytics</span>
+                </a>
+            </nav>
+                <div class="p-4 mt-auto border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl mb-4">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold overflow-hidden">
+                            <img id="sidebarProfilePic" class="w-full h-full object-cover hidden" data-alt="Faculty profile picture" src=""/>
+                            <span id="sidebarInitials" class="text-primary font-bold uppercase">RF</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p id="userNameDisplaySidebar" class="text-sm font-semibold truncate">Loading...</p>
+                            <p id="userRoleDisplaySidebar" class="text-xs text-slate-500 truncate">...</p>
+                        </div>
+                    </div>
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" href="/logout">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span class="text-sm font-medium">Logout</span>
+                    </a>
+                </div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 p-8">
+<!-- Header / Profile Section -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8 bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-5">
+<div class="relative group cursor-pointer" onclick="document.getElementById('profilePicInput').click()">
+<div id="headerProfilePic" class="w-20 h-20 rounded-full bg-slate-200 bg-cover bg-center border-4 border-primary/10 transition-opacity group-hover:opacity-75" data-alt="Professional portrait of a male faculty member"></div>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 rounded-full">
+    <span class="material-symbols-outlined text-white text-xl drop-shadow-md">photo_camera</span>
+</div>
+<div class="absolute bottom-0 right-0 bg-green-500 w-5 h-5 rounded-full border-2 border-white dark:border-slate-900 z-10"></div>
+<input type="file" id="profilePicInput" accept="image/*" class="hidden" onchange="handleProfilePicUpload(event)" />
+</div>
+                <div class="flex-1 min-w-0">
+                    <h2 id="userNameDisplay" class="text-2xl font-bold text-slate-900 dark:text-white leading-tight uppercase">Loading...</h2>
+                    <div class="flex flex-wrap items-center gap-2 mt-1">
+                        <span id="userDeptLabel" class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold rounded uppercase tracking-wider underline decoration-primary decoration-2 underline-offset-4">Faculty</span>
+                        <span class="flex items-center gap-1 px-2.5 py-0.5 bg-primary/10 text-primary text-xs font-bold rounded uppercase tracking-wider">
+                            <span class="material-symbols-outlined text-[14px]">verified</span>
+                            Verified Instructor
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', async () => {
+                    try {
+                        const response = await fetch('/api/me');
+                        if (response.ok) {
+                            const data = await response.json();
+                            const userId = data.user_id;
+
+                            // Sidebar Info
+                            document.getElementById('userNameDisplaySidebar').textContent = data.name;
+                            document.getElementById('userRoleDisplaySidebar').textContent = data.role === 'faculty' ? 'Faculty Instructor' : data.role;
+                            
+                            // Fetch detailed profile for Department
+                            const profileRes = await fetch(`/get-profile/${userId}`);
+                            if (profileRes.ok) {
+                                const profileData = await profileRes.json();
+                                const profile = profileData.profile;
+                                document.getElementById('userNameDisplay').textContent = profile.name;
+                                document.getElementById('userDeptLabel').textContent = 'Faculty, ' + (profile.department || 'General');
+                                
+                                let picUrl = profile.profile_pic;
+                                switchProfilePic(picUrl, profile.name);
+                            }
+
+                            // Fetch Faculty Stats
+                            const statsRes = await fetch('/api/faculty/stats');
+                            if (statsRes.ok) {
+                                const stats = await statsRes.json();
+                                document.getElementById('statConnectedStudents').textContent = stats.connected_students || 0;
+                                document.getElementById('statUploadedResources').textContent = stats.uploaded_resources || 0;
+                                document.getElementById('statPendingRequests').textContent = stats.pending_requests || 0;
+                                document.getElementById('liveRequestCount').textContent = `${stats.pending_requests} Candidates Awaiting Verification`;
+                            }
+                        } else if (response.status === 401) {
+                            window.location.href = '/login';
+                        }
+                    } catch (error) {
+                        console.error('Error fetching dashboard data:', error);
+                    }
+                });
+
+                function switchProfilePic(url, name) {
+                    const headerPic = document.getElementById('headerProfilePic');
+                    const sidebarPic = document.getElementById('sidebarProfilePic');
+                    const sidebarInit = document.getElementById('sidebarInitials');
+
+                    if (!url) {
+                        const avatar = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name) + '&background=random';
+                        headerPic.style.backgroundImage = `url('${avatar}')`;
+                        sidebarInit.textContent = name.substring(0, 2).toUpperCase();
+                        sidebarInit.classList.remove('hidden');
+                        sidebarPic.classList.add('hidden');
+                    } else {
+                        const finalUrl = url.startsWith('http') ? url : url; 
+                        headerPic.style.backgroundImage = `url('${finalUrl}')`;
+                        sidebarPic.src = finalUrl;
+                        sidebarPic.classList.remove('hidden');
+                        sidebarInit.classList.add('hidden');
+                    }
+                }
+            </script>
+
+            <div class="flex gap-4 w-full md:w-auto">
+                <div class="flex-1 md:w-32 bg-background-light dark:bg-slate-800 p-4 rounded-lg text-center border border-slate-100 dark:border-slate-700">
+                    <p class="text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">Students</p>
+                    <p id="statConnectedStudents" class="text-2xl font-black text-primary">0</p>
+                </div>
+                <div class="flex-1 md:w-32 bg-background-light dark:bg-slate-800 p-4 rounded-lg text-center border border-slate-100 dark:border-slate-700">
+                    <p class="text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">Resources</p>
+                    <p id="statUploadedResources" class="text-2xl font-black text-primary">0</p>
+                </div>
+                <div class="flex-1 md:w-32 bg-background-light dark:bg-slate-800 p-4 rounded-lg text-center border border-slate-100 dark:border-slate-700">
+                    <p class="text-slate-500 dark:text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">Requests</p>
+                    <p id="statPendingRequests" class="text-2xl font-black text-primary">0</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Announcements Section -->
+        <div id="announcementContainer" class="mb-8 hidden">
+            <div id="announcementList" class="space-y-4">
+                <!-- Announcements will be injected here -->
+            </div>
+        </div>
+
+        <script>
+            async function fetchAnnouncements() {
+                try {
+                    const response = await fetch('/get-announcements?category=Faculty Only');
+                    if (response.ok) {
+                        const announcements = await response.json();
+                        const container = document.getElementById('announcementContainer');
+                        const list = document.getElementById('announcementList');
+                        
+                        if (announcements.length > 0) {
+                            container.classList.remove('hidden');
+                            list.innerHTML = announcements.map(ann => `
+                                <div class="bg-indigo-600/10 border border-indigo-200 dark:border-indigo-900/50 rounded-2xl p-4 flex items-start gap-4 animate-in fade-in slide-in-from-top-4 duration-500">
+                                    <div class="size-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0">
+                                        <span class="material-symbols-outlined">campaign</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <h4 class="font-bold text-indigo-900 dark:text-indigo-100 uppercase text-xs tracking-wider">${ann.title}</h4>
+                                            <span class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest">${ann.date_string}</span>
+                                        </div>
+                                        <p class="text-xs text-indigo-800/80 dark:text-indigo-200/80 leading-relaxed font-medium">${ann.message}</p>
+                                    </div>
+                                    <button onclick="this.parentElement.remove(); if(document.getElementById('announcementList').children.length === 0) document.getElementById('announcementContainer').classList.add('hidden')" class="text-indigo-400 hover:text-indigo-600 transition-colors">
+                                        <span class="material-symbols-outlined text-sm">close</span>
+                                    </button>
+                                </div>
+                            `).join('');
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error fetching announcements:', error);
+                }
+            }
+            document.addEventListener('DOMContentLoaded', fetchAnnouncements);
+        </script>
+
+        <!-- Action Grid -->
+        <section class="mb-10">
+            <div class="flex items-center gap-2 mb-6">
+                <div class="h-8 w-1.5 bg-primary rounded-full"></div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white uppercase tracking-tight">Inventory Ingestion</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div onclick="window.location.href='/faculty/company-questions'" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 cursor-pointer">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">code</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-1 uppercase text-sm">COMPANY QUESTIONS</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Add Coding Challenges</p>
+                </div>
+                <div onclick="window.location.href='/faculty/upload'" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 cursor-pointer">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">folder_open</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-1 uppercase text-sm">RESOURCES</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Upload & Manage Content</p>
+                </div>
+                <div onclick="window.location.href='/faculty/resume-reviews'" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 cursor-pointer">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">description</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-1 uppercase text-sm">RESUME REVIEW</h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Student Profiles</p>
+                </div>
+                <div onclick="window.location.href='/faculty/requests'" class="group bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 cursor-pointer">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">group</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 dark:text-white mb-1 uppercase text-sm">JOIN REQUESTS</h4>
+                    <p id="liveRequestCount" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Loading requests...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secondary Actions -->
+        <section>
+            <div class="flex items-center gap-2 mb-6">
+                <div class="h-8 w-1.5 bg-primary/40 rounded-full"></div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white uppercase tracking-tight">Secondary Modules</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="group relative overflow-hidden bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all duration-300 cursor-pointer">
+                    <div class="relative z-10 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 uppercase">Placement Hub</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Career Guidance, Training &amp; Company Links</p>
+                            <button onclick="window.location.href='/placementhub'" class="mt-6 flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-wider group-hover:gap-3 transition-all">
+                                Manage Placements <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                        </div>
+                        <div class="text-primary/10 group-hover:text-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-8xl">work</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-primary transition-all duration-300 cursor-pointer">
+                    <div class="relative z-10 flex items-center justify-between">
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2 uppercase">Academic Forge</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Advanced Curriculum &amp; Syllabus Management</p>
+                            <button onclick="window.location.href='/faculty/academic-forge'" class="mt-6 flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-wider group-hover:gap-3 transition-all">
+                                Open Module <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                        </div>
+                        <div class="text-primary/10 group-hover:text-primary/20 transition-colors">
+                            <span class="material-symbols-outlined text-8xl">school</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    async function handleProfilePicUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const response = await fetch('/api/me');
+        if (!response.ok) return;
+        const userData = await response.json();
+
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('user_id', userData.user_id);
+
+        Swal.fire({
+            title: 'Updating Profile',
+            text: 'Encrypting and uploading vision assets...',
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); }
+        });
+
+        try {
+            const res = await fetch('/upload-profile-pic', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            if (res.ok) {
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Profile picture updated successfully.',
+                    icon: 'success',
+                    confirmButtonColor: '#4f1dd7'
+                }).then(() => {
+                    location.reload();
+                });
+            } else {
+                Swal.fire('Error', data.error || 'Upload failed', 'error');
+            }
+        } catch (error) {
+            console.error('Upload error:', error);
+            Swal.fire('Error', 'Network error during upload.', 'error');
+        }
+    }
+</script>
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RankUp Admin - Create Announcement</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6366f1",
+                        "primary-dark": "#4f46e5",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-display text-slate-900">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark flex flex-col justify-between py-6">
+<div class="flex flex-col gap-8 px-4">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary rounded-lg p-2 flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">trending_up</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-none">RankUp</h1>
+<p class="text-primary text-xs font-semibold tracking-wider">ADMIN CONSOLE</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/dashboard">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/user-management">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm">User Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/content-hub">
+<span class="material-symbols-outlined text-xl">library_books</span>
+<span class="text-sm">Content Hub</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/test-portal">
+<span class="material-symbols-outlined text-xl">school</span>
+<span class="text-sm">Test Portal</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/rankings">
+<span class="material-symbols-outlined text-xl">trophy</span>
+<span class="text-sm">Rankings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary font-semibold" href="/admin/notifications">
+<span class="material-symbols-outlined text-xl">campaign</span>
+<span class="text-sm">Broadcast</span>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1 px-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/config">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm">Config</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/admin/profile">
+<span class="material-symbols-outlined text-xl">account_circle</span>
+<span class="text-sm">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors mt-2" href="javascript:void(0)" onclick="logout()">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</aside>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const response = await fetch('/api/me');
+            if (response.ok) {
+                const data = await response.json();
+                
+                document.getElementById('sidebarAdminName').textContent = data.name;
+                document.getElementById('sidebarAdminEmail').textContent = data.email || 'Admin';
+
+                let picUrl = data.profile_pic;
+                const imgEl = document.getElementById('sidebarAdminPic');
+                const initEl = document.getElementById('sidebarAdminInitials');
+                
+                if (picUrl) {
+                    if (!picUrl.startsWith('http')) {
+                        picUrl = '/static/uploads/' + picUrl;
+                    }
+                    imgEl.src = picUrl;
+                    imgEl.classList.remove('hidden');
+                    initEl.classList.add('hidden');
+                } else {
+                    const initials = data.name.substring(0, 2).toUpperCase();
+                    initEl.textContent = initials;
+                    imgEl.classList.add('hidden');
+                    initEl.classList.remove('hidden');
+                }
+            } else if (response.status === 401) {
+                window.location.href = '/login';
+            }
+        } catch (error) {
+            console.error('Error fetching admin data:', error);
+        }
+    });
+</script>
+<!-- Main Content -->
+<main class="flex-1 p-8 max-w-5xl mx-auto w-full">
+<header class="mb-8">
+<h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Create Announcement</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-2">Draft and dispatch notifications to your platform users across all devices.</p>
+</header>
+<div class="grid grid-cols-1 gap-8">
+<!-- Live Preview Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-400">Live Preview</h3>
+<span class="text-xs text-slate-400 italic">Desktop &amp; Mobile View</span>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-1/3 h-48 md:h-auto flex items-center justify-center relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent"></div>
+<span class="material-symbols-outlined text-6xl">image</span>
+<div class="absolute top-2 left-2 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">Featured</div>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-[10px] font-bold text-primary px-2 py-0.5 bg-primary/10 rounded-full uppercase tracking-widest">Notification</span>
+<span class="text-[10px] text-slate-400">• Just now</span>
+</div>
+<h4 class="text-xl font-bold text-slate-900 mb-2" id="preview-title">Platform Update: New Career Tools</h4>
+<p class="text-slate-600 text-sm line-clamp-2" id="preview-body">We've just released a suite of new tools to help you track your academic progress and career goals more effectively. Check your dashboard for the new 'Milestones' tab...</p>
+<div class="mt-4 flex justify-end">
+<button class="hover:bg-primary/90 text-white text-xs font-bold py-2 px-4 rounded-lg transition-all hover:scale-[1.02]">
+                                        View Details
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Input Forms -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 shadow-sm">
+<div class="space-y-8">
+<!-- Basic Info -->
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2" for="title">Announcement Title</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:border-transparent transition-all outline-none focus:ring-indigo-500" id="title" placeholder="e.g. Annual Student Survey 2024" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2" for="message">Message Body</label>
+<textarea class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 focus:ring-2 focus:border-transparent transition-all outline-none focus:ring-indigo-500" id="message" placeholder="Draft your detailed message here..." rows="4"></textarea>
+</div>
+</div>
+<!-- Target Audience -->
+<div class="pt-6 border-t border-slate-100 dark:border-slate-800">
+<h4 class="text-sm font-bold text-slate-700 dark:text-slate-300 mb-4">Target Audience</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<label class="flex items-center p-4 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
+<input checked="" class="w-4 h-4 text-primary focus:ring-primary border-slate-300 text-indigo-600 focus:ring-indigo-500" name="audience" type="radio"/>
+<span class="ml-3 text-sm font-medium text-slate-900 dark:text-slate-100">All Users</span>
+</label>
+<label class="flex items-center p-4 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300 text-indigo-600 focus:ring-indigo-500" name="audience" type="radio"/>
+<span class="ml-3 text-sm font-medium text-slate-900 dark:text-slate-100">Students Only</span>
+</label>
+<label class="flex items-center p-4 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300 text-indigo-600 focus:ring-indigo-500" name="audience" type="radio"/>
+<span class="ml-3 text-sm font-medium text-slate-900 dark:text-slate-100">Faculty Only</span>
+</label>
+<label class="flex items-center p-4 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300 text-indigo-600 focus:ring-indigo-500" name="audience" type="radio"/>
+<span class="ml-3 text-sm font-medium text-slate-900 dark:text-slate-100">Higher Education Students</span>
+</label>
+</div>
+<div class="mt-6">
+<label class="flex items-center gap-2 mb-3">
+<input class="w-4 h-4 text-primary focus:ring-primary border-slate-300 text-indigo-600 focus:ring-indigo-500" name="audience" type="radio"/>
+<span class="text-sm font-medium text-slate-900 dark:text-slate-100">Specific Department</span>
+</label>
+<select class="w-full bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg px-4 py-3 focus:ring-2 transition-all outline-none appearance-none focus:ring-indigo-500">
+<option>Select a department...</option>
+<option>Computer Science</option>
+<option>Business &amp; Economics</option>
+<option>Health Sciences</option>
+<option>Arts &amp; Humanities</option>
+<option>Engineering</option>
+</select>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-xl">schedule</span>
+<span class="text-xs font-medium">Scheduled for: Immediate Release</span>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-6 py-3 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                                    Save Draft
+                                </button>
+<button onclick="publishAnnouncement()" class="flex-1 sm:flex-none px-10 py-3 bg-indigo-600 text-white rounded-lg text-sm font-bold shadow-lg shadow-indigo-100 hover:bg-indigo-700 hover:scale-[1.02] active:scale-95 transition-all">
+                                    Publish Announcement
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity / History -->
+<section class="mt-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Recently Sent</h3>
+<div id="recentAnnouncementsList" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden divide-y divide-slate-100 dark:divide-slate-800">
+    <div class="p-8 text-center text-slate-400 text-sm">Loading activity...</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // Live Preview Logic
+    const titleInput = document.getElementById('title');
+    const messageInput = document.getElementById('message');
+    const previewTitle = document.getElementById('preview-title');
+    const previewBody = document.getElementById('preview-body');
+
+    titleInput.addEventListener('input', () => {
+        previewTitle.textContent = titleInput.value || 'Platform Update: New Career Tools';
+    });
+
+    messageInput.addEventListener('input', () => {
+        previewBody.textContent = messageInput.value || "We've just released a suite of new tools to help you track your academic progress...";
+    });
+
+    // Fetch and Display Recent Announcements
+    async function fetchRecentAnnouncements() {
+        try {
+            const response = await fetch('/get-announcements');
+            if (response.ok) {
+                const announcements = await response.json();
+                const listContainer = document.getElementById('recentAnnouncementsList');
+                
+                if (announcements.length === 0) {
+                    listContainer.innerHTML = '<div class="p-8 text-center text-slate-400 text-sm">No announcements sent yet.</div>';
+                    return;
+                }
+
+                listContainer.innerHTML = announcements.slice(0, 5).map(ann => `
+                    <div class="p-4 flex items-center justify-between group cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 p-2 rounded-lg">
+                                <span class="material-symbols-outlined">check_circle</span>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-900 dark:text-white">${ann.title}</p>
+                                <p class="text-xs text-slate-500">Sent to: ${ann.audience || 'All Users'} • ${ann.date_string}</p>
+                            </div>
+                        </div>
+                        <span class="material-symbols-outlined text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+                    </div>
+                `).join('');
+            }
+        } catch (error) {
+            console.error('Error fetching announcements:', error);
+        }
+    }
+
+    // Publish Logic
+    async function publishAnnouncement() {
+        const title = titleInput.value.trim();
+        const message = messageInput.value.trim();
+        const audienceRadios = document.getElementsByName('audience');
+        let audience = 'All Users';
+        
+        for (const radio of audienceRadios) {
+            if (radio.checked) {
+                audience = radio.nextElementSibling.textContent.trim();
+                break;
+            }
+        }
+
+        if (audience === 'Specific Department') {
+            const deptSelect = document.querySelector('select');
+            if (deptSelect.value && deptSelect.value !== 'Select a department...') {
+                audience = deptSelect.value;
+            }
+        }
+
+        if (!title || !message) {
+            Swal.fire('Oops!', 'Please fill in both title and message.', 'warning');
+            return;
+        }
+
+        Swal.fire({
+            title: 'Publishing...',
+            text: 'Broadcasting to ' + audience,
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); }
+        });
+
+        const id = 'ann_' + Date.now();
+        const timestamp = Date.now();
+        const dateString = new Date().toLocaleDateString('en-US', { 
+            month: 'short', day: 'numeric', year: 'numeric' 
+        });
+
+        try {
+            const response = await fetch('/add-announcement', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    id, title, message, audience, timestamp, date_string: dateString
+                })
+            });
+
+            if (response.ok) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Broadcast Successful!',
+                    text: 'Your announcement has been dispatched.',
+                    confirmButtonColor: '#6366f1'
+                }).then(() => {
+                    titleInput.value = '';
+                    messageInput.value = '';
+                    previewTitle.textContent = 'Platform Update: New Career Tools';
+                    previewBody.textContent = "We've just released a suite of new tools...";
+                    fetchRecentAnnouncements();
+                });
+            } else {
+                const err = await response.json();
+                Swal.fire('Error', err.error || 'Failed to publish', 'error');
+            }
+        } catch (error) {
+            console.error('Publish error:', error);
+            Swal.fire('Error', 'Connection failed.', 'error');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchRecentAnnouncements);
+</script>
+</body></html>
